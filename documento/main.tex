@@ -1,0 +1,421 @@
+% =====================================================================
+%  PLANTILLA - PROYECTO FIN DE CARRERA
+%  Universidad de los Andes - Depto. de Ingeniería Eléctrica y Electrónica
+%  Compilar con pdfLaTeX (Overleaf: Menú > Compiler > pdfLaTeX)
+% =====================================================================
+\documentclass[11pt,letterpaper]{article}
+
+% ---------------------- Idioma y codificación ------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+
+% ---------------------- Fuente (tipo Times New Roman) ----------------
+\usepackage{mathptmx}
+
+% ---------------------- Márgenes ------------------------------------
+\usepackage[left=3cm,right=3cm,top=3.2cm,bottom=2.5cm,headheight=40pt,headsep=18pt]{geometry}
+
+% ---------------------- Paquetes generales ---------------------------
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{subcaption}
+\usepackage{siunitx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,patterns,babel}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\urlstyle{same}
+
+% ---------------------- Párrafos -------------------------------------
+\setlength{\parindent}{0.4em}     % sangría corta como en el ejemplo
+\setlength{\parskip}{6pt}
+\renewcommand{\baselinestretch}{1.05}
+
+% =====================================================================
+%  DATOS DEL PROYECTO  (llenar aquí)
+% =====================================================================
+\newcommand{\NumTesis}{}                 % Nº de tesis
+\newcommand{\TituloProyecto}{Clasificación en línea de eventos y cargas de IA con Sampled Values: validación en un banco hardware-in-the-loop de subestación digital}
+\newcommand{\TituloObtener}{INGENIERO ELÉCTRICO}
+\newcommand{\Autor}{Jaime Alfonso Rueda Pérez}
+\newcommand{\FechaSustentacion}{ 10 de diciembre del 2026}
+\newcommand{\Jurado}{Felipe Forero Rodríguez}
+\newcommand{\Asesor}{Gustavo Andrés Ramos López, Profesor Asociado, Universidad de los Andes}
+
+
+% ---------------------- Encabezado -----------------------------------
+% Título a la derecha + línea vertical + número de página, y línea abajo
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{1pt}
+\fancyhead[R]{%
+  \begin{tabular}{@{}>{\raggedleft\arraybackslash}p{0.78\textwidth}|>{\raggedright\arraybackslash}p{0.06\textwidth}@{}}
+    \large \TituloProyecto & \Large\textbf{\thepage}
+  \end{tabular}}
+\fancypagestyle{plain}{%   páginas que inician con \section* o TOC
+  \fancyhf{}
+  \fancyhead[R]{%
+    \begin{tabular}{@{}>{\raggedleft\arraybackslash}p{0.78\textwidth}|>{\raggedright\arraybackslash}p{0.06\textwidth}@{}}
+      \large \TituloProyecto & \Large\textbf{\thepage}
+    \end{tabular}}
+  \renewcommand{\headrulewidth}{1pt}}
+
+% ---------------------- Títulos de secciones -------------------------
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{1.2em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{1.6em}{}
+\titlespacing*{\section}{0pt}{14pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+
+% ---------------------- Tabla de contenido ---------------------------
+\addto\captionsspanish{\renewcommand{\contentsname}{Contenido}}
+\renewcommand{\cfttoctitlefont}{\normalsize\bfseries}
+\renewcommand{\cftaftertoctitle}{}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{4pt}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{2pt}
+\setcounter{tocdepth}{3}
+
+% ---------------------- Leyendas de figuras y tablas -----------------
+\definecolor{azulcaption}{RGB}{68,84,106}
+\captionsetup{font={footnotesize,it,color=azulcaption},labelsep=colon,
+              justification=centering}
+
+% =====================================================================
+\begin{document}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\begin{titlepage}
+  \thispagestyle{empty}
+  \noindent\underline{Nº tesis}: \NumTesis
+
+  \vspace{1cm}
+  \begin{center}
+    {\bfseries PROYECTO DE GRADO}\\[0.6cm]
+    Presentado a\\[0.6cm]
+    {\bfseries LA UNIVERSIDAD DE LOS ANDES\\
+     FACULTAD DE INGENIERÍA\\
+     DEPARTAMENTO DE INGENIERÍA ELÉCTRICA Y ELECTRÓNICA}\\[1.6cm]
+    Para obtener el título de\\[0.5cm]
+    {\bfseries \TituloObtener}\\[1cm]
+    por\\[0.5cm]
+    {\bfseries\itshape \Autor}\\[1cm]
+
+    \rule{\textwidth}{0.6pt}\\[0.3cm]
+    \begin{minipage}{0.75\textwidth}\centering
+      {\bfseries\itshape \TituloProyecto}
+    \end{minipage}\\[0.2cm]
+    \rule{\textwidth}{0.6pt}\\[0.8cm]
+
+    Sustentado el día \FechaSustentacion{} frente al jurado:\\
+    \Jurado
+
+    \vspace{2cm}
+    \underline{Asesor}
+  \end{center}
+
+  \vspace{0.4cm}
+  \noindent
+  \begin{tabular}{@{}l@{\hspace{0.6em}}p{2.6cm}p{0.68\textwidth}@{}}
+    - & \textit{Asesor}:   & \Asesor \\
+  \end{tabular}
+\end{titlepage}
+
+% =====================================================================
+%  TABLA DE CONTENIDO
+% =====================================================================
+\setcounter{page}{2}
+\tableofcontents
+
+% Si las necesita, descomente:
+% \listoffigures
+% \listoftables
+% \clearpage
+
+% =====================================================================
+%  1. INTRODUCCIÓN
+% =====================================================================
+\newpage
+\input{cap1_introduccion}
+
+\newpage
+\input{cap2_objetivos}
+
+\newpage
+\section{MARCO TEÓRICO}
+
+Este capítulo reúne los conceptos que sostienen el trabajo. Se parte de la norma IEC 61850 y de los mensajes \textit{Sampled Values} (SV), que son la fuente de datos del clasificador. Luego se describen la simulación en tiempo real, la técnica \textit{hardware in the loop} (HIL) y los equipos del banco de pruebas con el que se generan los SV. Después se trata la simulación de transitorios en ATP, el comportamiento eléctrico de los centros de datos de inteligencia artificial (IA) y, por último, las redes LSTM empleadas para clasificar los eventos. El trabajo continúa la línea de investigación de la Universidad de los Andes sobre clasificación de eventos con SV y GOOSE en prototipos HIL \cite{tovar2024, pacheco2025}.
+
+% ---------------------------------------------------------------------
+\subsection{Subestaciones digitales y la norma IEC 61850}
+
+En una subestación convencional cada medida y cada orden de disparo viaja por su propio par de cables de cobre. En una subestación digital esa misma información se empaqueta en tramas Ethernet que comparten una red común, lo que reduce el cableado y permite que varios equipos usen la misma medida \cite{mackiewicz2006, ingram2013sv}. La norma IEC 61850 hace posible este cambio porque define, de forma independiente del fabricante, los modelos de datos, los servicios y el mapeo de esos servicios sobre protocolos de comunicación concretos. Gracias a ello, dispositivos electrónicos inteligentes (IED) de distintas marcas pueden operar en una misma red \cite{iec61850, mackiewicz2006}.
+
+\subsubsection{Arquitectura por niveles}
+
+La norma organiza la subestación en tres niveles \cite{mackiewicz2006}. En el nivel de proceso están los transformadores de instrumentación, los interruptores y las unidades de mezcla (\textit{merging units}, MU), encargadas de convertir las señales analógicas del sistema de potencia en datos digitales. El nivel de bahía agrupa los IED de protección y control de cada bahía. El nivel de estación contiene la supervisión, la interfaz hombre-máquina (HMI) y el enlace con los centros de control.
+
+Los niveles se comunican a través de dos redes. El bus de proceso une el patio con los IED de bahía y transporta sobre todo SV y mensajes de disparo. El bus de estación une los IED con el nivel superior y transporta mensajes GOOSE y comunicaciones cliente-servidor basadas en MMS \cite{iec61850_8_1, kriger2013}. Los requisitos de tiempo y desempeño de cada tipo de mensaje se establecen en la parte 5 de la norma \cite{iec61850_5}. La Fig.~\ref{fig:niveles} resume esta arquitectura.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{arquitectura_subestacion_gutierrez2023.jpg}
+\caption{Arquitectura de una subestación digital IEC 61850 por niveles. Tomado de \cite{gutierrez2023}, Fig.~2.}
+\label{fig:niveles}
+\end{figure}
+
+\subsubsection{Sampled Values (SV)}
+
+La parte 9-2 de IEC 61850 define cómo transmitir sobre Ethernet las muestras instantáneas de tensión y corriente \cite{iec61850_9_2}. Esa parte deja abiertas muchas decisiones de implementación, por lo que el grupo de usuarios UCA publicó la guía 9-2LE (\textit{Light Edition}) con un perfil único. Según esa guía, cada trama lleva cuatro corrientes y cuatro tensiones, y se publican 80 muestras por ciclo para protección o 256 muestras por ciclo para medida y calidad de potencia \cite{uca92le}. Más adelante, la norma IEC 61869-9 incorporó la interfaz digital a la normativa de transformadores de instrumentación y fijó tasas que no dependen de la frecuencia de la red, entre ellas 4800 muestras por segundo para protección \cite{iec61869_9}. A 60\,Hz esa tasa coincide con las 80 muestras por ciclo de la guía 9-2LE.
+
+Los SV siguen un esquema de publicación y suscripción. La MU envía tramas multicast de capa 2 identificadas con un \textit{APPID} y un \textit{svID}, y cualquier equipo de la red puede suscribirse a ellas. Cada trama incluye un contador de muestra (\textit{smpCnt}), que permite ordenar las muestras y detectar pérdidas, y un indicador de sincronización (\textit{smpSynch}), que informa si la MU está enganchada a una referencia de tiempo común \cite{iec61850_9_2, uca92le}. El tráfico de SV es continuo y de alta tasa, de modo que la latencia, la pérdida de paquetes y la ocupación del bus de proceso deben estudiarse al diseñar la red; Ingram \textit{et al.} midieron estas variables en una subestación real con bus de proceso \cite{ingram2013sv}. En este proyecto, las formas de onda que se reconstruyen a partir de los SV son la entrada del clasificador.
+
+\subsubsection{Sincronización de tiempo}
+
+Para comparar muestras de distintas MU, todos los equipos necesitan el mismo reloj, con un error del orden de un microsegundo o menor \cite{iec61850_5, ingram2013ptp}. El protocolo de tiempo de precisión (PTP), definido en IEEE 1588 \cite{ieee1588}, distribuye esa referencia por la misma red Ethernet que usan los datos. Para el sector eléctrico existen dos perfiles de PTP: IEC/IEEE 61850-9-3 e IEEE C37.238, este último compatible con el primero y con funciones adicionales de supervisión \cite{iec61850_9_3, ieeec37238}. También se siguen usando señales dedicadas como IRIG-B o el pulso por segundo (1PPS). Ingram \textit{et al.} evaluaron relojes maestros, esclavos y transparentes de varios fabricantes en presencia de tráfico SV y concluyeron que PTP alcanza la exactitud que exige el bus de proceso \cite{ingram2013ptp}.
+
+% ---------------------------------------------------------------------
+\subsection{Simulación en tiempo real y tecnología HIL}
+
+Un simulador digital en tiempo real resuelve el modelo del sistema de potencia con un paso de tiempo fijo y termina cada paso antes de que transcurra ese mismo intervalo en el reloj físico. Si un paso no alcanza a calcularse a tiempo, se pierde la correspondencia con el tiempo real y la simulación deja de ser válida para conectarse a equipos externos \cite{belanger2010, faruque2015}. Esta condición es la que permite reproducir un evento varias veces de forma idéntica y aplicarlo a equipos reales sin los riesgos de provocarlo en una red en servicio.
+
+Cuando el simulador intercambia señales con un equipo físico se habla de simulación HIL. Lauss \textit{et al.} distinguen dos variantes \cite{lauss2016}. En la HIL de control (CHIL) el simulador y el equipo bajo prueba se comunican con señales de bajo nivel, analógicas o digitales, por lo que la potencia transferida es despreciable. En la HIL de potencia (PHIL) un amplificador entrega potencia real al equipo, y el lazo se cierra devolviendo al simulador las medidas tomadas en ese equipo. El banco de este proyecto es un caso intermedio. La Typhoon HIL402 genera señales de bajo nivel, el amplificador CMS 356 las lleva a magnitudes secundarias de tensión y corriente, y la MU las digitaliza. El lazo no se cierra hacia el simulador: el banco reproduce eventos simulados previamente y registra cómo los ve el equipo de la subestación.
+
+% ---------------------------------------------------------------------
+\subsection{Equipos del banco de pruebas}
+
+La Figura~\ref{fig:banco_hil} muestra las conexiones del banco HIL de subestación digital y la Figura~\ref{fig:arqui_telecom} su arquitectura de comunicaciones. La Tabla~\ref{tab:equipos} resume la función de cada equipo.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{HILdiagram.drawio.png}
+\caption{Conexión del banco de pruebas HIL de subestación digital.}
+\label{fig:banco_hil}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{ArquiTELECOM_HIL.drawio.png}
+\caption{Arquitectura de comunicaciones del banco de pruebas HIL.}
+\label{fig:arqui_telecom}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Equipos del banco HIL de subestación digital}
+\label{tab:equipos}
+\begin{tabular}{lll}
+\toprule
+Equipo & Fabricante / modelo & Función \\
+\midrule
+Simulador en tiempo real & Typhoon HIL402 & Reproducción de los eventos \\
+Amplificador & OMICRON CMS 356 & Amplificación de tensión y corriente \\
+Merging unit & GE Reason MU320E & Digitalización y publicación de SV \\
+Switch Ethernet & GE Reason S20 & Interconexión de la red \\
+Reloj de sincronización & GE Reason RT434 & Referencia de tiempo (PTP) \\
+Relé de protección & SEL-411L & IED del nivel de bahía \\
+Módulo de E/S & SEL-2240 Axion & Entradas y salidas distribuidas \\
+Controlador de automatización & SEL-3555 RTAC & Automatización y concentración de datos \\
+Estación de trabajo & PC & Captura de SV y entrenamiento LSTM \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Para cada equipo hay una figura de ejemplo. Solo cambie "example-image"
+% por el nombre de su imagen (por ejemplo, typhoon_hil402.png).
+
+\subsubsection{Typhoon HIL402}
+
+La HIL402 es un simulador en tiempo real construido sobre un SoC Zynq-7. Tiene 16 entradas y 16 salidas analógicas de $\pm 10$\,V, con actualización de hasta 1\,$\mu$s, y 32 entradas y 32 salidas digitales \cite{typhoon402}. En el banco se usa para reproducir en tiempo real las tensiones y corrientes de cada evento, calculadas antes en ATPDraw, y las entrega al amplificador por seis salidas analógicas (Fig.~\ref{fig:typhoon}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{typhoon.png}
+\caption{Simulador en tiempo real Typhoon HIL402.}
+\label{fig:typhoon}
+\end{figure}
+
+\subsubsection{OMICRON CMS 356}
+
+El CMS 356 recibe señales de bajo nivel de una fuente externa y las convierte en tensiones y corrientes secundarias que pueden aplicarse a equipos de protección y medida. Puede entregar corrientes de hasta $6\times32$\,A, $3\times64$\,A o $1\times128$\,A, y tensiones de hasta $4\times300$\,V \cite{omicron356}. En el banco conecta las salidas de la Typhoon HIL402 con las entradas analógicas de la MU (Fig.~\ref{fig:cms356}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{omicron.png}
+\caption{Amplificador OMICRON CMS 356 \cite{omicron356}.}
+\label{fig:cms356}
+\end{figure}
+
+\subsubsection{Merging unit GE Reason MU320E}
+
+La MU320E digitaliza las señales de los transformadores de instrumentación y las publica como SV según IEC 61850-9-2LE. Cada tarjeta analógica tiene cuatro entradas de tensión y cuatro de corriente, y puede publicar flujos de protección (80 muestras por ciclo) o de calidad de potencia (256 muestras por ciclo). Se sincroniza por IRIG-B o por PTP (IEEE 1588 v2) y también publica mensajes GOOSE según IEC 61850-8-1 \cite{mu320e, iec61850_8_1}. En este proyecto publica el flujo de protección, que a 60\,Hz equivale a 4800 muestras por segundo, y es el equipo que genera los SV con los que se entrena y valida el clasificador (Fig.~\ref{fig:mu320e}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.4\textwidth]{mu.png}
+\caption{Merging unit GE Reason MU320E.}
+\label{fig:mu320e}
+\end{figure}
+
+\subsubsection{Switch Ethernet GE Reason S20}
+
+El Reason S20 es un switch Ethernet industrial para subestaciones con soporte de VLAN, prioridad de tráfico y sincronización IEEE 1588 \cite{s20}. En el banco conecta en estrella la MU, el reloj, los equipos SEL y el PC, y cumple el papel del bus de proceso (Fig.~\ref{fig:s20}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{s20.png}
+\caption{Switch Ethernet GE Reason S20 \cite{s20}.}
+\label{fig:s20}
+\end{figure}
+
+\subsubsection{Reloj de sincronización GE Reason RT434}
+
+El Reason RT434 es un reloj que toma la hora del GPS y la reparte a los equipos de la subestación por PTP \cite{rt43x}. En el banco sincroniza la MU, y por eso los SV llegan marcados como sincronizados en el campo \textit{smpSynch} (Fig.~\ref{fig:rt434}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{rt434.jpg}
+\caption{Reloj de sincronización GE Reason RT434 \cite{rt43x}.}
+\label{fig:rt434}
+\end{figure}
+
+\subsubsection{Relé SEL-411L}
+
+El SEL-411L es un relé de protección diferencial de línea que incluye además funciones de distancia, sobrecorriente, medición y control \cite{sel411l}. En el banco hace las veces de IED del nivel de bahía dentro de la red de la subestación digital (Fig.~\ref{fig:sel411l}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{sel411l.jpg}
+\caption{Relé de protección SEL-411L \cite{sel411l}.}
+\label{fig:sel411l}
+\end{figure}
+
+\subsubsection{SEL-2240 Axion y SEL-3555 RTAC}
+
+El SEL-2240 Axion maneja entradas y salidas para control \cite{sel2240} y el SEL-3555 RTAC recoge datos de los equipos y ejecuta la lógica de la subestación \cite{sel3555}. Con el SEL-411L completan la subestación digital del banco (Fig.~\ref{fig:sel_axion_rtac}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\textwidth]{sel2240.jpg}
+\hspace{0.03\textwidth}
+\includegraphics[width=0.45\textwidth]{sel3555.png}
+\caption{Equipos SEL del banco: (izquierda) SEL-2240 Axion y (derecha) SEL-3555 RTAC \cite{sel2240, sel3555}.}
+\label{fig:sel_axion_rtac}
+\end{figure}
+
+\subsubsection{Estación de captura}
+
+Un computador conectado al switch funciona como analizador de red (\textit{sniffer}). Captura las tramas SV que publica la MU y un programa en Python decodifica su contenido para reconstruir las formas de onda de tensión y corriente, siguiendo el procedimiento de \cite{pacheco2025}. Con esas formas de onda se arman los conjuntos de entrenamiento y validación del clasificador.
+
+% ---------------------------------------------------------------------
+\subsection{Simulación de transitorios electromagnéticos}
+
+Los eventos se modelan en ATPDraw \cite{atpdraw}, la interfaz gráfica de ATP, un programa libre para calcular transitorios en sistemas de potencia \cite{atprulebook}. Maniobras como energizar un banco de capacitores o recerrar una línea producen transitorios de alta frecuencia, y su forma depende del punto de la onda en que ocurren \cite{greenwood1991}. Por eso el trabajo de referencia desplaza cada evento en pasos de 5$^\circ$, con simulaciones de 0{,}4\,s y paso de 1\,$\mu$s \cite{pacheco2025}.
+
+Las formas de onda pasan de ATPDraw al simulador en formato COMTRADE, el estándar para intercambiar registros de transitorios, que usa un archivo de configuración y uno de datos \cite{comtrade}. Al cambiar la tasa de muestreo se filtra antes la señal para no crear frecuencias falsas \cite{oppenheim2010}. La Figura~\ref{fig:flujo_hil} resume el recorrido completo, desde los modelos en ATPDraw hasta la clasificación en vivo.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=4mm and 4.5mm,
+  paso/.style={draw=black!70, fill=black!4, rounded corners=2pt, align=center,
+               text width=3.15cm, minimum height=1.75cm, font=\scriptsize, inner sep=3pt,
+               execute at begin node=\hyphenpenalty 10000\relax},
+  flecha/.style={-{Stealth[length=2mm]}, thick, black!60}]
+  \node[paso] (p1) {\textbf{1. Modelado}\\Banco, transferencia y recierre en ATPDraw\\IA con un generador propio};
+  \node[paso, right=of p1] (p2) {\textbf{2. Barrido de casos}\\72 casos por evento, de 0 a 355$^\circ$ cada 5$^\circ$\\IA con 18 perfiles $\times$ 4 ángulos};
+  \node[paso, right=of p2] (p3) {\textbf{3. Modelo de la Typhoon}\\Uno por caso, con señales de 100\,$\mu$s filtradas};
+  \node[paso, right=of p3] (p4) {\textbf{4. Reproducción y captura}\\HIL402 $\rightarrow$ CMS 356 $\rightarrow$ MU320E $\rightarrow$ S20 $\rightarrow$ PC\\SV a 4800 muestras/s};
+  \node[paso, below=of p4] (p5) {\textbf{5. Conjunto de datos}\\Unas 7 ventanas de 0,4\,s por caso\\2021 con evento y 576 de régimen};
+  \node[paso, below=of p3] (p6) {\textbf{6. Red LSTM}\\Entrenamiento, validación cruzada y controles contra atajos};
+  \node[paso, below=of p2] (p7) {\textbf{7. Clasificación en vivo}\\Inferencia cada 50\,ms y resultado hacia el RTAC};
+  \node[below=of p1, text width=3.15cm, align=left, font=\scriptsize] {Los pasos 2 a 5 los automatiza un mismo programa};
+  \draw[flecha] (p1) -- (p2); \draw[flecha] (p2) -- (p3); \draw[flecha] (p3) -- (p4);
+  \draw[flecha] (p4) -- (p5); \draw[flecha] (p5) -- (p6); \draw[flecha] (p6) -- (p7);
+\end{tikzpicture}
+\caption{Flujo de trabajo del proyecto, desde los modelos en ATPDraw hasta la clasificación en vivo.}
+\label{fig:flujo_hil}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Centros de datos de inteligencia artificial como grandes cargas}
+
+El auge de la IA ha llevado a construir centros de datos cada vez más grandes, y la Agencia Internacional de Energía estima que su consumo eléctrico seguirá creciendo durante esta década \cite{iea2025}. Para la red son cargas de cientos de megavatios, conectadas a través de electrónica de potencia y muy sensibles a las perturbaciones de tensión.
+
+Esa sensibilidad ya afectó la operación. En julio de 2024 una falla en una línea de 230\,kV en el este de Estados Unidos hizo que varios centros de datos pasaran al mismo tiempo a sus sistemas de respaldo, y la red perdió cerca de 1500\,MW de demanda que los operadores no esperaban \cite{nerc2025}. El entrenamiento de modelos de IA añade otro comportamiento. Miles de GPU alternan en sincronía entre fases de cálculo, con consumo cercano al máximo, y fases de comunicación, con consumo cercano al de reposo. Por eso al iniciar un entrenamiento la potencia sube en rampa y luego oscila de forma periódica, con oscilaciones que se ven desde la red y que ya motivan técnicas de estabilización dentro del centro de datos \cite{choukse2024}.
+
+Reconocer desde la subestación cuándo un centro de datos de IA empieza a entrenar es, entonces, útil para la operación. Este trabajo lo agrega como una clase más a los eventos de operación normal estudiados en \cite{pacheco2025}.
+
+% ---------------------------------------------------------------------
+\subsection{Clasificación de eventos con redes LSTM}
+
+\subsubsection{Redes neuronales recurrentes y LSTM}
+
+Una red neuronal recurrente (RNN) procesa una secuencia paso a paso y conserva un estado oculto que resume lo visto hasta ese momento. Al entrenarla sobre secuencias largas, el gradiente que se propaga hacia atrás en el tiempo tiende a desvanecerse, y la red deja de aprender relaciones entre instantes lejanos \cite{goodfellow2016}. La red \textit{Long Short-Term Memory} (LSTM) ataca ese problema con una celda de memoria $c_t$ cuyo contenido controlan tres compuertas \cite{hochreiter1997}:
+\begin{align}
+f_t &= \sigma\left(W_f x_t + U_f h_{t-1} + b_f\right) \label{eq:lstm_f}\\
+i_t &= \sigma\left(W_i x_t + U_i h_{t-1} + b_i\right) \\
+o_t &= \sigma\left(W_o x_t + U_o h_{t-1} + b_o\right) \\
+\tilde{c}_t &= \tanh\left(W_c x_t + U_c h_{t-1} + b_c\right) \\
+c_t &= f_t \odot c_{t-1} + i_t \odot \tilde{c}_t \\
+h_t &= o_t \odot \tanh\left(c_t\right) \label{eq:lstm_h}
+\end{align}
+donde $x_t$ es la entrada, $h_t$ el estado oculto, $\sigma$ la función sigmoide, $\odot$ el producto elemento a elemento y $W$, $U$ y $b$ los parámetros que se ajustan durante el entrenamiento. La compuerta de olvido $f_t$ decide qué parte de la memoria anterior se conserva, la de entrada $i_t$ cuánto del candidato $\tilde{c}_t$ se escribe en la memoria y la de salida $o_t$ qué parte de la memoria pasa al estado oculto \cite{hochreiter1997, goodfellow2016}. Como $c_t$ se actualiza por suma y no solo por multiplicaciones sucesivas, el gradiente se conserva mejor a lo largo de la secuencia. En un clasificador, la salida de la última capa LSTM alimenta capas densas que terminan en una función \textit{softmax}, la cual entrega la probabilidad estimada de cada clase.
+
+\subsubsection{Clasificación de eventos en subestaciones digitales}
+
+El volumen de datos de una subestación digital ha impulsado varios métodos para clasificar eventos. Con aprendizaje automático clásico, como las máquinas de soporte vectorial, el diseñador debe elegir a mano qué características usa el modelo \cite{malik2022}. Con aprendizaje profundo la red aprende esas características de los datos. Así se han detectado ataques de inyección de datos falsos con redes convolucionales de grafos \cite{vincent2023} y ataques desde IED no confiables con redes recurrentes \cite{wang2022}. Abu Nassar y Morsi convirtieron mediciones de la subestación en imágenes con la transformada wavelet y las clasificaron con una red convolucional, validada en tiempo real \cite{abunassar2024}.
+
+Las redes LSTM son adecuadas para este problema porque siguen la evolución de la señal en el tiempo y trabajan con datos casi sin procesar. Tovar Lozada et al. entrenaron una LSTM con SV de una línea de 230\,kV para clasificar y ubicar fallas \cite{tovar2024}. Pacheco Pérez et al. usaron formas de onda de SV obtenidas en un banco HIL para distinguir eventos de operación normal, como la conexión de un banco de capacitores, la transferencia de carga y el recierre de una línea \cite{pacheco2025}. Usar la forma de onda en lugar de fasores conserva la información de los transitorios \cite{izadi2022}. Este trabajo parte de ese clasificador y le agrega el centro de datos de IA como nueva clase.
+
+% =====================================================================
+%  4. METODOLOGÍA
+% =====================================================================
+\input{cap3_7_evaluacion}
+
+\newpage
+\input{cap4_metodologia}
+
+\newpage
+\input{cap5_resultados}
+
+\newpage
+\input{cap6_conclusiones}
+
+\newpage
+\section{AGRADECIMIENTOS}
+
+
+% =====================================================================
+%  8. REFERENCIAS  (formato IEEE)
+% =====================================================================
+\renewcommand{\refname}{Referencias}
+\makeatletter
+\renewcommand{\@biblabel}[1]{[#1]}
+\makeatother
+
+\newpage
+\section{REFERENCIAS}
+\begingroup
+\renewcommand{\section}[2]{}% evita que thebibliography repita el título
+\input{referencias}
+\endgroup
+
+\end{document}

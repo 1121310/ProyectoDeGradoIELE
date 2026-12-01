@@ -1,0 +1,22 @@
+{
+  "run_id": "aug_fs600_e100",
+  "entrenado_con_desplazamiento": true,
+  "accuracy_sin_desplazar": 0.8888888888888888,
+  "accuracy_desplazada_media": 0.8677248677248677,
+  "accuracy_desplazada_desv": 0.008196790150703546,
+  "por_clase_sin_desplazar": {
+    "CapBank": 1.0,
+    "LoadTransfer": 1.0,
+    "Recierre": 1.0,
+    "IA": 1.0,
+    "Regimen": 0.5
+  },
+  "por_clase_desplazada": {
+    "CapBank": 1.0,
+    "LoadTransfer": 1.0,
+    "Recierre": 1.0,
+    "IA": 0.9011904761904761,
+    "Regimen": 0.5035714285714286
+  },
+  "repeticiones": 10
+}

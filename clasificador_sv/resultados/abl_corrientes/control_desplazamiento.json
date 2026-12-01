@@ -1,0 +1,22 @@
+{
+  "run_id": "abl_corrientes",
+  "entrenado_con_desplazamiento": false,
+  "accuracy_sin_desplazar": 0.9047619047619048,
+  "accuracy_desplazada_media": 0.4664021164021165,
+  "accuracy_desplazada_desv": 0.013850412817680877,
+  "por_clase_sin_desplazar": {
+    "CapBank": 1.0,
+    "LoadTransfer": 1.0,
+    "Recierre": 1.0,
+    "IA": 1.0,
+    "Regimen": 0.5714285714285714
+  },
+  "por_clase_desplazada": {
+    "CapBank": 1.0,
+    "LoadTransfer": 0.17142857142857143,
+    "Recierre": 0.06,
+    "IA": 0.6880952380952381,
+    "Regimen": 0.3845238095238095
+  },
+  "repeticiones": 10
+}

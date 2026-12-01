@@ -1,0 +1,113 @@
+{
+  "accuracy": 1.0,
+  "f1_macro": 1.0,
+  "precision_macro": 1.0,
+  "recall_macro": 1.0,
+  "por_clase": {
+    "CapBank": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "soporte": 112
+    },
+    "LoadTransfer": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "soporte": 112
+    },
+    "Recierre": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "soporte": 98
+    },
+    "IA": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "soporte": 84
+    },
+    "Regimen": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "soporte": 116
+    }
+  },
+  "matriz_confusion": [
+    [
+      112,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      112,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      98,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      84,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      116
+    ]
+  ],
+  "clases": [
+    "CapBank",
+    "LoadTransfer",
+    "Recierre",
+    "IA",
+    "Regimen"
+  ],
+  "n_ventanas": 522,
+  "run_id": "s2026_p4",
+  "accuracy_validacion": 1.0,
+  "perdida_validacion_min": 0.0002196087734773755,
+  "accuracy_prueba_desplazada_media": 0.6685823754789272,
+  "accuracy_prueba_desplazada_desv": 0.011104503253785028,
+  "diagnostico_salidas": {
+    "vectores_distintos": 205,
+    "ventanas": 522,
+    "desv_por_clase": {
+      "CapBank": 0.4104236960411072,
+      "LoadTransfer": 0.41032734513282776,
+      "Recierre": 0.3904021978378296,
+      "IA": 0.36725714802742004,
+      "Regimen": 0.4155478775501251
+    },
+    "confianza_media": 0.9996886253356934,
+    "confianza_minima": 0.9991642236709595,
+    "salida_constante": false
+  },
+  "epocas": 25,
+  "mejor_epoca": 17,
+  "segundos_entrenamiento": 189.5,
+  "segundos_por_epoca": 7.58,
+  "pasos": 238,
+  "parametros": 31813,
+  "tamanos": {
+    "entrenamiento": 1656,
+    "validacion": 419,
+    "prueba": 522
+  }
+}

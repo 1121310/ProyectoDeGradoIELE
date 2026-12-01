@@ -1,0 +1,94 @@
+{
+  "accuracy": 1.0,
+  "f1_macro": 1.0,
+  "precision_macro": 1.0,
+  "recall_macro": 1.0,
+  "por_clase": {
+    "CapBank": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "soporte": 103
+    },
+    "LoadTransfer": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "soporte": 98
+    },
+    "Recierre": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "soporte": 112
+    },
+    "IA": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "soporte": 84
+    }
+  },
+  "matriz_confusion": [
+    [
+      103,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      98,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      112,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      84
+    ]
+  ],
+  "clases": [
+    "CapBank",
+    "LoadTransfer",
+    "Recierre",
+    "IA"
+  ],
+  "n_ventanas": 397,
+  "run_id": "s42_p3",
+  "accuracy_validacion": 1.0,
+  "perdida_validacion_min": 8.021802204893902e-05,
+  "accuracy_prueba_desplazada_media": 0.5103274559193955,
+  "accuracy_prueba_desplazada_desv": 0.012401545214197668,
+  "diagnostico_salidas": {
+    "vectores_distintos": 182,
+    "ventanas": 397,
+    "desv_por_clase": {
+      "CapBank": 0.43829110264778137,
+      "LoadTransfer": 0.43112462759017944,
+      "Recierre": 0.4499247074127197,
+      "IA": 0.4083081781864166
+    },
+    "confianza_media": 0.9998607039451599,
+    "confianza_minima": 0.9975960850715637,
+    "salida_constante": false
+  },
+  "epocas": 40,
+  "mejor_epoca": 34,
+  "segundos_entrenamiento": 276.6,
+  "segundos_por_epoca": 6.91,
+  "pasos": 238,
+  "parametros": 31780,
+  "tamanos": {
+    "entrenamiento": 1288,
+    "validacion": 336,
+    "prueba": 397
+  }
+}

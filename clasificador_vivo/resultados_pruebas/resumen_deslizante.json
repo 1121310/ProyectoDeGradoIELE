@@ -1,0 +1,2325 @@
+{
+ "deslizante": {
+  "parametros": {
+   "paso_ms": 50.0,
+   "umbral": 0.5,
+   "retencion": 1.0,
+   "confirmar": 2,
+   "pre": 2.0,
+   "post": 2.0
+  },
+  "por_clase": {
+   "CapBank": {
+    "casos": 10,
+    "detectados": 10,
+    "retardo_ms": [
+     51.0,
+     74.6,
+     98.1
+    ],
+    "fp_previo": 0,
+    "inf_previo": 345,
+    "casos_con_otra_clase": 0,
+    "s_publicada_min": 2.2,
+    "post_no_regimen": 120,
+    "inf_post": 120
+   },
+   "LoadTransfer": {
+    "casos": 10,
+    "detectados": 10,
+    "retardo_ms": [
+     141.0,
+     147.8,
+     154.6
+    ],
+    "fp_previo": 0,
+    "inf_previo": 366,
+    "casos_con_otra_clase": 0,
+    "s_publicada_min": 1.15,
+    "post_no_regimen": 0,
+    "inf_post": 120
+   },
+   "Recierre": {
+    "casos": 10,
+    "detectados": 10,
+    "retardo_ms": [
+     96.2,
+     104.19999999999999,
+     145.4
+    ],
+    "fp_previo": 0,
+    "inf_previo": 335,
+    "casos_con_otra_clase": 0,
+    "s_publicada_min": 1.25,
+    "post_no_regimen": 0,
+    "inf_post": 120
+   },
+   "IA": {
+    "casos": 12,
+    "detectados": 12,
+    "retardo_ms": [
+     153.3,
+     153.3,
+     153.3
+    ],
+    "fp_previo": 0,
+    "inf_previo": 408,
+    "casos_con_otra_clase": 0,
+    "s_publicada_min": 1.2,
+    "post_no_regimen": 0,
+    "inf_post": 144
+   }
+  },
+  "casos": {
+   "CapBank_ang020": {
+    "clase": "CapBank",
+    "t_evento_ms": 96.9,
+    "pre_inferencias": 34,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 6.5,
+    "retardo_publicada_ms": 56.5,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 2.25,
+    "conf_min_evento": 1.0,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 12,
+    "post_clases": {
+     "CapBank": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      35
+     ],
+     [
+      "CapBank",
+      2.15,
+      45
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      34
+     ],
+     [
+      "CapBank",
+      2.1,
+      46
+     ]
+    ]
+   },
+   "CapBank_ang025": {
+    "clase": "CapBank",
+    "t_evento_ms": 97.2,
+    "pre_inferencias": 34,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 6.2,
+    "retardo_publicada_ms": 56.2,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 2.25,
+    "conf_min_evento": 1.0,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 12,
+    "post_clases": {
+     "CapBank": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      35
+     ],
+     [
+      "CapBank",
+      2.15,
+      45
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      34
+     ],
+     [
+      "CapBank",
+      2.1,
+      46
+     ]
+    ]
+   },
+   "CapBank_ang090": {
+    "clase": "CapBank",
+    "t_evento_ms": 100.2,
+    "pre_inferencias": 34,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 3.1,
+    "retardo_publicada_ms": 53.1,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 2.25,
+    "conf_min_evento": 1.0,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 12,
+    "post_clases": {
+     "CapBank": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      35
+     ],
+     [
+      "CapBank",
+      2.15,
+      45
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      34
+     ],
+     [
+      "CapBank",
+      2.1,
+      46
+     ]
+    ]
+   },
+   "CapBank_ang130": {
+    "clase": "CapBank",
+    "t_evento_ms": 102.0,
+    "pre_inferencias": 34,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 1.2,
+    "retardo_publicada_ms": 51.2,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 2.25,
+    "conf_min_evento": 1.0,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 12,
+    "post_clases": {
+     "CapBank": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      35
+     ],
+     [
+      "CapBank",
+      2.15,
+      45
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      34
+     ],
+     [
+      "CapBank",
+      2.1,
+      46
+     ]
+    ]
+   },
+   "CapBank_ang135": {
+    "clase": "CapBank",
+    "t_evento_ms": 102.3,
+    "pre_inferencias": 34,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 1.0,
+    "retardo_publicada_ms": 51.0,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 2.25,
+    "conf_min_evento": 1.0,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 12,
+    "post_clases": {
+     "CapBank": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      35
+     ],
+     [
+      "CapBank",
+      2.15,
+      45
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      34
+     ],
+     [
+      "CapBank",
+      2.1,
+      46
+     ]
+    ]
+   },
+   "CapBank_ang200": {
+    "clase": "CapBank",
+    "t_evento_ms": 105.3,
+    "pre_inferencias": 35,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 48.1,
+    "retardo_publicada_ms": 98.1,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 2.2,
+    "conf_min_evento": 1.0,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 12,
+    "post_clases": {
+     "CapBank": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      36
+     ],
+     [
+      "CapBank",
+      2.2,
+      44
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      35
+     ],
+     [
+      "CapBank",
+      2.15,
+      45
+     ]
+    ]
+   },
+   "CapBank_ang205": {
+    "clase": "CapBank",
+    "t_evento_ms": 105.5,
+    "pre_inferencias": 35,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 47.9,
+    "retardo_publicada_ms": 97.9,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 2.2,
+    "conf_min_evento": 1.0,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 12,
+    "post_clases": {
+     "CapBank": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      36
+     ],
+     [
+      "CapBank",
+      2.2,
+      44
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      35
+     ],
+     [
+      "CapBank",
+      2.15,
+      45
+     ]
+    ]
+   },
+   "CapBank_ang270": {
+    "clase": "CapBank",
+    "t_evento_ms": 108.5,
+    "pre_inferencias": 35,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 44.8,
+    "retardo_publicada_ms": 94.8,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 2.2,
+    "conf_min_evento": 1.0,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 12,
+    "post_clases": {
+     "CapBank": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      36
+     ],
+     [
+      "CapBank",
+      2.2,
+      44
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      35
+     ],
+     [
+      "CapBank",
+      2.15,
+      45
+     ]
+    ]
+   },
+   "CapBank_ang310": {
+    "clase": "CapBank",
+    "t_evento_ms": 110.4,
+    "pre_inferencias": 35,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 42.9,
+    "retardo_publicada_ms": 92.9,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 2.2,
+    "conf_min_evento": 1.0,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 12,
+    "post_clases": {
+     "CapBank": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      36
+     ],
+     [
+      "CapBank",
+      2.2,
+      44
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      35
+     ],
+     [
+      "CapBank",
+      2.15,
+      45
+     ]
+    ]
+   },
+   "CapBank_ang315": {
+    "clase": "CapBank",
+    "t_evento_ms": 110.6,
+    "pre_inferencias": 35,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 42.7,
+    "retardo_publicada_ms": 92.7,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 2.2,
+    "conf_min_evento": 1.0,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 12,
+    "post_clases": {
+     "CapBank": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      36
+     ],
+     [
+      "CapBank",
+      2.2,
+      44
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      35
+     ],
+     [
+      "CapBank",
+      2.15,
+      45
+     ]
+    ]
+   },
+   "LoadTransfer_ang060": {
+    "clase": "LoadTransfer",
+    "t_evento_ms": 198.7,
+    "pre_inferencias": 36,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 104.6,
+    "retardo_publicada_ms": 154.6,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.15,
+    "conf_min_evento": 1.0,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      39
+     ],
+     [
+      "LoadTransfer",
+      2.35,
+      23
+     ],
+     [
+      "Regimen",
+      3.5,
+      18
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      37
+     ],
+     [
+      "IA",
+      2.25,
+      1
+     ],
+     [
+      "LoadTransfer",
+      2.3,
+      5
+     ],
+     [
+      "IA",
+      2.55,
+      2
+     ],
+     [
+      "Regimen",
+      2.65,
+      35
+     ]
+    ]
+   },
+   "LoadTransfer_ang065": {
+    "clase": "LoadTransfer",
+    "t_evento_ms": 198.9,
+    "pre_inferencias": 36,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 104.4,
+    "retardo_publicada_ms": 154.4,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.15,
+    "conf_min_evento": 1.0,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      39
+     ],
+     [
+      "LoadTransfer",
+      2.35,
+      23
+     ],
+     [
+      "Regimen",
+      3.5,
+      18
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      37
+     ],
+     [
+      "IA",
+      2.25,
+      1
+     ],
+     [
+      "LoadTransfer",
+      2.3,
+      5
+     ],
+     [
+      "IA",
+      2.55,
+      2
+     ],
+     [
+      "Regimen",
+      2.65,
+      35
+     ]
+    ]
+   },
+   "LoadTransfer_ang105": {
+    "clase": "LoadTransfer",
+    "t_evento_ms": 200.7,
+    "pre_inferencias": 36,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 102.5,
+    "retardo_publicada_ms": 152.5,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.15,
+    "conf_min_evento": 1.0,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      39
+     ],
+     [
+      "LoadTransfer",
+      2.35,
+      23
+     ],
+     [
+      "Regimen",
+      3.5,
+      18
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      37
+     ],
+     [
+      "IA",
+      2.25,
+      1
+     ],
+     [
+      "LoadTransfer",
+      2.3,
+      5
+     ],
+     [
+      "IA",
+      2.55,
+      2
+     ],
+     [
+      "Regimen",
+      2.65,
+      35
+     ]
+    ]
+   },
+   "LoadTransfer_ang145": {
+    "clase": "LoadTransfer",
+    "t_evento_ms": 202.6,
+    "pre_inferencias": 36,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 100.8,
+    "retardo_publicada_ms": 150.8,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.15,
+    "conf_min_evento": 1.0,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      39
+     ],
+     [
+      "LoadTransfer",
+      2.35,
+      23
+     ],
+     [
+      "Regimen",
+      3.5,
+      18
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      37
+     ],
+     [
+      "IA",
+      2.25,
+      1
+     ],
+     [
+      "LoadTransfer",
+      2.3,
+      5
+     ],
+     [
+      "IA",
+      2.55,
+      2
+     ],
+     [
+      "Regimen",
+      2.65,
+      35
+     ]
+    ]
+   },
+   "LoadTransfer_ang175": {
+    "clase": "LoadTransfer",
+    "t_evento_ms": 204.0,
+    "pre_inferencias": 37,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 99.4,
+    "retardo_publicada_ms": 149.4,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.15,
+    "conf_min_evento": 1.0,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      39
+     ],
+     [
+      "LoadTransfer",
+      2.35,
+      23
+     ],
+     [
+      "Regimen",
+      3.5,
+      18
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      37
+     ],
+     [
+      "IA",
+      2.25,
+      1
+     ],
+     [
+      "LoadTransfer",
+      2.3,
+      5
+     ],
+     [
+      "IA",
+      2.55,
+      2
+     ],
+     [
+      "Regimen",
+      2.65,
+      35
+     ]
+    ]
+   },
+   "LoadTransfer_ang240": {
+    "clase": "LoadTransfer",
+    "t_evento_ms": 207.0,
+    "pre_inferencias": 37,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 96.2,
+    "retardo_publicada_ms": 146.2,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.15,
+    "conf_min_evento": 1.0,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      39
+     ],
+     [
+      "LoadTransfer",
+      2.35,
+      23
+     ],
+     [
+      "Regimen",
+      3.5,
+      18
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      38
+     ],
+     [
+      "LoadTransfer",
+      2.3,
+      5
+     ],
+     [
+      "IA",
+      2.55,
+      2
+     ],
+     [
+      "Regimen",
+      2.65,
+      35
+     ]
+    ]
+   },
+   "LoadTransfer_ang245": {
+    "clase": "LoadTransfer",
+    "t_evento_ms": 207.2,
+    "pre_inferencias": 37,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 96.0,
+    "retardo_publicada_ms": 146.0,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.15,
+    "conf_min_evento": 1.0,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      39
+     ],
+     [
+      "LoadTransfer",
+      2.35,
+      23
+     ],
+     [
+      "Regimen",
+      3.5,
+      18
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      38
+     ],
+     [
+      "LoadTransfer",
+      2.3,
+      5
+     ],
+     [
+      "IA",
+      2.55,
+      2
+     ],
+     [
+      "Regimen",
+      2.65,
+      35
+     ]
+    ]
+   },
+   "LoadTransfer_ang285": {
+    "clase": "LoadTransfer",
+    "t_evento_ms": 209.1,
+    "pre_inferencias": 37,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 94.2,
+    "retardo_publicada_ms": 144.2,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.15,
+    "conf_min_evento": 1.0,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      39
+     ],
+     [
+      "LoadTransfer",
+      2.35,
+      23
+     ],
+     [
+      "Regimen",
+      3.5,
+      18
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      38
+     ],
+     [
+      "LoadTransfer",
+      2.3,
+      5
+     ],
+     [
+      "IA",
+      2.55,
+      2
+     ],
+     [
+      "Regimen",
+      2.65,
+      35
+     ]
+    ]
+   },
+   "LoadTransfer_ang325": {
+    "clase": "LoadTransfer",
+    "t_evento_ms": 210.9,
+    "pre_inferencias": 37,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 92.5,
+    "retardo_publicada_ms": 142.5,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.15,
+    "conf_min_evento": 1.0,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      39
+     ],
+     [
+      "LoadTransfer",
+      2.35,
+      23
+     ],
+     [
+      "Regimen",
+      3.5,
+      18
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      38
+     ],
+     [
+      "LoadTransfer",
+      2.3,
+      5
+     ],
+     [
+      "IA",
+      2.55,
+      2
+     ],
+     [
+      "Regimen",
+      2.65,
+      35
+     ]
+    ]
+   },
+   "LoadTransfer_ang355": {
+    "clase": "LoadTransfer",
+    "t_evento_ms": 212.3,
+    "pre_inferencias": 37,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 91.0,
+    "retardo_publicada_ms": 141.0,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.15,
+    "conf_min_evento": 1.0,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      39
+     ],
+     [
+      "LoadTransfer",
+      2.35,
+      23
+     ],
+     [
+      "Regimen",
+      3.5,
+      18
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      38
+     ],
+     [
+      "LoadTransfer",
+      2.3,
+      5
+     ],
+     [
+      "IA",
+      2.55,
+      2
+     ],
+     [
+      "Regimen",
+      2.65,
+      35
+     ]
+    ]
+   },
+   "Recierre_ang080": {
+    "clase": "Recierre",
+    "t_evento_ms": 48.7,
+    "pre_inferencias": 33,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 54.6,
+    "retardo_publicada_ms": 104.6,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.35,
+    "conf_min_evento": 0.992,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      35
+     ],
+     [
+      "Recierre",
+      2.15,
+      27
+     ],
+     [
+      "Regimen",
+      3.5,
+      18
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      34
+     ],
+     [
+      "Recierre",
+      2.1,
+      9
+     ],
+     [
+      "IA",
+      2.55,
+      1
+     ],
+     [
+      "Regimen",
+      2.6,
+      36
+     ]
+    ]
+   },
+   "Recierre_ang100": {
+    "clase": "Recierre",
+    "t_evento_ms": 49.6,
+    "pre_inferencias": 33,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 53.8,
+    "retardo_publicada_ms": 103.8,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.35,
+    "conf_min_evento": 0.993,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      35
+     ],
+     [
+      "Recierre",
+      2.15,
+      27
+     ],
+     [
+      "Regimen",
+      3.5,
+      18
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      34
+     ],
+     [
+      "Recierre",
+      2.1,
+      9
+     ],
+     [
+      "IA",
+      2.55,
+      1
+     ],
+     [
+      "Regimen",
+      2.6,
+      36
+     ]
+    ]
+   },
+   "Recierre_ang160": {
+    "clase": "Recierre",
+    "t_evento_ms": 52.4,
+    "pre_inferencias": 33,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 51.0,
+    "retardo_publicada_ms": 101.0,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.35,
+    "conf_min_evento": 0.993,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      35
+     ],
+     [
+      "Recierre",
+      2.15,
+      27
+     ],
+     [
+      "Regimen",
+      3.5,
+      18
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      34
+     ],
+     [
+      "Recierre",
+      2.1,
+      9
+     ],
+     [
+      "IA",
+      2.55,
+      2
+     ],
+     [
+      "Regimen",
+      2.65,
+      35
+     ]
+    ]
+   },
+   "Recierre_ang170": {
+    "clase": "Recierre",
+    "t_evento_ms": 52.8,
+    "pre_inferencias": 33,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 50.4,
+    "retardo_publicada_ms": 100.4,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.35,
+    "conf_min_evento": 0.993,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      35
+     ],
+     [
+      "Recierre",
+      2.15,
+      27
+     ],
+     [
+      "Regimen",
+      3.5,
+      18
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      34
+     ],
+     [
+      "Recierre",
+      2.1,
+      9
+     ],
+     [
+      "IA",
+      2.55,
+      2
+     ],
+     [
+      "Regimen",
+      2.65,
+      35
+     ]
+    ]
+   },
+   "Recierre_ang175": {
+    "clase": "Recierre",
+    "t_evento_ms": 53.1,
+    "pre_inferencias": 33,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 50.2,
+    "retardo_publicada_ms": 100.2,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.35,
+    "conf_min_evento": 0.993,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      35
+     ],
+     [
+      "Recierre",
+      2.15,
+      27
+     ],
+     [
+      "Regimen",
+      3.5,
+      18
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      34
+     ],
+     [
+      "Recierre",
+      2.1,
+      9
+     ],
+     [
+      "IA",
+      2.55,
+      2
+     ],
+     [
+      "Regimen",
+      2.65,
+      35
+     ]
+    ]
+   },
+   "Recierre_ang260": {
+    "clase": "Recierre",
+    "t_evento_ms": 57.0,
+    "pre_inferencias": 34,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 46.2,
+    "retardo_publicada_ms": 96.2,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.35,
+    "conf_min_evento": 0.991,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      35
+     ],
+     [
+      "Recierre",
+      2.15,
+      27
+     ],
+     [
+      "Regimen",
+      3.5,
+      18
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      34
+     ],
+     [
+      "Recierre",
+      2.1,
+      9
+     ],
+     [
+      "IA",
+      2.55,
+      2
+     ],
+     [
+      "Regimen",
+      2.65,
+      35
+     ]
+    ]
+   },
+   "Recierre_ang280": {
+    "clase": "Recierre",
+    "t_evento_ms": 57.9,
+    "pre_inferencias": 34,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 95.4,
+    "retardo_publicada_ms": 145.4,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.3,
+    "conf_min_evento": 1.0,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      36
+     ],
+     [
+      "Recierre",
+      2.2,
+      26
+     ],
+     [
+      "Regimen",
+      3.5,
+      18
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      34
+     ],
+     [
+      "LoadTransfer",
+      2.1,
+      1
+     ],
+     [
+      "Recierre",
+      2.15,
+      8
+     ],
+     [
+      "IA",
+      2.55,
+      2
+     ],
+     [
+      "Regimen",
+      2.65,
+      35
+     ]
+    ]
+   },
+   "Recierre_ang340": {
+    "clase": "Recierre",
+    "t_evento_ms": 60.7,
+    "pre_inferencias": 34,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 92.7,
+    "retardo_publicada_ms": 142.7,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.3,
+    "conf_min_evento": 0.999,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      36
+     ],
+     [
+      "Recierre",
+      2.2,
+      26
+     ],
+     [
+      "Regimen",
+      3.5,
+      18
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      34
+     ],
+     [
+      "LoadTransfer",
+      2.1,
+      1
+     ],
+     [
+      "Recierre",
+      2.15,
+      8
+     ],
+     [
+      "IA",
+      2.55,
+      1
+     ],
+     [
+      "Regimen",
+      2.6,
+      36
+     ]
+    ]
+   },
+   "Recierre_ang350": {
+    "clase": "Recierre",
+    "t_evento_ms": 61.2,
+    "pre_inferencias": 34,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 92.1,
+    "retardo_publicada_ms": 142.1,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.25,
+    "conf_min_evento": 0.999,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      36
+     ],
+     [
+      "Recierre",
+      2.2,
+      25
+     ],
+     [
+      "Regimen",
+      3.45,
+      19
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      34
+     ],
+     [
+      "LoadTransfer",
+      2.1,
+      1
+     ],
+     [
+      "Recierre",
+      2.15,
+      7
+     ],
+     [
+      "LoadTransfer",
+      2.5,
+      1
+     ],
+     [
+      "Regimen",
+      2.55,
+      37
+     ]
+    ]
+   },
+   "Recierre_ang355": {
+    "clase": "Recierre",
+    "t_evento_ms": 61.4,
+    "pre_inferencias": 34,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 91.9,
+    "retardo_publicada_ms": 141.9,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.25,
+    "conf_min_evento": 0.999,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      36
+     ],
+     [
+      "Recierre",
+      2.2,
+      25
+     ],
+     [
+      "Regimen",
+      3.45,
+      19
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      34
+     ],
+     [
+      "LoadTransfer",
+      2.1,
+      1
+     ],
+     [
+      "Recierre",
+      2.15,
+      7
+     ],
+     [
+      "IA",
+      2.5,
+      1
+     ],
+     [
+      "Regimen",
+      2.55,
+      37
+     ]
+    ]
+   },
+   "IA_E03_P100MW_f5Hz_r100ms_ang000": {
+    "clase": "IA",
+    "t_evento_ms": 100.0,
+    "pre_inferencias": 34,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 103.3,
+    "retardo_publicada_ms": 153.3,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.2,
+    "conf_min_evento": 0.999,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      37
+     ],
+     [
+      "IA",
+      2.25,
+      24
+     ],
+     [
+      "Regimen",
+      3.45,
+      19
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      36
+     ],
+     [
+      "IA",
+      2.2,
+      6
+     ],
+     [
+      "Regimen",
+      2.5,
+      38
+     ]
+    ]
+   },
+   "IA_E03_P100MW_f5Hz_r100ms_ang090": {
+    "clase": "IA",
+    "t_evento_ms": 100.0,
+    "pre_inferencias": 34,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 103.3,
+    "retardo_publicada_ms": 153.3,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.2,
+    "conf_min_evento": 0.999,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      37
+     ],
+     [
+      "IA",
+      2.25,
+      24
+     ],
+     [
+      "Regimen",
+      3.45,
+      19
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      36
+     ],
+     [
+      "IA",
+      2.2,
+      6
+     ],
+     [
+      "Regimen",
+      2.5,
+      38
+     ]
+    ]
+   },
+   "IA_E03_P100MW_f5Hz_r100ms_ang180": {
+    "clase": "IA",
+    "t_evento_ms": 100.0,
+    "pre_inferencias": 34,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 103.3,
+    "retardo_publicada_ms": 153.3,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.2,
+    "conf_min_evento": 0.999,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      37
+     ],
+     [
+      "IA",
+      2.25,
+      24
+     ],
+     [
+      "Regimen",
+      3.45,
+      19
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      36
+     ],
+     [
+      "IA",
+      2.2,
+      6
+     ],
+     [
+      "Regimen",
+      2.5,
+      38
+     ]
+    ]
+   },
+   "IA_E03_P100MW_f5Hz_r100ms_ang270": {
+    "clase": "IA",
+    "t_evento_ms": 100.0,
+    "pre_inferencias": 34,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 103.3,
+    "retardo_publicada_ms": 153.3,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.2,
+    "conf_min_evento": 0.999,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      37
+     ],
+     [
+      "IA",
+      2.25,
+      24
+     ],
+     [
+      "Regimen",
+      3.45,
+      19
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      36
+     ],
+     [
+      "IA",
+      2.2,
+      6
+     ],
+     [
+      "Regimen",
+      2.5,
+      38
+     ]
+    ]
+   },
+   "IA_E11_P200MW_f12Hz_r100ms_ang000": {
+    "clase": "IA",
+    "t_evento_ms": 100.0,
+    "pre_inferencias": 34,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 103.3,
+    "retardo_publicada_ms": 153.3,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.2,
+    "conf_min_evento": 0.998,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      37
+     ],
+     [
+      "IA",
+      2.25,
+      24
+     ],
+     [
+      "Regimen",
+      3.45,
+      19
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      36
+     ],
+     [
+      "IA",
+      2.2,
+      6
+     ],
+     [
+      "Regimen",
+      2.5,
+      38
+     ]
+    ]
+   },
+   "IA_E11_P200MW_f12Hz_r100ms_ang090": {
+    "clase": "IA",
+    "t_evento_ms": 100.0,
+    "pre_inferencias": 34,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 103.3,
+    "retardo_publicada_ms": 153.3,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.2,
+    "conf_min_evento": 0.996,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      37
+     ],
+     [
+      "IA",
+      2.25,
+      24
+     ],
+     [
+      "Regimen",
+      3.45,
+      19
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      36
+     ],
+     [
+      "IA",
+      2.2,
+      2
+     ],
+     [
+      "LoadTransfer",
+      2.3,
+      2
+     ],
+     [
+      "IA",
+      2.4,
+      2
+     ],
+     [
+      "Regimen",
+      2.5,
+      38
+     ]
+    ]
+   },
+   "IA_E11_P200MW_f12Hz_r100ms_ang180": {
+    "clase": "IA",
+    "t_evento_ms": 100.0,
+    "pre_inferencias": 34,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 103.3,
+    "retardo_publicada_ms": 153.3,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.2,
+    "conf_min_evento": 0.99,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      37
+     ],
+     [
+      "IA",
+      2.25,
+      24
+     ],
+     [
+      "Regimen",
+      3.45,
+      19
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      36
+     ],
+     [
+      "IA",
+      2.2,
+      6
+     ],
+     [
+      "Regimen",
+      2.5,
+      38
+     ]
+    ]
+   },
+   "IA_E11_P200MW_f12Hz_r100ms_ang270": {
+    "clase": "IA",
+    "t_evento_ms": 100.0,
+    "pre_inferencias": 34,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 103.3,
+    "retardo_publicada_ms": 153.3,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.2,
+    "conf_min_evento": 0.999,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      37
+     ],
+     [
+      "IA",
+      2.25,
+      24
+     ],
+     [
+      "Regimen",
+      3.45,
+      19
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      36
+     ],
+     [
+      "IA",
+      2.2,
+      6
+     ],
+     [
+      "Regimen",
+      2.5,
+      38
+     ]
+    ]
+   },
+   "IA_E17_P300MW_f12Hz_r100ms_ang000": {
+    "clase": "IA",
+    "t_evento_ms": 100.0,
+    "pre_inferencias": 34,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 103.3,
+    "retardo_publicada_ms": 153.3,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.2,
+    "conf_min_evento": 0.997,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      37
+     ],
+     [
+      "IA",
+      2.25,
+      24
+     ],
+     [
+      "Regimen",
+      3.45,
+      19
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      36
+     ],
+     [
+      "IA",
+      2.2,
+      2
+     ],
+     [
+      "LoadTransfer",
+      2.3,
+      2
+     ],
+     [
+      "IA",
+      2.4,
+      2
+     ],
+     [
+      "Regimen",
+      2.5,
+      38
+     ]
+    ]
+   },
+   "IA_E17_P300MW_f12Hz_r100ms_ang090": {
+    "clase": "IA",
+    "t_evento_ms": 100.0,
+    "pre_inferencias": 34,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 103.3,
+    "retardo_publicada_ms": 153.3,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.2,
+    "conf_min_evento": 0.998,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      37
+     ],
+     [
+      "IA",
+      2.25,
+      24
+     ],
+     [
+      "Regimen",
+      3.45,
+      19
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      36
+     ],
+     [
+      "IA",
+      2.2,
+      6
+     ],
+     [
+      "Regimen",
+      2.5,
+      38
+     ]
+    ]
+   },
+   "IA_E17_P300MW_f12Hz_r100ms_ang180": {
+    "clase": "IA",
+    "t_evento_ms": 100.0,
+    "pre_inferencias": 34,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 103.3,
+    "retardo_publicada_ms": 153.3,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.2,
+    "conf_min_evento": 0.998,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      37
+     ],
+     [
+      "IA",
+      2.25,
+      24
+     ],
+     [
+      "Regimen",
+      3.45,
+      19
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      36
+     ],
+     [
+      "IA",
+      2.2,
+      6
+     ],
+     [
+      "Regimen",
+      2.5,
+      38
+     ]
+    ]
+   },
+   "IA_E17_P300MW_f12Hz_r100ms_ang270": {
+    "clase": "IA",
+    "t_evento_ms": 100.0,
+    "pre_inferencias": 34,
+    "pre_falsos_crudos": 0,
+    "pre_falsos_publicados": 0,
+    "pre_clases": {},
+    "retardo_cruda_ms": 103.3,
+    "retardo_publicada_ms": 153.3,
+    "otras_publicadas_en_evento": {},
+    "s_publicada_correcta": 1.2,
+    "conf_min_evento": 0.999,
+    "post_inferencias": 12,
+    "post_no_regimen_crudas": 0,
+    "post_clases": {
+     "Regimen": 12
+    },
+    "secuencia_publicada": [
+     [
+      "Regimen",
+      0.4,
+      37
+     ],
+     [
+      "IA",
+      2.25,
+      24
+     ],
+     [
+      "Regimen",
+      3.45,
+      19
+     ]
+    ],
+    "secuencia_cruda": [
+     [
+      "Regimen",
+      0.4,
+      36
+     ],
+     [
+      "IA",
+      2.2,
+      6
+     ],
+     [
+      "Regimen",
+      2.5,
+      38
+     ]
+    ]
+   }
+  }
+ }
+}

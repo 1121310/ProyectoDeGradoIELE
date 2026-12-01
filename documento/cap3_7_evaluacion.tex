@@ -1,0 +1,11 @@
+\subsection{Evaluación de clasificadores}\label{sec:evaluacion}
+
+Sean $TP_c$, $FP_c$ y $FN_c$ los verdaderos positivos, falsos positivos y falsos negativos de la clase $c$. La exhaustividad, la precisión y la medida F1 de la clase son~\cite{sokolova2009}
+\begin{equation}
+R_c = \frac{TP_c}{TP_c + FN_c}, \qquad P_c = \frac{TP_c}{TP_c + FP_c}, \qquad F1_c = \frac{2\,P_c R_c}{P_c + R_c},
+\end{equation}
+y el macro-F1 es su promedio sobre las clases. La matriz de confusión cuenta, para cada clase real, cuántas muestras se asignaron a cada clase predicha.
+
+Un clasificador se evalúa con datos que no vio al entrenar. Por eso las muestras se dividen en tres conjuntos. El de entrenamiento ajusta los pesos, el de validación decide cuándo parar y compara configuraciones, y el de prueba solo se usa al final~\cite{hastie2009}. Con una sola división el resultado depende de qué muestras cayeron en la prueba. La validación cruzada reduce esa dependencia. Los datos se reparten en $k$ partes llamadas pliegues y se entrena $k$ veces, cada vez probando con un pliegue distinto y entrenando con los demás. Así cada muestra se evalúa una vez con un modelo que no la vio, y el resultado se reporta como media y desviación estándar~\cite{hastie2009}. Repetir todo con varias semillas muestra además cuánto cambia el resultado por azar~\cite{bouthillier2021}.
+
+La prueba solo es válida si es independiente del entrenamiento. Varias ventanas de una misma simulación son casi iguales, y si se reparten al azar quedan copias a ambos lados. Por eso se reparten grupos completos~\cite{roberts2017}. Ese error se conoce como fuga de información~\cite{kaufman2012}. Otro riesgo es que la red aprenda atajos y acierte por detalles accidentales de los datos~\cite{geirhos2020}. Para detectarlo se usa la oclusión, que consiste en borrar la parte de la entrada que debería decidir la clase y comprobar que la respuesta cambia~\cite{zeiler2014}.

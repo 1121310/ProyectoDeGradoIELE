@@ -1,0 +1,73 @@
+{
+  "run_id": "norm_ventana",
+  "nota": {
+    "tramo": "solo el intervalo del evento sustituido por régimen previo; queda el régimen posterior",
+    "resto": "todo desde el inicio del evento sustituido: ventana de régimen previo puro"
+  },
+  "original": {
+    "accuracy": 1.0,
+    "p_clase_real_media": 0.9930346012115479,
+    "accuracy_por_clase": {
+      "CapBank": 1.0,
+      "LoadTransfer": 1.0,
+      "Recierre": 1.0,
+      "IA": 1.0
+    },
+    "p_clase_real_por_clase": {
+      "CapBank": 0.9905751943588257,
+      "LoadTransfer": 0.9963300228118896,
+      "Recierre": 0.9979302287101746,
+      "IA": 0.9882587194442749
+    },
+    "prediccion_mas_frecuente_por_clase": {
+      "CapBank": "CapBank",
+      "LoadTransfer": "LoadTransfer",
+      "Recierre": "Recierre",
+      "IA": "IA"
+    }
+  },
+  "tramo": {
+    "accuracy": 0.7619047619047619,
+    "p_clase_real_media": 0.7553014159202576,
+    "accuracy_por_clase": {
+      "CapBank": 1.0,
+      "LoadTransfer": 1.0,
+      "Recierre": 0.0,
+      "IA": 1.0
+    },
+    "p_clase_real_por_clase": {
+      "CapBank": 0.9900736212730408,
+      "LoadTransfer": 0.9966244101524353,
+      "Recierre": 0.0005854013725183904,
+      "IA": 0.9874855875968933
+    },
+    "prediccion_mas_frecuente_por_clase": {
+      "CapBank": "CapBank",
+      "LoadTransfer": "LoadTransfer",
+      "Recierre": "IA",
+      "IA": "IA"
+    }
+  },
+  "resto": {
+    "accuracy": 0.2857142857142857,
+    "p_clase_real_media": 0.2881532311439514,
+    "accuracy_por_clase": {
+      "CapBank": 0.0,
+      "LoadTransfer": 0.0,
+      "Recierre": 0.0,
+      "IA": 1.0
+    },
+    "p_clase_real_por_clase": {
+      "CapBank": 0.0016594059998169541,
+      "LoadTransfer": 0.023031387478113174,
+      "Recierre": 0.0005700243636965752,
+      "IA": 0.9874855875968933
+    },
+    "prediccion_mas_frecuente_por_clase": {
+      "CapBank": "LoadTransfer",
+      "LoadTransfer": "IA",
+      "Recierre": "IA",
+      "IA": "IA"
+    }
+  }
+}

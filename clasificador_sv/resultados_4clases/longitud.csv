@@ -1,0 +1,4 @@
+run_id,modelo,fs,pasos,canales,norm,augment,semilla,accuracy_validacion,perdida_validacion_min,accuracy,f1_macro,accuracy_prueba_desplazada_media,errores,epocas,segundos_por_epoca,segundos_entrenamiento,parametros
+base_fs600,tabla_v,600,238,todos,zscore,False,42,1.0,3.870148793794215e-05,1.0,1.0,0.5326530612244897,0,46,5.84,268.7,31780
+base_fs1200,tabla_v,1200,476,todos,zscore,False,42,1.0,4.9707217840477824e-05,1.0,1.0,0.47482993197278917,0,29,15.23,441.7,31780
+base_fs4800,tabla_v,4800,1904,todos,zscore,False,42,1.0,3.95537972508464e-05,1.0,1.0,0.39047619047619053,0,37,59.47,2200.6,31780

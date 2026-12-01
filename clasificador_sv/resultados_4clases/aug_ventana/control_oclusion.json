@@ -1,0 +1,73 @@
+{
+  "run_id": "aug_ventana",
+  "nota": {
+    "tramo": "solo el intervalo del evento sustituido por régimen previo; queda el régimen posterior",
+    "resto": "todo desde el inicio del evento sustituido: ventana de régimen previo puro"
+  },
+  "original": {
+    "accuracy": 0.9897959183673469,
+    "p_clase_real_media": 0.9466775059700012,
+    "accuracy_por_clase": {
+      "CapBank": 1.0,
+      "LoadTransfer": 0.9857142857142858,
+      "Recierre": 1.0,
+      "IA": 0.9761904761904762
+    },
+    "p_clase_real_por_clase": {
+      "CapBank": 0.9916512370109558,
+      "LoadTransfer": 0.9102055430412292,
+      "Recierre": 0.9989945292472839,
+      "IA": 0.895995020866394
+    },
+    "prediccion_mas_frecuente_por_clase": {
+      "CapBank": "CapBank",
+      "LoadTransfer": "LoadTransfer",
+      "Recierre": "Recierre",
+      "IA": "IA"
+    }
+  },
+  "tramo": {
+    "accuracy": 0.7346938775510204,
+    "p_clase_real_media": 0.6991404891014099,
+    "accuracy_por_clase": {
+      "CapBank": 1.0,
+      "LoadTransfer": 0.9857142857142858,
+      "Recierre": 0.0,
+      "IA": 0.9166666666666666
+    },
+    "p_clase_real_por_clase": {
+      "CapBank": 0.9836565256118774,
+      "LoadTransfer": 0.9082325100898743,
+      "Recierre": 0.0042885360307991505,
+      "IA": 0.8668438792228699
+    },
+    "prediccion_mas_frecuente_por_clase": {
+      "CapBank": "CapBank",
+      "LoadTransfer": "LoadTransfer",
+      "Recierre": "IA",
+      "IA": "IA"
+    }
+  },
+  "resto": {
+    "accuracy": 0.7380952380952381,
+    "p_clase_real_media": 0.7028691172599792,
+    "accuracy_por_clase": {
+      "CapBank": 1.0,
+      "LoadTransfer": 1.0,
+      "Recierre": 0.0,
+      "IA": 0.9166666666666666
+    },
+    "p_clase_real_por_clase": {
+      "CapBank": 0.9730116724967957,
+      "LoadTransfer": 0.9346580505371094,
+      "Recierre": 0.004167741164565086,
+      "IA": 0.8668438792228699
+    },
+    "prediccion_mas_frecuente_por_clase": {
+      "CapBank": "CapBank",
+      "LoadTransfer": "LoadTransfer",
+      "Recierre": "IA",
+      "IA": "IA"
+    }
+  }
+}

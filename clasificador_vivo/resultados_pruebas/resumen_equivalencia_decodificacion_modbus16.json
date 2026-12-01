@@ -1,0 +1,254 @@
+{
+ "equivalencia": {
+  "pasa": false,
+  "ventanas": 378,
+  "dif_max": 6.016311645540284e-07,
+  "clases_distintas": 0,
+  "no_encontradas": 0,
+  "preprocesado_identico": false,
+  "tolerancia": 0.0001
+ },
+ "decodificacion": {
+  "pasa": true,
+  "ventanas": 56,
+  "exactas": 56,
+  "casos": {
+   "CapBank_ang020": {
+    "clase": "CapBank",
+    "muestras": 29767,
+    "huecos": 0,
+    "inicios": [
+     7088,
+     9008,
+     10929,
+     12849,
+     14770,
+     16690,
+     18611
+    ],
+    "escala": [
+     1.0,
+     1.0
+    ],
+    "tramas": 29767,
+    "asdus": 29767,
+    "otros_svid": 0,
+    "errores_decodificacion": 0,
+    "muestras_calidad_no_cero": 0,
+    "appids": [
+     "0x4001"
+    ],
+    "svids": [
+     "MU01_MU01"
+    ]
+   },
+   "CapBank_ang025": {
+    "clase": "CapBank",
+    "muestras": 29761,
+    "huecos": 0,
+    "inicios": [
+     7100,
+     9021,
+     10941,
+     12861,
+     14782,
+     16702,
+     18623
+    ],
+    "escala": [
+     1.0,
+     1.0
+    ],
+    "tramas": 29761,
+    "asdus": 29761,
+    "otros_svid": 0,
+    "errores_decodificacion": 0,
+    "muestras_calidad_no_cero": 0,
+    "appids": [
+     "0x4001"
+    ],
+    "svids": [
+     "MU01_MU01"
+    ]
+   },
+   "LoadTransfer_ang060": {
+    "clase": "LoadTransfer",
+    "muestras": 29953,
+    "huecos": 0,
+    "inicios": [
+     6909,
+     8830,
+     10750,
+     12671,
+     14591,
+     16512,
+     18432
+    ],
+    "escala": [
+     1.0,
+     1.0
+    ],
+    "tramas": 29953,
+    "asdus": 29953,
+    "otros_svid": 0,
+    "errores_decodificacion": 0,
+    "muestras_calidad_no_cero": 0,
+    "appids": [
+     "0x4001"
+    ],
+    "svids": [
+     "MU01_MU01"
+    ]
+   },
+   "LoadTransfer_ang065": {
+    "clase": "LoadTransfer",
+    "muestras": 29857,
+    "huecos": 0,
+    "inicios": [
+     7090,
+     9010,
+     10931,
+     12851,
+     14772,
+     16692,
+     18613
+    ],
+    "escala": [
+     1.0,
+     1.0
+    ],
+    "tramas": 29857,
+    "asdus": 29857,
+    "otros_svid": 0,
+    "errores_decodificacion": 0,
+    "muestras_calidad_no_cero": 0,
+    "appids": [
+     "0x4001"
+    ],
+    "svids": [
+     "MU01_MU01"
+    ]
+   },
+   "Recierre_ang080": {
+    "clase": "Recierre",
+    "muestras": 29857,
+    "huecos": 0,
+    "inicios": [
+     7181,
+     9101,
+     11022,
+     12942,
+     14863,
+     16783,
+     18704
+    ],
+    "escala": [
+     1.0,
+     10.0
+    ],
+    "tramas": 29857,
+    "asdus": 29857,
+    "otros_svid": 0,
+    "errores_decodificacion": 0,
+    "muestras_calidad_no_cero": 0,
+    "appids": [
+     "0x4001"
+    ],
+    "svids": [
+     "MU01_MU01"
+    ]
+   },
+   "Recierre_ang100": {
+    "clase": "Recierre",
+    "muestras": 29857,
+    "huecos": 0,
+    "inicios": [
+     7160,
+     9081,
+     11001,
+     12922,
+     14842,
+     16763,
+     18683
+    ],
+    "escala": [
+     1.0,
+     10.0
+    ],
+    "tramas": 29857,
+    "asdus": 29857,
+    "otros_svid": 0,
+    "errores_decodificacion": 0,
+    "muestras_calidad_no_cero": 0,
+    "appids": [
+     "0x4001"
+    ],
+    "svids": [
+     "MU01_MU01"
+    ]
+   },
+   "IA_E03_P100MW_f5Hz_r100ms_ang000": {
+    "clase": "IA",
+    "muestras": 29830,
+    "huecos": 0,
+    "inicios": [
+     7078,
+     8999,
+     10919,
+     12840,
+     14760,
+     16681,
+     18601
+    ],
+    "escala": [
+     1.0,
+     2.5
+    ],
+    "tramas": 29830,
+    "asdus": 29830,
+    "otros_svid": 0,
+    "errores_decodificacion": 0,
+    "muestras_calidad_no_cero": 0,
+    "appids": [
+     "0x4001"
+    ],
+    "svids": [
+     "MU01_MU01"
+    ]
+   },
+   "IA_E03_P100MW_f5Hz_r100ms_ang090": {
+    "clase": "IA",
+    "muestras": 29764,
+    "huecos": 0,
+    "inicios": [
+     7098,
+     9018,
+     10939,
+     12859,
+     14780,
+     16700,
+     18621
+    ],
+    "escala": [
+     1.0,
+     2.5
+    ],
+    "tramas": 29764,
+    "asdus": 29764,
+    "otros_svid": 0,
+    "errores_decodificacion": 0,
+    "muestras_calidad_no_cero": 0,
+    "appids": [
+     "0x4001"
+    ],
+    "svids": [
+     "MU01_MU01"
+    ]
+   }
+  }
+ },
+ "modbus16": {
+  "pasa": true,
+  "resumen": "Resumen: 16 pruebas, 0 fallas"
+ }
+}

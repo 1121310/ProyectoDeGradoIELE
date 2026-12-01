@@ -1,0 +1,20 @@
+{
+  "run_id": "abl_tensiones",
+  "entrenado_con_desplazamiento": false,
+  "accuracy_sin_desplazar": 0.9727891156462585,
+  "accuracy_desplazada_media": 0.2945578231292517,
+  "accuracy_desplazada_desv": 0.015377761299941926,
+  "por_clase_sin_desplazar": {
+    "CapBank": 1.0,
+    "LoadTransfer": 1.0,
+    "Recierre": 1.0,
+    "IA": 0.9047619047619048
+  },
+  "por_clase_desplazada": {
+    "CapBank": 0.20428571428571426,
+    "LoadTransfer": 0.04142857142857143,
+    "Recierre": 0.1,
+    "IA": 0.7428571428571429
+  },
+  "repeticiones": 10
+}

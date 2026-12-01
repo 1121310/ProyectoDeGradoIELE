@@ -1,0 +1,94 @@
+{
+  "accuracy": 0.9727891156462585,
+  "f1_macro": 0.9739864864864866,
+  "precision_macro": 0.9743589743589743,
+  "recall_macro": 0.9761904761904762,
+  "por_clase": {
+    "CapBank": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "soporte": 70
+    },
+    "LoadTransfer": {
+      "precision": 0.8974358974358975,
+      "recall": 1.0,
+      "f1": 0.945945945945946,
+      "soporte": 70
+    },
+    "Recierre": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "soporte": 70
+    },
+    "IA": {
+      "precision": 1.0,
+      "recall": 0.9047619047619048,
+      "f1": 0.9500000000000001,
+      "soporte": 84
+    }
+  },
+  "matriz_confusion": [
+    [
+      70,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      70,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      70,
+      0
+    ],
+    [
+      0,
+      8,
+      0,
+      76
+    ]
+  ],
+  "clases": [
+    "CapBank",
+    "LoadTransfer",
+    "Recierre",
+    "IA"
+  ],
+  "n_ventanas": 294,
+  "run_id": "abl_tensiones",
+  "accuracy_validacion": 0.9761904761904762,
+  "perdida_validacion_min": 0.08508183807134628,
+  "accuracy_prueba_desplazada_media": 0.3013605442176871,
+  "accuracy_prueba_desplazada_desv": 0.024584096598085234,
+  "diagnostico_salidas": {
+    "vectores_distintos": 239,
+    "ventanas": 294,
+    "desv_por_clase": {
+      "CapBank": 0.42432501912117004,
+      "LoadTransfer": 0.3790248930454254,
+      "Recierre": 0.4257298409938812,
+      "IA": 0.39849433302879333
+    },
+    "confianza_media": 0.9388412237167358,
+    "confianza_minima": 0.4417772591114044,
+    "salida_constante": false
+  },
+  "epocas": 70,
+  "mejor_epoca": 60,
+  "segundos_entrenamiento": 565.2,
+  "segundos_por_epoca": 8.07,
+  "pasos": 238,
+  "parametros": 31012,
+  "tamanos": {
+    "entrenamiento": 1433,
+    "validacion": 294,
+    "prueba": 294
+  }
+}

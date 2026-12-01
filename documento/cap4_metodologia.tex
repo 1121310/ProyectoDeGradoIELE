@@ -1,0 +1,198 @@
+\section{METODOLOGÍA}
+
+\subsection{Visión general}
+
+El trabajo se desarrolló en siete pasos encadenados (Fig.~\ref{fig:flujo_hil}). Primero se modelaron los eventos y se barrieron 72 casos por evento. Luego se preparó un modelo de la Typhoon por caso, se reprodujo cada caso en el banco capturando los SV y se armó el conjunto de datos. Con esos datos se entrenó y evaluó la LSTM, y por último se ejecutó en vivo con enlace al RTAC. Un mismo programa automatiza los pasos dos a cinco, otro entrena y evalúa la red y una aplicación hace la clasificación en vivo.
+
+\subsection{Modelado de los eventos}
+
+Siguiendo a~\cite{pacheco2025}, cada simulación dura 0,4~s con paso de 1~$\mu$s, y el instante de la maniobra se desplaza en pasos de 5$^\circ$ de la onda de tensión, lo que da 72 casos por evento. Todos los sistemas operan a 230~kV y 60~Hz para que los eventos no se distingan por la tensión. Los parámetros que la referencia no publica se calcularon en MATLAB y se marcan como supuestos en la Tabla~\ref{tab:parametros}.
+
+El banco de capacitores sigue la Fig.~6 de~\cite{pacheco2025}. Un banco de 30~Mvar se conecta a una red que alimenta una carga de 100~MW y produce una corriente de inserción que depende del punto de la onda~\cite{greenwood1991}. La transferencia de carga sigue la Fig.~8 de~\cite{pacheco2025}. Una carga de 100~MW pasa de una fuente a otra sin que las fuentes queden en paralelo. El recierre tripolar usa la línea de 100~km de~\cite{tovar2024}, modelada con JMarti~\cite{marti1982}. Una falla de la fase~A a tierra se despeja abriendo las tres fases y la línea se recierra 0,25~s después del inicio de la falla. El caso de 0$^\circ$ se validó frente al cálculo analítico de la corriente de falla, con una diferencia menor al 2\,\%.
+
+La Fig.~\ref{fig:atp} muestra los tres modelos en ATPDraw y la Fig.~\ref{fig:tiempos} la secuencia de maniobras de cada uno.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.46\linewidth]{cap_diagrama.png}\hfill
+\includegraphics[width=0.50\linewidth]{lt_diagrama.png}\\[4pt]
+\includegraphics[width=0.92\linewidth]{rc_diagrama.png}
+\caption{Modelos en ATPDraw. Arriba, conexión del banco de capacitores (izquierda, basado en la Fig.~6 de~\cite{pacheco2025}) y transferencia de carga (derecha, basado en la Fig.~8 de~\cite{pacheco2025}). Abajo, recierre tripolar con el sistema de~\cite{tovar2024}; en cada extremo los grupos de disparo y de recierre están en paralelo.}
+\label{fig:atp}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\newcommand{\tdfila}[2]{\node[anchor=east, align=right, font=\footnotesize] at (-0.006,#1) {#2};}
+\newcommand{\tdbar}[5]{\draw[#4] (#2,#1-0.14) rectangle (#3,#1+0.14); \node[font=\scriptsize, inner sep=1pt] at ({(#2+#3)/2},#1) {#5};}
+\newcommand{\tdoff}[4]{\draw[black!50, densely dashed] (#2,#1) -- (#3,#1); \node[font=\scriptsize\itshape, text=black!65, fill=white, inner sep=1pt] at ({(#2+#3)/2},#1) {#4};}
+\newcommand{\tdev}[5]{\draw[black!70, densely dashed] (#1,#2) -- (#1,#3); \node[font=\scriptsize, align=center, anchor=#5, inner sep=2pt] at (#1,#3) {#4};}
+\newcommand{\tdeje}[1]{\draw[black!60] (0,#1) -- (0.4,#1);
+  \foreach \t/\l in {0/{0}, 0.05/{0,05}, 0.1/{0,10}, 0.15/{0,15}, 0.2/{0,20}, 0.25/{0,25}, 0.3/{0,30}, 0.35/{0,35}, 0.4/{0,40}}
+    {\draw[black!60] (\t,#1) -- (\t,#1-0.07) node[below, font=\scriptsize, inner sep=1.5pt] {\l};}}
+\newcommand{\tdejesin}[1]{\draw[black!60] (0,#1) -- (0.4,#1); \foreach \t in {0,0.05,...,0.4} {\draw[black!60] (\t,#1) -- (\t,#1-0.07);}}
+\newcommand{\tdtit}[2]{\node[anchor=west, font=\footnotesize\bfseries] at (-0.15,#1) {#2};}
+\begin{tikzpicture}[x=27cm, y=1cm,
+  on/.style={draw=black!60, fill=black!10},
+  osc/.style={draw=black, fill=black!75},
+  med/.style={draw=black!60, fill=black!30},
+  atr/.style={draw=black!60, pattern=north east lines, pattern color=black!45}]
+  % (a) banco
+  \tdtit{0.00}{(a) Conexión del banco de capacitores}
+  \fill[black!7] (0.096,-1.48) rectangle (0.1124,-0.42);
+  \tdev{0.096}{-1.48}{-0.42}{Cierre de A, B y C\\0,096--0,112\,s}{south west}
+  \tdfila{-0.88}{Red y carga de 100\,MW}  \tdbar{-0.88}{0}{0.4}{on}{energizadas}
+  \tdfila{-1.3}{Banco de 30\,Mvar}  \tdoff{-1.3}{0}{0.096}{desconectado}  \tdbar{-1.3}{0.096}{0.4}{on}{conectado}
+  \tdejesin{-1.62}
+  % (b) transferencia
+  \tdtit{-2.17}{(b) Transferencia de carga}
+  \fill[black!7] (0.196,-4.49) rectangle (0.2124,-2.59);
+  \tdev{0.196}{-4.49}{-2.59}{Apertura\\0,196--0,212\,s}{south east}
+  \tdev{0.221}{-4.49}{-2.59}{Cierre\\+25\,ms}{south west}
+  \tdfila{-3.05}{Fuentes y cargas de 50\,MW}  \tdbar{-3.05}{0}{0.4}{on}{}  \node[font=\scriptsize] at (0.098,-3.05) {conectadas};
+  \tdfila{-3.47}{Interruptor de la fuente 1}  \tdbar{-3.47}{0}{0.196}{on}{cerrado}  \tdoff{-3.47}{0.196}{0.4}{abierto}
+  \tdfila{-3.89}{Interruptor de la fuente 2}  \tdoff{-3.89}{0}{0.221}{abierto}  \tdbar{-3.89}{0.221}{0.4}{on}{cerrado}
+  \tdfila{-4.31}{Carga central de 100\,MW}  \tdbar{-4.31}{0}{0.196}{on}{alimentada por la fuente 1}  \tdoff{-4.31}{0.196}{0.221}{}  \tdbar{-4.31}{0.221}{0.4}{on}{alimentada por la fuente 2}
+  \tdejesin{-4.63}
+  % (c) recierre
+  \tdtit{-5.18}{(c) Recierre tripolar}
+  \fill[black!7] (0.045,-7.5) rectangle (0.0614,-5.6);
+  \tdev{0.045}{-7.5}{-5.6}{Falla\\0,045--0,061\,s}{south}
+  \tdev{0.145}{-7.5}{-5.6}{Disparo\\+0,10\,s}{south east}
+  \tdev{0.195}{-7.5}{-5.6}{Extinción\\+0,15\,s}{south west}
+  \tdev{0.295}{-7.5}{-5.6}{Recierre\\+0,25\,s}{south}
+  \tdfila{-6.06}{Interruptores de línea}  \tdbar{-6.06}{0}{0.145}{on}{cerrados}  \tdoff{-6.06}{0.145}{0.295}{abiertos}  \tdbar{-6.06}{0.295}{0.4}{on}{cerrados}
+  \tdfila{-6.48}{Línea, fase A}  \tdbar{-6.48}{0}{0.045}{on}{normal}  \tdbar{-6.48}{0.045}{0.145}{osc}{\color{white}en falla}  \tdbar{-6.48}{0.145}{0.195}{med}{descarga}  \tdoff{-6.48}{0.195}{0.295}{desenergizada}  \tdbar{-6.48}{0.295}{0.4}{on}{normal}
+  \tdfila{-6.9}{Línea, fases B y C}  \tdbar{-6.9}{0}{0.145}{on}{energizadas}  \tdbar{-6.9}{0.145}{0.295}{atr}{\setlength{\fboxsep}{1pt}\colorbox{white}{\scriptsize carga atrapada (DC)}}  \tdbar{-6.9}{0.295}{0.4}{on}{energizadas}
+  \tdfila{-7.32}{Falla A-T ($R_f = 5~\Omega$)}  \tdbar{-7.32}{0.045}{0.195}{osc}{\color{white}activa}
+  \tdeje{-7.64}
+\end{tikzpicture}
+\caption{Diagramas de tiempos para $\theta = 0^\circ$: (a) conexión del banco de capacitores, (b) transferencia de carga y (c) recierre tripolar. La franja gris marca el barrido de $\theta$ de 0 a 355$^\circ$; los instantes siguientes se desplazan lo mismo.}
+\label{fig:tiempos}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Parámetros principales de los sistemas simulados.}
+\label{tab:parametros}
+\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm}X>{\raggedright\arraybackslash}p{2.2cm}}
+\toprule
+Evento & Parámetros & Origen \\
+\midrule
+Banco & Red 5000~MVA, X/R = 10; banco 30~Mvar, $C_Y = 1{,}504~\mu$F por fase; línea Bergeron de 50~km; carga 100~MW & Supuesto \\
+Transferencia & Línea $\pi$ de 50~km ($R_1 = 0{,}03$, $X_1 = 0{,}35~\Omega$/km); carga central 100~MW y fijas 50~MW, fp 0,9; tiempo muerto 25~ms & Supuesto y calculado \\
+Recierre & Fuentes de 235~kV a 20$^\circ$ (10\,509~MVA) y 230~kV a 0$^\circ$ (2240~MVA); 2 tramos JMarti de 50~km; falla A-T, 5~$\Omega$ & \cite{tovar2024}; tiempos supuestos \\
+IA & 100, 200 o 300~MW; oscilación de 1,33, 5 o 12~Hz; rampa de 100 o 250~ms; 4 ángulos & Supuesto, según~\cite{choukse2024} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El entrenamiento de IA se generó como un evento sintético propio. Una barra de 230~kV con un equivalente de Thévenin alimenta un centro de datos que parte de un consumo de reposo, sube en rampa al iniciar el entrenamiento y luego oscila por la alternancia entre cálculo y comunicación de las GPU~\cite{choukse2024}. Su potencia es
+\begin{equation}
+P(t) = P_r + \left(P_e - P_r\right) r(t) + m\,P_e\,r(t)\,g(t)
+\label{eq:ia_potencia}
+\end{equation}
+donde $P_e$ es la potencia de entrenamiento, $P_r = 0{,}34\,P_e$ la de reposo, $r(t)$ una rampa de 0 a 1 que empieza en 0,1~s, $g(t)$ una oscilación periódica de frecuencia $f$ y $m$ su profundidad, entre 6 y 14\,\%. La carga se modela con potencia constante, y a su corriente se le suman los armónicos típicos de los rectificadores.
+
+Las combinaciones de $P_e$ (100, 200 o 300~MW), $f$ (1,33, 5 o 12~Hz) y la duración de la rampa (100 o 250~ms) dan 18 perfiles. En el banco se reprodujeron 72 casos, los 18 perfiles con cuatro ángulos iniciales, porque en este evento la forma depende del perfil y casi nada del ángulo.
+
+\subsection{Del caso simulado a los Sampled Values}
+
+Las señales de ATPDraw se exportan cada 10~$\mu$s y se llevan al paso de 100~$\mu$s que reproduce la Typhoon, filtrándolas antes de reducir la tasa~\cite{oppenheim2010}. Para cada caso se compila un modelo de la Typhoon que saca las tres tensiones y las tres corrientes por sus salidas analógicas, con un máximo de 7,07~V pico. El CMS~356 amplifica esas salidas con 60~V/V en tensión y 6,4~A/V en corriente~\cite{omicron356}. En la Typhoon 1~V equivale a 115~kV en tensión. En corriente equivale a 512~A en el banco y la transferencia, 1280~A en la IA y 5120~A en el recierre, porque su corriente de falla supera los 7~kA.
+
+La MU320E publica los SV a 4800 muestras por segundo, sincronizada por PTP con el RT434~\cite{mu320e,rt43x}. El switch S20 copia ese tráfico hacia una tarjeta de red del PC, donde se guardan las tramas~\cite{wireshark} y un programa propio extrae el contador de muestras y las seis señales de fase~\cite{uca92le}. La MU tenía relaciones de transformación distintas a las supuestas. En lugar de reconfigurarla a mitad del trabajo, se midió el factor entre el valor publicado y el simulado (3,372 en tensión y 0,300 en corriente) y se corrigió antes de entrenar.
+
+Cada caso se reproduce en bucle y cada repetición se recorta en una ventana de 0,4~s, alineada con el inicio del caso. Así salen unas siete ventanas por captura. Las primeras 16 muestras de cada ventana tienen un salto por el reinicio de la Typhoon y se descartan. La Tabla~\ref{tab:dataset} resume el conjunto de datos y la Fig.~\ref{fig:ondas} muestra una ventana de cada clase.
+
+\begin{table}[H]
+\centering
+\caption{Conjunto de datos de SV capturado en el banco HIL.}
+\label{tab:dataset}
+\small
+\begin{tabular}{lrrrl}
+\toprule
+Clase & Casos & Ventanas & Grupos & Variación entre casos \\
+\midrule
+Banco de capacitores (CapBank) & 72 & 509 & 36 & Ángulo de cierre \\
+Transferencia de carga (LoadTransfer) & 72 & 504 & 36 & Ángulo de apertura \\
+Recierre tripolar (Recierre) & 72 & 504 & 36 & Ángulo de la falla \\
+Entrenamiento de IA (IA) & 72 & 504 & 18 & 18 perfiles $\times$ 4 ángulos \\
+Régimen permanente (Regimen) & -- & 576 & los mismos & 2 ventanas por caso \\
+\midrule
+Total & 288 & 2597 & 126 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{ondas_por_clase.png}
+\caption{Corrientes (izquierda) y tensiones (derecha) de una ventana de cada clase, reconstruidas a partir de los SV de la MU320E. En gris, el tramo del evento.}
+\label{fig:ondas}
+\end{figure}
+
+Cada evento sale de un circuito distinto, con su propio nivel de corriente, y el tramo anterior al evento ya identifica el circuito. Una red podría entonces acertar sin mirar el evento. Para obligarla a mirarlo se agregó una quinta clase, el régimen permanente, con ventanas de los mismos circuitos sin evento. Como no había capturas sin evento, cada ventana de régimen se arma con los dos primeros ciclos útiles de una ventana real, repetidos hasta completar 0,4~s. Se usan dos ventanas por caso, 576 en total, y cada una pertenece al grupo de su caso de origen. La Fig.~\ref{fig:dataset} resume cómo se llega a las 2597 ventanas.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{pryg_casos_clases_etc.png}
+\caption{Construcción del conjunto de datos, desde las cinco clases hasta las 2597 ventanas.}
+\label{fig:dataset}
+\end{figure}
+
+\subsection{Preprocesamiento y arquitectura}
+
+Antes de entrar a la red, cada ventana se reduce de 4800 a 600 muestras por segundo con un filtro que evita el aliasing. Así la ventana queda en 238 pasos y conserva la fundamental y los armónicos hasta el quinto.
+
+Después se normaliza, y se compararon dos formas de hacerlo. La z-score usa la media y la desviación estándar de todo el conjunto de entrenamiento, por lo que la red sigue viendo cuánta corriente lleva cada circuito. La normalización por ventana usa solo la propia ventana. Las tensiones se dividen por el valor pico nominal de fase y las corrientes por su valor RMS en la ventana,
+\begin{equation}
+\tilde{v}_p(n) = \frac{v_p(n)}{V_n}, \quad V_n = \frac{230\sqrt{2}}{\sqrt{3}}~\text{kV}, \qquad
+\tilde{i}_p(n) = \frac{i_p(n)}{I_{\text{rms}}}, \quad I_{\text{rms}} = \sqrt{\frac{1}{3N}\sum_{p}\sum_{n=1}^{N} i_p(n)^2},
+\end{equation}
+donde $p$ es la fase y $N$ el número de pasos. Con esto todas las ventanas quedan en la misma escala. La red ya no puede distinguir los circuitos por su nivel de corriente y tiene que fijarse en la forma de la señal, que es donde está el evento~\cite{dau2019}.
+
+La red es la de la Tabla~V de~\cite{pacheco2025}, con cinco salidas en lugar de cuatro (Tabla~\ref{tab:arquitectura}). La primera LSTM recorre los 238 pasos, la segunda resume la secuencia y la capa softmax entrega la probabilidad de cada clase. En total tiene 31\,813 parámetros. Como comparación se probó una variante que agrega dos capas convolucionales antes de la primera LSTM~\cite{ismailfawaz2019}.
+
+\begin{table}[H]
+\centering
+\caption{Arquitectura usada en todos los experimentos, tomada de la Tabla~V de~\cite{pacheco2025}.}
+\label{tab:arquitectura}
+\small
+\begin{tabular}{llccr}
+\toprule
+Capa & Tipo & Unidades & Activación & Pesos \\
+\midrule
+1 & LSTM, devuelve la secuencia & 64 & tanh & 18\,176 \\
+2 & Dropout 20\,\% & -- & -- & -- \\
+3 & LSTM, devuelve el último estado & 32 & tanh & 12\,416 \\
+4 & Dropout 20\,\% & -- & -- & -- \\
+5 & Densa & 32 & ReLU & 1\,056 \\
+6 & Densa & 5 & softmax & 165 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Entrenamiento}
+
+El entrenamiento es supervisado y el gradiente se calcula por retropropagación a través del tiempo~\cite{goodfellow2016}. Se usó entropía cruzada categórica como pérdida, el optimizador Adam~\cite{kingma2015} con tasa de aprendizaje de $10^{-3}$, lotes de 32 ventanas y un máximo de 100 épocas. La parada temprana detiene el entrenamiento si la pérdida de validación no mejora en 10 épocas y conserva los pesos de la mejor época~\cite{prechelt1998}. Junto con el dropout~\cite{srivastava2014}, limita el sobreajuste. Las clases tienen entre 504 y 576 ventanas y no hizo falta balancearlas. Las semillas se fijan para que los resultados se puedan repetir. Se usaron TensorFlow y Keras~\cite{abadi2016,chollet2015}, SciPy~\cite{virtanen2020} y scikit-learn~\cite{pedregosa2011}.
+
+Cuando se entrena con el evento desplazado (Sección~\ref{sec:controles}) la pérdida tarda decenas de épocas en empezar a bajar, y la parada temprana cortaba el entrenamiento antes de que la red aprendiera. Por eso en esas corridas se completan las 100 épocas y se guardan los mejores pesos.
+
+\subsection{Partición y validación cruzada}
+
+Las siete ventanas de un caso son repeticiones de la misma simulación, así que no se reparten por separado sino por grupos (Sección~3.7). En los eventos de ATPDraw los casos de $\theta$ y $\theta + 180^\circ$ son casi el espejo uno del otro y forman un grupo, lo que da 36 grupos por evento. En la IA el grupo es el perfil, con 18 grupos. Cada ventana de régimen pertenece al grupo de su caso de origen. En total hay 126 grupos, y antes de cada entrenamiento se comprueba que ningún grupo aparezca en dos conjuntos.
+
+Para comparar configuraciones se usó una partición fija por grupos, con 1841 ventanas de entrenamiento, 378 de validación y 378 de prueba. Para medir cuánto depende el resultado de esa partición se hizo además una validación cruzada por grupos de cinco pliegues. En cada ronda un pliegue es la prueba, una parte de los demás sirve de validación y el resto se usa para entrenar. Todo se repitió con tres semillas, lo que da 15 entrenamientos por configuración.
+
+\subsection{Experimentos y controles contra atajos}\label{sec:controles}
+
+La red es siempre la misma y solo cambian los datos o el entrenamiento. A partir de la línea base, con seis canales, z-score y 600~Hz, se probaron tasas de 1200 y 4800~Hz, solo corrientes o solo tensiones, la normalización por ventana y la variante convolucional. Además se aplicaron tres controles para comprobar que la red mira el evento. En el control de régimen previo la red solo ve los primeros 37~ms de cada ventana, antes del evento, y si aun así acierta es porque reconoce el circuito. En la oclusión se borra el evento reemplazándolo por la continuación de los primeros ciclos~\cite{zeiler2014}, y la respuesta correcta pasa a ser régimen. En el desplazamiento el evento se mueve a una posición aleatoria de la ventana, y si la exactitud cae es porque la red usaba el instante del evento como pista. Ese mismo desplazamiento se usó también en el entrenamiento como aumento de datos~\cite{iwana2021}.
+
+\subsection{Clasificación en vivo y enlace con el RTAC}
+
+Para clasificar en línea se desarrolló una aplicación que recibe los SV de la MU y guarda siempre los últimos 0,4~s, como una ventana que se desliza en el tiempo. Cada 50~ms esa ventana pasa por el mismo preprocesamiento y el mismo modelo del entrenamiento, sin ningún cambio. Sus probabilidades coinciden con las calculadas fuera de línea, con una diferencia máxima de $6{,}0 \times 10^{-7}$. Para evitar falsas alarmas, un evento solo se publica si su probabilidad supera 0,5 en dos inferencias seguidas, y se mantiene al menos 1~s. Si se pierden tramas, la aplicación publica $-1$ para indicar que el resultado no es válido.
+
+El resultado se envía al SEL-3555 RTAC por Modbus TCP~\cite{modbus2012,sel3555}, y el RTAC lo consulta cada 500~ms.
+
+La aplicación se probó primero sin red con 42 casos. Luego se probó con el banco completo el 18 de noviembre de 2026, reproduciendo durante unos 40~s un caso de cada evento y uno de régimen después de conectar el banco, con unas 830 inferencias por caso. El enlace Modbus se verificó con un cliente en el mismo PC y con el proyecto del RTAC fuera de línea.

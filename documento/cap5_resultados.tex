@@ -1,0 +1,110 @@
+\section{RESULTADOS Y ANÁLISIS}
+
+\subsection{Conjunto de datos y línea base}
+
+Los cuatro eventos se reprodujeron completos en el banco, con 288 casos y 2021 ventanas con evento. La Fig.~\ref{fig:ondas} muestra que los SV conservan la forma de cada evento. También muestra que cada circuito tiene un nivel de corriente muy distinto antes del evento, desde casi cero en el banco hasta unos 700~A en el recierre.
+
+La línea base, con normalización z-score, acertó el 97,9\,\% de las ventanas de prueba. Los cuatro eventos se clasificaron sin errores, y los ocho errores fueron ventanas de régimen del perfil de IA de 300~MW que la red tomó como IA (Fig.~\ref{fig:matrices}). Con normalización por ventana, sin ningún otro cambio, acertó el 100\,\%.
+
+La validación cruzada muestra si esa diferencia se mantiene al repartir los datos de otras formas (Tabla~\ref{tab:cv} y Fig.~\ref{fig:arbol_cv}). Con z-score la exactitud media fue de 91,7\,\%, entre 86,0 y 96,9\,\% según el reparto, así que el 97,9\,\% de la partición fija fue un reparto favorable. La mayoría de sus errores son ventanas de régimen tomadas como recierre, el circuito de mayor corriente, lo que indica que con z-score la red todavía usa el nivel de corriente. Con normalización por ventana los 15 entrenamientos acertaron el 100\,\%, sin un solo error.
+
+\begin{table}[H]
+\centering
+\caption{Validación cruzada agrupada, 5 pliegues $\times$ 3 semillas.}
+\label{tab:cv}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Normalización & Exactitud & Macro-F1 & Mínimo & Máximo \\
+\midrule
+z-score & 0,917 $\pm$ 0,030 & 0,918 $\pm$ 0,029 & 0,860 & 0,969 \\
+Por ventana & 1,000 $\pm$ 0,000 & 1,000 $\pm$ 0,000 & 1,000 & 1,000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{matrices_confusion.png}
+\caption{Matrices de confusión. Arriba a la izquierda, línea base en la prueba. Arriba a la derecha y abajo a la izquierda, validación cruzada acumulada con z-score y por ventana. Abajo a la derecha, red entrenada solo con el tramo anterior al evento.}
+\label{fig:matrices}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  caja/.style={draw=black!70, rounded corners=2pt, align=center, minimum height=1.25cm, font=\small, inner sep=3pt},
+  datos/.style={caja, fill=black!4, text width=2.4cm},
+  norm/.style={caja, fill=black!12, text width=3.0cm},
+  eval/.style={caja, fill=white, text width=4.4cm},
+  flecha/.style={-{Stealth[length=2mm]}, thick, black!60}]
+  \node[datos] (d) at (0,0) {\textbf{Datos}\\2597 ventanas};
+  \node[norm] (z) at (4.0, 1.75) {\textbf{z-score}\\ve el nivel de corriente};
+  \node[norm] (v) at (4.0,-1.75) {\textbf{Por ventana}\\solo ve la forma};
+  \node[eval] (z1) at (9.0, 2.6)  {\textbf{Partición fija}\\97,9\,\% (1 entrenamiento)};
+  \node[eval] (z2) at (9.0, 0.9)  {\textbf{Validación cruzada}\\91,7\,\% $\pm$ 3,0 (15 entrenamientos)};
+  \node[eval] (v1) at (9.0,-0.9)  {\textbf{Partición fija}\\100\,\% (1 entrenamiento)};
+  \node[eval] (v2) at (9.0,-2.6)  {\textbf{Validación cruzada}\\100\,\% $\pm$ 0 (15 entrenamientos)};
+  \draw[flecha] (d.east) -- ++(0.35,0) |- (z.west);
+  \draw[flecha] (d.east) -- ++(0.35,0) |- (v.west);
+  \draw[flecha] (z.east) -- ++(0.35,0) |- (z1.west);
+  \draw[flecha] (z.east) -- ++(0.35,0) |- (z2.west);
+  \draw[flecha] (v.east) -- ++(0.35,0) |- (v1.west);
+  \draw[flecha] (v.east) -- ++(0.35,0) |- (v2.west);
+  \node[font=\footnotesize\bfseries, text=black!70] at (4.0, 3.55) {Normalización};
+  \node[font=\footnotesize\bfseries, text=black!70] at (9.0, 3.55) {Evaluación};
+\end{tikzpicture}
+\caption{Combinación de las dos normalizaciones con las dos formas de evaluación. Con z-score el resultado depende de la partición, y con normalización por ventana es de 100\,\% en todos los entrenamientos.}
+\label{fig:arbol_cv}
+\end{figure}
+
+\subsection{Tasa de muestreo y canales}
+
+La mejor tasa fue 600~Hz. A 1200 y 4800~Hz la exactitud bajó a 92,6\,\%, y a 4800~Hz cada época tarda unas ocho veces más. Las frecuencias altas que se pierden al reducir la tasa no hacen falta para separar estas clases. Con solo corrientes la exactitud fue de 90,5\,\% y con solo tensiones de 84,7\,\%. En ambos casos lo que más falla es reconocer el régimen, así que los seis canales aportan información.
+
+\subsection{Controles contra atajos}
+
+Sin la clase de régimen, una red que solo veía los primeros 37~ms de cada ventana, antes del evento, acertaba el 100\,\%. Ese resultado se podía obtener sin ver ningún evento, solo reconociendo el circuito. Con la clase de régimen la misma prueba baja a 77,8\,\%, porque en ese tramo las ventanas de régimen son iguales a las de su evento. Por eso la clase de régimen es necesaria.
+
+La Tabla~\ref{tab:controles} resume los otros dos controles. Al borrar el evento, la red con normalización por ventana responde régimen en el 100\,\% de los casos y la de z-score en el 90,5\,\%. Si solo se borra el tramo del evento, el banco y la transferencia conservan su clase, porque después de esas maniobras el circuito queda con otra corriente. Lo mismo se observa en vivo (Sección~\ref{sec:vivo}). Al mover el evento a otra posición, las redes entrenadas con el evento siempre en el mismo instante bajan a 56--65\,\%, porque usaban ese instante como pista. Entrenar con el evento desplazado lo corrige si se entrena lo suficiente. Con 100 épocas y normalización por ventana la red llega a 100\,\% en las tres pruebas.
+
+\begin{table}[H]
+\centering
+\caption{Exactitud en la prueba original y con el evento desplazado, y fracción de ventanas con evento clasificadas como régimen al borrar el evento.}
+\label{tab:controles}
+\small
+\begin{tabular}{llccc}
+\toprule
+Normalización & Entrenamiento & Prueba & Desplazado & Borrado \\
+\midrule
+z-score & Normal & 0,979 & 0,558 & 0,905 \\
+Por ventana & Normal & 1,000 & 0,647 & 1,000 \\
+Por ventana & Desplazado, parada temprana & 0,759 & 0,766 & -- \\
+z-score & Desplazado, 100 épocas & 0,889 & 0,868 & 0,493 \\
+\textbf{Por ventana} & \textbf{Desplazado, 100 épocas} & \textbf{1,000} & \textbf{1,000} & \textbf{1,000} \\
+Por ventana, Conv1D & Desplazado, 100 épocas & 1,000 & 1,000 & 1,000 \\
+z-score, Conv1D & Normal & 1,000 & 0,576 & 1,000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Modelo final y comparación con la referencia}
+
+El modelo final es la fila en negrilla de la Tabla~\ref{tab:controles}, la red de la Tabla~V con normalización por ventana entrenada 100 épocas con el evento desplazado. Junto con su variante convolucional, es el único que acierta el 100\,\% en la prueba, con el evento desplazado y al borrar el evento, y su normalización acertó el 100\,\% en las 15 rondas de validación cruzada. Se mantuvo la arquitectura de la Tabla~V para poder compararse con~\cite{pacheco2025}, aunque la variante convolucional entrena unas tres veces más rápido. La referencia reporta 100\,\% en 58 muestras de una partición aleatoria. Este trabajo obtiene 100\,\% en 378 ventanas separadas por grupos y en validación cruzada, y muestra además que con solo cuatro clases ese valor se alcanza sin mirar el evento.
+
+\subsection{Clasificación en vivo}\label{sec:vivo}
+
+En la prueba sin red la aplicación detectó los 42 casos sin falsas alarmas en 1454 inferencias de régimen. Con el banco completo (Fig.~\ref{fig:vivo}) publicó la clase correcta en el 97,1\,\% de las inferencias del banco, el 97,2\,\% de la transferencia, el 99,8\,\% del recierre y el 97,2\,\% de la IA. Casi todos los errores ocurren al arrancar la reproducción, cuando la señal pasa de cero a su valor nominal y la red responde recierre durante cerca de 1~s. El régimen después de conectar el banco se clasificó como banco en el 99,6\,\% de las inferencias, porque la red nunca vio ese estado como régimen durante el entrenamiento.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{vivo_clase_vs_tiempo.png}
+\caption{Clase publicada por la aplicación en la prueba en vivo. En verde, el intervalo de reproducción, y en línea discontinua, la clase esperada. El primer panel es el régimen después de conectar el banco.}
+\label{fig:vivo}
+\end{figure}
+
+Cada inferencia tarda unos 35~ms desde que llega la trama hasta que se publica el resultado, y el 95\,\% termina en menos de 50~ms~\cite{iec61869_9}. Como un evento se confirma con dos inferencias seguidas, se estima que el PC lo confirma entre 88 y 138~ms después de que ocurre, unos 113~ms en promedio. En el RTAC el tiempo depende de la consulta Modbus cada 500~ms y se estima en unos 360~ms en promedio. Estos tiempos sirven para supervisión, no para protección.
+
+\subsection{Limitaciones}
+
+La clase de régimen es sintética y no incluye el estado posterior a cada evento. Cada circuito tiene un solo punto de operación, con fuentes ideales y cargas estáticas, y el evento de IA también es sintético. El recierre es solo tripolar. Los experimentos de tasa, canales y controles usan una sola semilla. Los tiempos hasta el RTAC son estimados, porque el enlace se probó fuera de línea.

@@ -1,0 +1,22 @@
+{
+  "run_id": "aug_fs600_p25",
+  "entrenado_con_desplazamiento": true,
+  "accuracy_sin_desplazar": 0.6296296296296297,
+  "accuracy_desplazada_media": 0.6455026455026455,
+  "accuracy_desplazada_desv": 0.006147592613027624,
+  "por_clase_sin_desplazar": {
+    "CapBank": 1.0,
+    "LoadTransfer": 1.0,
+    "Recierre": 1.0,
+    "IA": 0.0,
+    "Regimen": 0.3333333333333333
+  },
+  "por_clase_desplazada": {
+    "CapBank": 1.0,
+    "LoadTransfer": 1.0,
+    "Recierre": 1.0,
+    "IA": 0.07142857142857142,
+    "Regimen": 0.33333333333333337
+  },
+  "repeticiones": 10
+}

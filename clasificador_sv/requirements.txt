@@ -1,0 +1,5 @@
+numpy==2.4.4
+tensorflow==2.21.0
+scipy>=1.15
+scikit-learn>=1.6
+matplotlib==3.11.1

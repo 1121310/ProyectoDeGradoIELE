@@ -1,0 +1,112 @@
+{
+  "argumentos": {
+    "fs": 600,
+    "canales": "todos",
+    "recorte": "completo",
+    "norm": "zscore",
+    "modelo": "tabla_v",
+    "semilla": 42,
+    "augment": true,
+    "epocas": 100,
+    "batch": 32,
+    "lr": 0.001,
+    "paciencia": 10,
+    "min_delta": 0.0001,
+    "balanceado": false,
+    "datos": null
+  },
+  "config": {
+    "RAIZ": "/home/claude/code_SV",
+    "RESULTADOS": "/home/claude/code_SV/resultados",
+    "DATASET_POR_DEFECTO": "C:\\Users\\jaime\\Desktop\\Universidad\\ProyectosDeGrado\\SimuPRYG_IELE\\Capturas_SV\\dataset_total.npz",
+    "DATASET_NPZ": "/home/claude/dataset_total.npz",
+    "FS": 4800,
+    "F_RED": 60.0,
+    "MUESTRAS_CICLO": 80,
+    "CANALES": [
+      "IA",
+      "IB",
+      "IC",
+      "VA",
+      "VB",
+      "VC"
+    ],
+    "CAL_MU_I": 0.3,
+    "CAL_MU_V": 3.372,
+    "V_NOMINAL_PICO": 187794.213613377,
+    "DESCARTE_INICIAL": 16,
+    "MUESTRAS_PREVIO": 176,
+    "MUESTRAS_REGIMEN": 160,
+    "CLASES_EVENTO": [
+      "CapBank",
+      "LoadTransfer",
+      "Recierre",
+      "IA"
+    ],
+    "CLASE_REGIMEN": "Regimen",
+    "CLASES": [
+      "CapBank",
+      "LoadTransfer",
+      "Recierre",
+      "IA",
+      "Regimen"
+    ],
+    "N_CLASES": 5,
+    "CLASE_A_IDX": {
+      "CapBank": 0,
+      "LoadTransfer": 1,
+      "Recierre": 2,
+      "IA": 3,
+      "Regimen": 4
+    },
+    "TRAMO_EVENTO": {
+      "CapBank": [
+        0.09,
+        0.16
+      ],
+      "LoadTransfer": [
+        0.19,
+        0.26
+      ],
+      "Recierre": [
+        0.04,
+        0.33
+      ],
+      "IA": [
+        0.095,
+        null
+      ]
+    },
+    "FRAC_VAL": 0.15,
+    "FRAC_PRUEBA": 0.15,
+    "CV_PLIEGUES": 5,
+    "CV_SEMILLAS": [
+      42,
+      7,
+      2026
+    ],
+    "LSTM_1": 64,
+    "LSTM_2": 32,
+    "DENSA": 32,
+    "DROPOUT": 0.2,
+    "LR": 0.001,
+    "BATCH": 32,
+    "EPOCAS": 100,
+    "PACIENCIA": 10,
+    "MIN_DELTA": 0.0001,
+    "SEMILLA": 42,
+    "FS_POR_DEFECTO": 600,
+    "NORM_POR_DEFECTO": "zscore"
+  },
+  "dataset": {
+    "ruta": "/home/claude/dataset_total.npz",
+    "sha256": "01a0c0e01f41fb804342ab2ad6b277cb04ad42c2728711515e6c69ba75e352f5",
+    "calibrado_en_origen": false
+  },
+  "versiones": {
+    "python": "3.13.18",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1",
+    "numpy": "2.5.3"
+  }
+}

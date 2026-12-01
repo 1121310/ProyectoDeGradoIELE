@@ -1,0 +1,82 @@
+{
+  "corridas": 15,
+  "matriz_confusion_acumulada": [
+    [
+      1527,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1512,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1512,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1512
+    ]
+  ],
+  "clases": [
+    "CapBank",
+    "LoadTransfer",
+    "Recierre",
+    "IA"
+  ],
+  "accuracy": {
+    "media": 1.0,
+    "desv": 0.0,
+    "min": 1.0,
+    "max": 1.0
+  },
+  "f1_macro": {
+    "media": 1.0,
+    "desv": 0.0,
+    "min": 1.0,
+    "max": 1.0
+  },
+  "accuracy_desplazada": {
+    "media": 0.5250775479478684,
+    "desv": 0.031195788070266125,
+    "min": 0.48275862068965514,
+    "max": 0.5842857142857142
+  },
+  "f1_CapBank": {
+    "media": 1.0,
+    "desv": 0.0,
+    "min": 1.0,
+    "max": 1.0
+  },
+  "f1_LoadTransfer": {
+    "media": 1.0,
+    "desv": 0.0,
+    "min": 1.0,
+    "max": 1.0
+  },
+  "f1_Recierre": {
+    "media": 1.0,
+    "desv": 0.0,
+    "min": 1.0,
+    "max": 1.0
+  },
+  "f1_IA": {
+    "media": 1.0,
+    "desv": 0.0,
+    "min": 1.0,
+    "max": 1.0
+  },
+  "accuracy_por_semilla": {
+    "7": 1.0,
+    "42": 1.0,
+    "2026": 1.0
+  }
+}

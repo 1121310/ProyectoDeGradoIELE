@@ -1,0 +1,9 @@
+caso,angulo,repeticion,real,predicha,p_predicha,p_real,perfil_IA,P_MW,f_osc_Hz,rampa_ms
+Regimen_IA_E17_P300MW_f12Hz_r100ms_ang000,0.0,0,Regimen,IA,0.8130,0.1868,,,,
+Regimen_IA_E17_P300MW_f12Hz_r100ms_ang000,0.0,1,Regimen,IA,0.8128,0.1870,,,,
+Regimen_IA_E17_P300MW_f12Hz_r100ms_ang090,90.0,0,Regimen,IA,0.7621,0.2371,,,,
+Regimen_IA_E17_P300MW_f12Hz_r100ms_ang090,90.0,1,Regimen,IA,0.7586,0.2406,,,,
+Regimen_IA_E17_P300MW_f12Hz_r100ms_ang180,180.0,0,Regimen,IA,0.7831,0.2167,,,,
+Regimen_IA_E17_P300MW_f12Hz_r100ms_ang180,180.0,1,Regimen,IA,0.7842,0.2156,,,,
+Regimen_IA_E17_P300MW_f12Hz_r100ms_ang270,270.0,0,Regimen,IA,0.7894,0.2104,,,,
+Regimen_IA_E17_P300MW_f12Hz_r100ms_ang270,270.0,1,Regimen,IA,0.7889,0.2109,,,,

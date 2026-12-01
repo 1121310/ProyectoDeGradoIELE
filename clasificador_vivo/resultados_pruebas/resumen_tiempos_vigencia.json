@@ -1,0 +1,58 @@
+{
+ "tiempos": {
+  "equipo": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+  "python": "3.13.16",
+  "cpus": 2,
+  "preprocesado_ms": {
+   "media": 1.54,
+   "p50": 0.89,
+   "p95": 1.76,
+   "max": 153.17
+  },
+  "modelo_ms": {
+   "media": 12.16,
+   "p50": 12.03,
+   "p95": 13.93,
+   "max": 15.63
+  },
+  "total_ms": {
+   "media": 13.7,
+   "p50": 13.05,
+   "p95": 15.08,
+   "max": 165.84
+  },
+  "predict_ms": {
+   "media": 86.98,
+   "p50": 73.39,
+   "p95": 80.4,
+   "max": 481.43
+  },
+  "decodificacion_tramas_por_s": 90734,
+  "tiempo_real": {
+   "muestras": 29767,
+   "huecos": 0,
+   "inferencias": 117,
+   "esperadas": 116,
+   "saltadas": 0,
+   "ms_desde_llegada": {
+    "media": 14.17,
+    "p50": 13.86,
+    "p95": 16.53,
+    "max": 21.48
+   }
+  }
+ },
+ "vigencia": {
+  "pasa": true,
+  "tiempos_s": {
+   "arranque → ResultadoValido = True": 0.0,
+   "el latido avanza con la inferencia": 0.0,
+   "sin SV → ResultadoValido = False (< 3 s)": 0.5,
+   "vuelven los SV → se recupera": 0.5,
+   "inferencia colgada → ResultadoValido = False (< 3 s)": 1.5,
+   "latido detenido durante el cuelgue": 0.0,
+   "fin del cuelgue → se recupera": 0.5,
+   "receptor detenido → no válido o conexión cerrada (< 3 s)": 0.5
+  }
+ }
+}

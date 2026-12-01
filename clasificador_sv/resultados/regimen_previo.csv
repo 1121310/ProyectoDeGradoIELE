@@ -1,0 +1,3 @@
+run_id,modelo,fs,pasos,canales,norm,augment,semilla,accuracy_validacion,perdida_validacion_min,accuracy,f1_macro,accuracy_prueba_desplazada_media,errores,epocas,segundos_por_epoca,segundos_entrenamiento,parametros
+previo_zscore,tabla_v,600,22,todos,zscore,False,42,0.7777777777777778,0.531080961227417,0.7777777777777778,0.7000000000000001,0.48571428571428565,84,45,1.16,52.2,31813
+previo_ventana,tabla_v,600,22,todos,ventana,False,42,0.7777777777777778,0.5325288772583008,0.7777777777777778,0.7000000000000001,0.4291005291005291,84,33,1.18,38.8,31813

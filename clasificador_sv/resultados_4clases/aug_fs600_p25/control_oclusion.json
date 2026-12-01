@@ -1,0 +1,73 @@
+{
+  "run_id": "aug_fs600_p25",
+  "nota": {
+    "tramo": "solo el intervalo del evento sustituido por régimen previo; queda el régimen posterior",
+    "resto": "todo desde el inicio del evento sustituido: ventana de régimen previo puro"
+  },
+  "original": {
+    "accuracy": 0.9387755102040817,
+    "p_clase_real_media": 0.8774883151054382,
+    "accuracy_por_clase": {
+      "CapBank": 1.0,
+      "LoadTransfer": 0.7428571428571429,
+      "Recierre": 1.0,
+      "IA": 1.0
+    },
+    "p_clase_real_por_clase": {
+      "CapBank": 0.998995840549469,
+      "LoadTransfer": 0.7169880270957947,
+      "Recierre": 0.8411303758621216,
+      "IA": 0.9402804374694824
+    },
+    "prediccion_mas_frecuente_por_clase": {
+      "CapBank": "CapBank",
+      "LoadTransfer": "LoadTransfer",
+      "Recierre": "Recierre",
+      "IA": "IA"
+    }
+  },
+  "tramo": {
+    "accuracy": 0.7619047619047619,
+    "p_clase_real_media": 0.7149312496185303,
+    "accuracy_por_clase": {
+      "CapBank": 1.0,
+      "LoadTransfer": 1.0,
+      "Recierre": 0.0,
+      "IA": 1.0
+    },
+    "p_clase_real_por_clase": {
+      "CapBank": 0.9989825487136841,
+      "LoadTransfer": 0.9248674511909485,
+      "Recierre": 0.0007079305360093713,
+      "IA": 0.898461103439331
+    },
+    "prediccion_mas_frecuente_por_clase": {
+      "CapBank": "CapBank",
+      "LoadTransfer": "LoadTransfer",
+      "Recierre": "IA",
+      "IA": "IA"
+    }
+  },
+  "resto": {
+    "accuracy": 0.7517006802721088,
+    "p_clase_real_media": 0.7064676880836487,
+    "accuracy_por_clase": {
+      "CapBank": 1.0,
+      "LoadTransfer": 0.9571428571428572,
+      "Recierre": 0.0,
+      "IA": 1.0
+    },
+    "p_clase_real_por_clase": {
+      "CapBank": 0.9989113807678223,
+      "LoadTransfer": 0.8893861770629883,
+      "Recierre": 0.0007134670740924776,
+      "IA": 0.898461103439331
+    },
+    "prediccion_mas_frecuente_por_clase": {
+      "CapBank": "CapBank",
+      "LoadTransfer": "LoadTransfer",
+      "Recierre": "IA",
+      "IA": "IA"
+    }
+  }
+}

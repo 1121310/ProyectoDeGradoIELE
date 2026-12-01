@@ -1,0 +1,20 @@
+{
+  "run_id": "aug_ventana",
+  "entrenado_con_desplazamiento": true,
+  "accuracy_sin_desplazar": 1.0,
+  "accuracy_desplazada_media": 0.9785714285714286,
+  "accuracy_desplazada_desv": 0.004822260843114912,
+  "por_clase_sin_desplazar": {
+    "CapBank": 1.0,
+    "LoadTransfer": 1.0,
+    "Recierre": 1.0,
+    "IA": 1.0
+  },
+  "por_clase_desplazada": {
+    "CapBank": 1.0,
+    "LoadTransfer": 0.9957142857142858,
+    "Recierre": 1.0,
+    "IA": 0.9285714285714285
+  },
+  "repeticiones": 10
+}

@@ -1,0 +1,113 @@
+{
+  "accuracy": 0.7592592592592593,
+  "f1_macro": 0.7132832080200501,
+  "precision_macro": 0.6818181818181819,
+  "recall_macro": 0.78,
+  "por_clase": {
+    "CapBank": {
+      "precision": 0.9090909090909091,
+      "recall": 1.0,
+      "f1": 0.9523809523809523,
+      "soporte": 70
+    },
+    "LoadTransfer": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "soporte": 70
+    },
+    "Recierre": {
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1": 0.9473684210526316,
+      "soporte": 70
+    },
+    "IA": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "soporte": 84
+    },
+    "Regimen": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6666666666666666,
+      "soporte": 84
+    }
+  },
+  "matriz_confusion": [
+    [
+      70,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      70,
+      0,
+      0,
+      0
+    ],
+    [
+      7,
+      0,
+      63,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      84
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      84
+    ]
+  ],
+  "clases": [
+    "CapBank",
+    "LoadTransfer",
+    "Recierre",
+    "IA",
+    "Regimen"
+  ],
+  "n_ventanas": 378,
+  "run_id": "aug_ventana",
+  "accuracy_validacion": 0.783068783068783,
+  "perdida_validacion_min": 0.39654287695884705,
+  "accuracy_prueba_desplazada_media": 0.7708994708994709,
+  "accuracy_prueba_desplazada_desv": 0.009553158775273957,
+  "diagnostico_salidas": {
+    "vectores_distintos": 378,
+    "ventanas": 378,
+    "desv_por_clase": {
+      "CapBank": 0.3507555425167084,
+      "LoadTransfer": 0.296558678150177,
+      "Recierre": 0.29735133051872253,
+      "IA": 0.18527436256408691,
+      "Regimen": 0.28725099563598633
+    },
+    "confianza_media": 0.7076641917228699,
+    "confianza_minima": 0.43810123205184937,
+    "salida_constante": false
+  },
+  "epocas": 15,
+  "mejor_epoca": 5,
+  "segundos_entrenamiento": 131.3,
+  "segundos_por_epoca": 8.75,
+  "pasos": 238,
+  "parametros": 31813,
+  "tamanos": {
+    "entrenamiento": 1841,
+    "validacion": 378,
+    "prueba": 378
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "run_id": "aug_fs600",
+  "nota": {
+    "tramo": "solo el intervalo del evento sustituido por régimen previo; queda el régimen posterior",
+    "resto": "todo desde el inicio del evento sustituido: ventana de régimen previo puro"
+  },
+  "original": {
+    "accuracy": 0.8775510204081632,
+    "p_clase_real_media": 0.7908362746238708,
+    "accuracy_por_clase": {
+      "CapBank": 1.0,
+      "LoadTransfer": 1.0,
+      "Recierre": 1.0,
+      "IA": 0.5714285714285714
+    },
+    "p_clase_real_por_clase": {
+      "CapBank": 0.9981297254562378,
+      "LoadTransfer": 0.6071815490722656,
+      "Recierre": 0.9991672039031982,
+      "IA": 0.5975281596183777
+    },
+    "prediccion_mas_frecuente_por_clase": {
+      "CapBank": "CapBank",
+      "LoadTransfer": "LoadTransfer",
+      "Recierre": "Recierre",
+      "IA": "IA"
+    }
+  },
+  "tramo": {
+    "accuracy": 0.47619047619047616,
+    "p_clase_real_media": 0.4908105731010437,
+    "accuracy_por_clase": {
+      "CapBank": 1.0,
+      "LoadTransfer": 1.0,
+      "Recierre": 0.0,
+      "IA": 0.0
+    },
+    "p_clase_real_por_clase": {
+      "CapBank": 0.998123824596405,
+      "LoadTransfer": 0.6158215403556824,
+      "Recierre": 0.003061198629438877,
+      "IA": 0.37033161520957947
+    },
+    "prediccion_mas_frecuente_por_clase": {
+      "CapBank": "CapBank",
+      "LoadTransfer": "LoadTransfer",
+      "Recierre": "IA",
+      "IA": "LoadTransfer"
+    }
+  },
+  "resto": {
+    "accuracy": 0.47619047619047616,
+    "p_clase_real_media": 0.5035769939422607,
+    "accuracy_por_clase": {
+      "CapBank": 1.0,
+      "LoadTransfer": 1.0,
+      "Recierre": 0.0,
+      "IA": 0.0
+    },
+    "p_clase_real_por_clase": {
+      "CapBank": 0.9980897903442383,
+      "LoadTransfer": 0.6694573163986206,
+      "Recierre": 0.0030784166883677244,
+      "IA": 0.37033161520957947
+    },
+    "prediccion_mas_frecuente_por_clase": {
+      "CapBank": "CapBank",
+      "LoadTransfer": "LoadTransfer",
+      "Recierre": "IA",
+      "IA": "LoadTransfer"
+    }
+  }
+}

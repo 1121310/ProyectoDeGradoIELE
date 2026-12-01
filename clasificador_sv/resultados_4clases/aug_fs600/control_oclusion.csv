@@ -1,0 +1,13 @@
+oclusion,clase,accuracy,p_clase_real,prediccion_mas_frecuente
+original,CapBank,1.0,0.9981297254562378,CapBank
+original,LoadTransfer,1.0,0.6071815490722656,LoadTransfer
+original,Recierre,1.0,0.9991672039031982,Recierre
+original,IA,0.5714285714285714,0.5975281596183777,IA
+tramo,CapBank,1.0,0.998123824596405,CapBank
+tramo,LoadTransfer,1.0,0.6158215403556824,LoadTransfer
+tramo,Recierre,0.0,0.003061198629438877,IA
+tramo,IA,0.0,0.37033161520957947,LoadTransfer
+resto,CapBank,1.0,0.9980897903442383,CapBank
+resto,LoadTransfer,1.0,0.6694573163986206,LoadTransfer
+resto,Recierre,0.0,0.0030784166883677244,IA
+resto,IA,0.0,0.37033161520957947,LoadTransfer

@@ -1,0 +1,106 @@
+{
+  "run_id": "aug_ventana",
+  "nota": {
+    "tramo": "solo el intervalo del evento sustituido por régimen previo; queda el régimen posterior",
+    "resto": "todo desde el inicio del evento sustituido: ventana de régimen previo puro"
+  },
+  "original": {
+    "accuracy": 0.7671957671957672,
+    "p_clase_real_media": 0.7085667252540588,
+    "accuracy_por_clase": {
+      "CapBank": 1.0,
+      "LoadTransfer": 1.0,
+      "Recierre": 0.9285714285714286,
+      "IA": 0.05952380952380952,
+      "Regimen": 0.9523809523809523
+    },
+    "p_clase_real_por_clase": {
+      "CapBank": 0.9042780995368958,
+      "LoadTransfer": 0.8172032833099365,
+      "Recierre": 0.9003264904022217,
+      "IA": 0.3914760947227478,
+      "Regimen": 0.612234354019165
+    },
+    "fraccion_predicha_regimen_por_clase": {
+      "CapBank": 0.0,
+      "LoadTransfer": 0.0,
+      "Recierre": 0.0,
+      "IA": 0.8809523809523809,
+      "Regimen": 0.9523809523809523
+    },
+    "fraccion_predicha_regimen_eventos": 0.25170068027210885,
+    "prediccion_mas_frecuente_por_clase": {
+      "CapBank": "CapBank",
+      "LoadTransfer": "LoadTransfer",
+      "Recierre": "Recierre",
+      "IA": "Regimen",
+      "Regimen": "Regimen"
+    }
+  },
+  "tramo": {
+    "accuracy": 0.582010582010582,
+    "p_clase_real_media": 0.5444936752319336,
+    "accuracy_por_clase": {
+      "CapBank": 1.0,
+      "LoadTransfer": 1.0,
+      "Recierre": 0.0,
+      "IA": 0.0,
+      "Regimen": 0.9523809523809523
+    },
+    "p_clase_real_por_clase": {
+      "CapBank": 0.8961856365203857,
+      "LoadTransfer": 0.8190748691558838,
+      "Recierre": 0.0027534435503184795,
+      "IA": 0.40630877017974854,
+      "Regimen": 0.612234354019165
+    },
+    "fraccion_predicha_regimen_por_clase": {
+      "CapBank": 0.0,
+      "LoadTransfer": 0.0,
+      "Recierre": 1.0,
+      "IA": 1.0,
+      "Regimen": 0.9523809523809523
+    },
+    "fraccion_predicha_regimen_eventos": 0.5238095238095238,
+    "prediccion_mas_frecuente_por_clase": {
+      "CapBank": "CapBank",
+      "LoadTransfer": "LoadTransfer",
+      "Recierre": "Regimen",
+      "IA": "Regimen",
+      "Regimen": "Regimen"
+    }
+  },
+  "resto": {
+    "accuracy": 0.21164021164021163,
+    "p_clase_real_media": 0.25533613562583923,
+    "accuracy_por_clase": {
+      "CapBank": 0.0,
+      "LoadTransfer": 0.0,
+      "Recierre": 0.0,
+      "IA": 0.0,
+      "Regimen": 0.9523809523809523
+    },
+    "p_clase_real_por_clase": {
+      "CapBank": 0.0016887692036107183,
+      "LoadTransfer": 0.15248548984527588,
+      "Recierre": 0.0023890382144600153,
+      "IA": 0.40630877017974854,
+      "Regimen": 0.612234354019165
+    },
+    "fraccion_predicha_regimen_por_clase": {
+      "CapBank": 1.0,
+      "LoadTransfer": 0.6857142857142857,
+      "Recierre": 1.0,
+      "IA": 1.0,
+      "Regimen": 0.9523809523809523
+    },
+    "fraccion_predicha_regimen_eventos": 0.9251700680272109,
+    "prediccion_mas_frecuente_por_clase": {
+      "CapBank": "Regimen",
+      "LoadTransfer": "Regimen",
+      "Recierre": "Regimen",
+      "IA": "Regimen",
+      "Regimen": "Regimen"
+    }
+  }
+}

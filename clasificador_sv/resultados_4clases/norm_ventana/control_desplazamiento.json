@@ -1,0 +1,20 @@
+{
+  "run_id": "norm_ventana",
+  "entrenado_con_desplazamiento": false,
+  "accuracy_sin_desplazar": 1.0,
+  "accuracy_desplazada_media": 0.6241496598639455,
+  "accuracy_desplazada_desv": 0.023528467490505117,
+  "por_clase_sin_desplazar": {
+    "CapBank": 1.0,
+    "LoadTransfer": 1.0,
+    "Recierre": 1.0,
+    "IA": 1.0
+  },
+  "por_clase_desplazada": {
+    "CapBank": 0.7071428571428572,
+    "LoadTransfer": 0.26571428571428574,
+    "Recierre": 0.8628571428571428,
+    "IA": 0.6547619047619049
+  },
+  "repeticiones": 10
+}

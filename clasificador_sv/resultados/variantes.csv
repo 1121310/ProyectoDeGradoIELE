@@ -1,0 +1,3 @@
+run_id,modelo,fs,pasos,canales,norm,augment,semilla,accuracy_validacion,perdida_validacion_min,accuracy,f1_macro,accuracy_prueba_desplazada_media,errores,epocas,segundos_por_epoca,segundos_entrenamiento,parametros
+base_fs600,tabla_v,600,238,todos,zscore,False,42,0.9788359788359788,0.05271342769265175,0.9788359788359788,0.9809090909090908,0.5455026455026456,8,37,8.85,327.5,31813
+conv_lstm_fs600,conv_lstm,600,238,todos,zscore,False,42,1.0,3.142558125546202e-05,1.0,1.0,0.5761904761904761,0,39,2.5,97.4,44997

@@ -1,0 +1,705 @@
+% =====================================================================
+%  Plantilla Beamer - Proyecto de Grado (Universidad de los Andes)
+%  Estilo: académico-técnico, aserción-evidencia, basado en metropolis
+%  Compilar con: pdflatex main.tex  (o xelatex/lualatex si tienes Fira Sans)
+% =====================================================================
+\documentclass[aspectratio=169,10pt]{beamer}
+
+% ---------------------------------------------------------------------
+%  Paquetes
+% ---------------------------------------------------------------------
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[locale=FR,group-separator={.}]{siunitx} % coma decimal
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% ---------------------------------------------------------------------
+%  Tema y colores
+% ---------------------------------------------------------------------
+\usetheme[progressbar=frametitle, numbering=fraction, sectionpage=progressbar,
+          block=fill]{metropolis}
+
+% Paleta: un solo acento (amarillo Uniandes) + grises.
+% Ajusta el amarillo al código exacto del manual de marca si lo tienes.
+\definecolor{UAamarillo}{HTML}{FFD100}
+\definecolor{UAnegro}{HTML}{1E1E1E}
+\definecolor{UAgris}{HTML}{5F6368}
+\definecolor{UAgrisclaro}{HTML}{EEEEEE}
+\definecolor{UAacento}{HTML}{C99A00} % amarillo oscuro, legible sobre blanco
+
+\setbeamercolor{normal text}{fg=UAnegro, bg=white}
+\setbeamercolor{frametitle}{fg=white, bg=UAnegro}
+\setbeamercolor{progress bar}{fg=UAamarillo, bg=UAgrisclaro}
+\setbeamercolor{alerted text}{fg=UAacento}
+\setbeamercolor{example text}{fg=UAgris}
+\setbeamercolor{block title}{fg=UAnegro, bg=UAgrisclaro}
+\setbeamercolor{block body}{bg=UAgrisclaro!50}
+\setbeamercolor{title separator}{fg=UAamarillo}
+\setbeamercolor{footnote}{fg=UAgris}
+
+% Colores de gráficas (los mismos en TODA la presentación)
+\pgfplotsset{
+  every axis/.append style={
+    font=\footnotesize, grid=major, grid style={UAgrisclaro},
+    axis line style={UAgris}, tick style={UAgris}},
+  cycle list={{UAnegro,thick},{UAacento,thick},{UAgris,thick,dashed}}
+}
+
+% Pie de página con nombre corto (opcional; metropolis no lo trae)
+\setbeamertemplate{frame footer}{\insertshortauthor~·~\insertshorttitle}
+\setbeamerfont{page number in head/foot}{size=\tiny}
+\setbeamercolor{footline}{fg=UAgris}
+\setbeamertemplate{frametitle continuation}{}
+\setbeamertemplate{bibliography item}{[\theenumiv]}
+
+% ---------------------------------------------------------------------
+%  Datos de la portada
+% ---------------------------------------------------------------------
+\title[Clasificación de eventos con SV y LSTM]{Clasificación en línea de eventos de operación y cargas de entrenamiento de IA a partir de Sampled Values en un banco HIL de subestación digital}
+\setbeamerfont{title}{size=\large}
+\subtitle{Proyecto de grado en Ingeniería Eléctrica}
+\author[J. A. Rueda Pérez]{Jaime Alfonso Rueda Pérez}
+\institute{Departamento de Ingeniería Eléctrica y Electrónica\\
+           Universidad de los Andes\\[0.5em]
+           \footnotesize Asesor: Gustavo Ramos \quad}
+\date{04/12/2026}
+% \titlegraphic{\hfill\includegraphics[height=1.1cm]{logo-uniandes}}
+% ^ Descomenta y pon el logo como logo-uniandes.pdf/png en la misma carpeta.
+
+% Atajo para títulos tipo aserción
+\newcommand{\aserto}[1]{\frametitle{#1}}
+
+% =====================================================================
+\begin{document}
+% =====================================================================
+
+\maketitle
+
+% ---------------------------------------------------------------------
+\begin{frame}{Contenido}
+  \setbeamertemplate{section in toc}[sections numbered]
+  \tableofcontents[hideallsubsections]
+\end{frame}
+
+% =====================================================================
+\section{Motivación y problema}
+% =====================================================================
+
+% --- 1 ---------------------------------------------------------------
+\begin{frame}
+  \aserto{La subestación digital ya publica la forma de onda completa}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.44\textwidth}
+      \begin{itemize}
+        \item La \emph{merging unit} (MU) digitaliza V e I y las publica como
+              \alert{Sampled Values} (IEC~61850-9-2).
+        \item 80 muestras por ciclo: \alert{4800 muestras/s} a 60~Hz.
+        \item Los SV conservan los transitorios de cada maniobra.
+        \item Son tramas \emph{multicast}: un PC conectado al bus de proceso
+              puede escucharlas y clasificarlas.
+      \end{itemize}
+    \column{0.54\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{figuras/subestacion_digital}
+  \end{columns}
+\end{frame}
+
+% --- 2 ---------------------------------------------------------------
+\begin{frame}
+  \aserto{Los centros de datos de IA son una carga nueva que la red no ve venir}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+      \begin{block}{\(\approx\)1500 MW perdidos sin aviso}
+        Julio de 2024: una falla en 230~kV en el este de EE.~UU.\ hizo que
+        varios centros de datos pasaran a respaldo al mismo tiempo
+        \cite{nerc2025}.
+      \end{block}
+      \begin{block}{Potencia que oscila}
+        Al entrenar IA, miles de GPU alternan cálculo y comunicación: la
+        demanda oscila de forma grande y periódica \cite{choukse2024}.
+      \end{block}
+    \column{0.48\textwidth}
+      \begin{itemize}
+        \item Pacheco et al.\ \cite{pacheco2025} clasifican eventos con SV y
+              una LSTM: 100~\% de exactitud\ldots
+        \item \ldots con 4 clases, una partición aleatoria y 58 muestras
+              de validación.
+      \end{itemize}
+      \vspace{1em}
+      \alert{Pregunta de investigación:} ¿se pueden reconocer maniobras de
+      operación y la carga de entrenamiento de IA solo a partir de los SV de
+      una MU real, y comprobar que la red mira el evento?
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Objetivos}
+% =====================================================================
+
+\begin{frame}{Objetivos}
+  \begin{block}{Objetivo general}
+    Clasificar en línea eventos de operación y cargas de entrenamiento de IA
+    a partir de Sampled Values reales, capturados en un banco HIL de
+    subestación digital.
+  \end{block}
+  \vspace{0.5em}
+  \textbf{Objetivos específicos}
+  \begin{enumerate}
+    \item Montar el banco ATPDraw \(\rightarrow\) Typhoon \(\rightarrow\)
+          CMS~356 \(\rightarrow\) MU320E.
+    \item Construir un dataset de SV con 4 eventos en 72 ángulos, más la
+          carga de IA y el régimen permanente.
+    \item Entrenar la LSTM de \cite{pacheco2025} con 5 clases y verificar que
+          no aprende atajos.
+    \item Desarrollar una aplicación (SV-Lab) que clasifique la señal en vivo
+          y medir sus tiempos.
+  \end{enumerate}
+\end{frame}
+
+% =====================================================================
+\section{Metodología}
+% =====================================================================
+
+% --- Banco ------------------------------------------------------------
+\begin{frame}
+  \aserto{Los eventos simulados salen del banco como SV de una MU comercial}
+  \centering
+  \begin{tikzpicture}[
+      node distance=6mm and 7mm,
+      box/.style={draw=UAnegro, fill=white, rounded corners=2pt,
+                  minimum width=2.1cm, minimum height=1cm,
+                  align=center, font=\scriptsize},
+      hl/.style={box, fill=UAamarillo!35, draw=UAacento, thick},
+      flecha/.style={-{Stealth[length=2mm]}, thick, UAgris},
+      lbl/.style={font=\tiny, UAgris, midway, above}]
+    \node[box] (atp)   {Modelos\\ATPDraw};
+    \node[box, right=of atp] (typ) {Typhoon\\HIL402};
+    \node[box, right=of typ] (cms) {OMICRON\\CMS 356};
+    \node[hl,  right=of cms] (mu)  {Merging unit\\MU320E};
+    \node[box, right=of mu]  (pc)  {PC\\Captura + LSTM};
+    \node[box, below=of mu]  (sw)  {Switch S20 +\\Reloj PTP RT434};
+    \node[box, below=of cms] (rel) {Relé\\SEL-411L};
+    % \node[box, below=of pc]  (rtac){SEL-3555\\RTAC};   % descomenta si muestras el RTAC
+
+    \draw[flecha] (atp) -- node[lbl]{COMTRADE} (typ);
+    \draw[flecha] (typ) -- node[lbl]{\(\pm\)7 V} (cms);
+    \draw[flecha] (cms) -- node[lbl]{V, I sec.} (mu);
+    \draw[flecha] (mu)  -- node[lbl]{SV 9-2LE} (pc);
+    \draw[flecha] (mu)  -- (sw);
+    \draw[flecha] (cms) -- (rel);
+    % \draw[flecha] (pc)  -- node[font=\tiny, UAgris, right]{resultado} (rtac);
+  \end{tikzpicture}
+
+  \vspace{1em}
+  \small
+  \begin{itemize}
+    \item La Typhoon reproduce cada caso en tiempo real; el CMS~356 lo lleva a
+          magnitudes secundarias (60~V/V, 6,4~A/V).
+    \item La MU publica a 4800~muestras/s, sincronizada por PTP.
+  \end{itemize}
+\end{frame}
+
+% --- Flujo ------------------------------------------------------------
+\begin{frame}
+  \aserto{Un solo script lleva cada caso de ATPDraw hasta los SV}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.40\textwidth}
+      \centering
+      \includegraphics[height=0.78\textheight]{figuras/flujo_atp_hil}
+    \column{0.56\textwidth}
+      \begin{itemize}
+        \item \alert{72 casos por evento:} la maniobra se mueve de 0\(^\circ\)
+              a 355\(^\circ\) cada 5\(^\circ\); el transitorio depende del punto
+              de la onda.
+        \item \alert{Escalas:} Typhoon 115\,000 (V) y 512 (I); salidas por
+              debajo de 7,07~V pico.
+        \item \alert{Calibración de la MU:} factores medidos de 3,372 (V) y
+              0,300 (I), aplicados antes de entrenar.
+        \item La Typhoon reproduce cada caso en bucle: de cada captura salen
+              \(\approx\)7 repeticiones de 0,4~s.
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+% --- Eventos ----------------------------------------------------------
+\begin{frame}
+  \aserto{Cuatro eventos en 230 kV y una clase sin evento}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.46\textwidth}
+      \centering
+      \includegraphics[height=0.80\textheight]{figuras/formas_de_onda}
+    \column{0.50\textwidth}
+      \begin{description}\small
+        \item[Banco de capacitores] corriente de inserción de alta frecuencia.
+        \item[Transferencia de carga] la corriente salta a otro nivel.
+        \item[Recierre tripolar] falla, apertura y reconexión.
+        \item[\alert{Entrenamiento de IA}] rampa de cientos de MW; 18 perfiles
+              \(\times\) 4 ángulos.
+        \item[\alert{Régimen permanente}] sin evento.
+      \end{description}
+      \vspace{0.5em}
+      \small Ventanas de 0,4~s \(\times\) 6 canales (IA, IB, IC, VA, VB, VC).
+  \end{columns}
+\end{frame}
+
+% --- Dataset ----------------------------------------------------------
+\begin{frame}
+  \aserto{2597 ventanas, repartidas por casos completos}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.52\textwidth}
+      \centering\small
+      \begin{tabular}{lrr}
+        \toprule
+        Clase & Casos & Ventanas \\
+        \midrule
+        Banco de capacitores   & 72  & 509 \\
+        Transferencia de carga & 72  & 504 \\
+        Recierre tripolar      & 72  & 504 \\
+        \alert{Entrenamiento de IA}  & 72  & 504 \\
+        \alert{Régimen permanente}\textsuperscript{*} & 288 & 576 \\
+        \midrule
+        Total                  & 576 & 2597 \\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{0.5em}
+      \raggedright\scriptsize \textsuperscript{*}Dos ciclos reales previos al
+      evento, repetidos hasta 0,4~s.
+    \column{0.44\textwidth}
+      \begin{block}{Partición 70 / 15 / 15}
+        1841 / 378 / 378 ventanas.\\
+        Todas las repeticiones de un caso quedan del mismo lado: la red nunca se
+        examina con algo casi igual a lo que estudió.
+      \end{block}
+  \end{columns}
+\end{frame}
+
+% --- Modelo -----------------------------------------------------------
+\begin{frame}
+  \aserto{La arquitectura de la referencia, con cinco salidas}
+  \centering
+  \begin{tikzpicture}[
+      node distance=3mm,
+      lay/.style={draw=UAnegro, fill=white, rounded corners=2pt,
+                  minimum height=1cm, minimum width=1.55cm,
+                  align=center, font=\scriptsize},
+      hl/.style={lay, fill=UAamarillo!35, draw=UAacento, thick},
+      flecha/.style={-{Stealth[length=1.5mm]}, thick, UAgris}]
+    \node[lay] (in)  {Entrada\\238\(\times\)6};
+    \node[lay, right=of in]  (l1) {LSTM 64\\secuencia};
+    \node[lay, right=of l1]  (d1) {Dropout\\0,2};
+    \node[lay, right=of d1]  (l2) {LSTM 32};
+    \node[lay, right=of l2]  (d2) {Dropout\\0,2};
+    \node[lay, right=of d2]  (de) {Densa 32\\ReLU};
+    \node[hl,  right=of de]  (out){Softmax\\5 clases};
+    \foreach \a/\b in {in/l1,l1/d1,d1/l2,l2/d2,d2/de,de/out}
+      \draw[flecha] (\a) -- (\b);
+  \end{tikzpicture}
+
+  \vspace{1em}
+  \begin{columns}[T,onlytextwidth]
+    \column{0.48\textwidth}
+      \textbf{Preprocesamiento}
+      \begin{itemize}\small
+        \item Se descartan 16 muestras iniciales (1904 quedan).
+        \item Filtro y submuestreo a 600~Hz: 238 pasos.
+        \item \alert{Normalización por ventana:} V/187,8~kV e I/RMS de la ventana.
+      \end{itemize}
+    \column{0.48\textwidth}
+      \textbf{Entrenamiento}
+      \begin{itemize}\small
+        \item Adam, tasa \(10^{-3}\), lotes de 32.
+        \item Hasta 100 épocas; se guardan los mejores pesos.
+        \item Desplazamiento aleatorio del evento en la ventana.
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Resultados}
+% =====================================================================
+
+% --- Pregunta clave ---------------------------------------------------
+\begin{frame}
+  \aserto{Un 100~\% no basta: hay que probar que la red mira el evento}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.55\textwidth}
+      \begin{itemize}
+        \item Cada clase viene de un circuito con su propio nivel de corriente
+              y desfase.
+        \item Con 4 clases, una red que solo ve los \alert{37~ms previos} al
+              evento también llegaba al 100~\%: reconocía el circuito.
+        \item La clase \alert{régimen} sale de los mismos circuitos, sin
+              evento: el nivel deja de servir.
+      \end{itemize}
+    \column{0.40\textwidth}
+      \begin{block}{Controles aplicados}
+        \begin{enumerate}\small
+          \item Validación cruzada (15 corridas).
+          \item Entrenar sin el evento.
+          \item Borrar el evento (oclusión).
+          \item Desplazar el evento.
+        \end{enumerate}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+% --- Matrices ---------------------------------------------------------
+\begin{frame}
+  \aserto{Con normalización por ventana, la red no comete errores}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.55\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{figuras/matrices_confusion}
+    \column{0.42\textwidth}
+      \begin{itemize}\small
+        \item \textbf{z-score:} 97,9~\% en prueba; en validación cruzada
+              0,917~\(\pm\)~0,030 (388 ventanas de régimen \(\rightarrow\)
+              Recierre).
+        \item \textbf{Por ventana:} 100~\% en prueba (378 ventanas) y
+              1,00~\(\pm\)~0,00 en validación cruzada.
+        \item \alert{Borrar el nivel del circuito obliga a mirar la forma del
+              evento.}
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+% --- Validación cruzada -----------------------------------------------
+\begin{frame}
+  \aserto{El resultado no depende de cómo se repartan los datos}
+  \centering
+  \includegraphics[width=0.92\linewidth]{figuras/validacion_cruzada}
+
+  \vspace{0.5em}
+  \small 5 pliegues \(\times\) 3 semillas. z-score: entre 0,86 y 0,97.
+  \alert{Normalización por ventana: 1,00 en las 15 corridas.}
+\end{frame}
+
+% --- Controles --------------------------------------------------------
+\begin{frame}
+  \aserto{Sin el evento, la red ya no acierta}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.36\textwidth}
+      \begin{block}{Solo régimen previo: 77,8~\%}
+        294 de 378: acierta los eventos por el circuito, pero falla las 84
+        ventanas de régimen.
+      \end{block}
+      \begin{block}{Oclusión: 100~\%}
+        Al borrar el evento, la red con normalización por ventana responde
+        \emph{régimen}.
+      \end{block}
+    \column{0.60\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{figuras/oclusion}
+  \end{columns}
+\end{frame}
+
+% --- Desplazamiento ---------------------------------------------------
+\begin{frame}
+  \aserto{Entrenar con desplazamiento quita la dependencia del instante}
+  \centering
+  \includegraphics[width=0.92\linewidth]{figuras/desplazamiento}
+
+  \vspace{0.5em}
+  \small Sin desplazamiento, mover el evento baja la exactitud a 0,56--0,65.
+  \alert{Con desplazamiento y 100 épocas se mantiene en 1,00} (mejor época: 88).
+\end{frame}
+
+% --- 600 Hz y canales -------------------------------------------------
+\begin{frame}
+  \aserto{600 Hz y los seis canales dan el mejor resultado}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.31\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.8cm, ybar, bar width=10pt,
+                     title={\scriptsize Exactitud (\%)},
+                     symbolic x coords={600,1200,4800}, xtick=data,
+                     xlabel={\scriptsize Hz}, ymin=85, ymax=100,
+                     nodes near coords, nodes near coords style={font=\tiny},
+                     every node near coord/.append style={/pgf/number format/use comma}]
+          \addplot[fill=UAacento, draw=UAacento] coordinates {(600,97.9) (1200,92.6) (4800,92.6)};
+        \end{axis}
+      \end{tikzpicture}
+    \column{0.31\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.8cm, ybar, bar width=10pt,
+                     title={\scriptsize Tiempo por época (s)},
+                     symbolic x coords={600,1200,4800}, xtick=data,
+                     xlabel={\scriptsize Hz}, ymin=0, ymax=80,
+                     nodes near coords, nodes near coords style={font=\tiny},
+                     every node near coord/.append style={/pgf/number format/use comma}]
+          \addplot[fill=UAgris, draw=UAgris] coordinates {(600,8.8) (1200,17.2) (4800,68)};
+        \end{axis}
+      \end{tikzpicture}
+    \column{0.34\textwidth}
+      \small
+      \begin{tabular}{lr}
+        \toprule
+        Canales & Exactitud \\
+        \midrule
+        6 (V e I)       & 0,979 \\
+        Solo corrientes & 0,905 \\
+        Solo tensiones  & 0,847 \\
+        \bottomrule
+      \end{tabular}
+
+      \vspace{0.6em}
+      \scriptsize 1904 pasos son demasiados para la LSTM \cite{bengio1994};
+      a 600~Hz se conserva hasta 300~Hz \cite{shannon1949}. Valores con
+      z-score.
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Aplicación SV-Lab y prueba en vivo}
+% =====================================================================
+
+% --- SV-Lab -----------------------------------------------------------
+\begin{frame}
+  \aserto{SV-Lab clasifica los SV mientras llegan}
+  \centering
+  \begin{tikzpicture}[
+      node distance=5mm and 6mm,
+      box/.style={draw=UAnegro, fill=white, rounded corners=2pt,
+                  minimum width=2cm, minimum height=0.9cm,
+                  align=center, font=\scriptsize},
+      hl/.style={box, fill=UAamarillo!35, draw=UAacento, thick},
+      flecha/.style={-{Stealth[length=2mm]}, thick, UAgris}]
+    \node[box] (src2) {Captura\\.pcapng};
+    \node[box, above=of src2] (src1) {Casos del\\dataset};
+    \node[hl,  below=of src2] (src3) {Ethernet\\en vivo (MU)};
+    \node[box, right=12mm of src2] (rx) {Receptor SV\\smpCnt, huecos};
+    \node[box, right=of rx] (buf) {Búfer\\1904 muestras};
+    \node[box, right=of buf] (lstm) {LSTM\\cada 50 ms};
+    \node[hl,  right=of lstm] (rule) {Regla de\\publicación};
+    \foreach \s in {src1,src2,src3} \draw[flecha] (\s.east) -- (rx.west);
+    \draw[flecha] (rx) -- (buf);
+    \draw[flecha] (buf) -- (lstm);
+    \draw[flecha] (lstm) -- (rule);
+  \end{tikzpicture}
+
+  \vspace{0.8em}
+  \small
+  \begin{itemize}
+    \item Aplicación de escritorio en Python (Tkinter, Matplotlib), con monitor
+          estilo SCADA y registro CSV de cada inferencia.
+    \item \alert{Regla:} probabilidad \(\geq\) 0,5 en 2 inferencias seguidas y
+          retención de 1~s.
+  \end{itemize}
+\end{frame}
+
+% --- Prueba en vivo ---------------------------------------------------
+\begin{frame}
+  \aserto{En vivo, SV-Lab acierta entre 97 y 99,8~\% de las inferencias}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.58\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{figuras/vivo_clase_por_caso}
+    \column{0.38\textwidth}
+      \begin{itemize}\small
+        \item 5 casos \(\times\) 40~s, \(\approx\)830 inferencias por caso.
+        \item Recierre 99,8~\%; banco, transferencia e IA \(\approx\)97~\%.
+        \item El 3~\% restante: \(\approx\)1~s de Recierre al arrancar cada
+              simulación.
+        \item \alert{Límite:} el régimen tras conectar el banco se publica como
+              banco.
+      \end{itemize}
+  \end{columns}
+\end{frame}
+
+% --- Tiempos ----------------------------------------------------------
+\begin{frame}
+  \aserto{SV-Lab responde en 35 ms y confirma un evento en \(\approx\)0,1 s}
+  \centering
+  \begin{tikzpicture}[x=1.05mm, y=1mm]
+    \fill[UAgrisclaro] (0,0) rectangle (100,6);
+    \fill[UAgris]      (0,0) rectangle (33,6);
+    \fill[UAacento]    (50,0) rectangle (83,6);
+    \node[font=\tiny, white] at (16.5,3) {1.ª inferencia};
+    \node[font=\tiny, white] at (66.5,3) {2.ª inferencia};
+    \draw[UAnegro, thick] (35,-2) -- (35,9) node[above, font=\tiny]{resultado: 35 ms};
+    \draw[UAnegro, thick] (85,-2) -- (85,9) node[above, font=\tiny]{evento publicado: \(\approx\)85 ms};
+    \foreach \t in {0,50,100} \node[below, font=\tiny, UAgris] at (\t,-2) {\t~ms};
+  \end{tikzpicture}
+
+  \vspace{1.2em}
+  \small
+  \begin{tabular}{lrr}
+    \toprule
+    Etapa (\(\approx\)830 inferencias por caso) & Mediana & p95 \\
+    \midrule
+    Preprocesado + LSTM                    & 33 ms & 45 ms \\
+    Llegada de la trama \(\rightarrow\) clase & 35 ms & 50 ms \\
+    Confirmación (2.ª inferencia)          & \multicolumn{2}{r}{85--135 ms, según la fase} \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.5em}
+  \scriptsize De punta a punta, el recierre en vivo se publicó a los 0,11~s.
+\end{frame}
+
+% --- Primera publicación ----------------------------------------------
+\begin{frame}
+  \aserto{La clase correcta aparece en 0,11--1,2 s y se mantiene los 40 s}
+  \begin{columns}[c,onlytextwidth]
+    \column{0.44\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[width=\linewidth, height=4.6cm, xbar, bar width=8pt,
+                     symbolic y coords={Banco,Transferencia,IA,Recierre},
+                     ytick=data, xmin=0, xmax=1.6,
+                     xlabel={\scriptsize s desde el arranque},
+                     xticklabel style={/pgf/number format/use comma},
+                     yticklabel style={font=\scriptsize},
+                     nodes near coords, nodes near coords style={font=\tiny},
+                     every node near coord/.append style={/pgf/number format/.cd, use comma, fixed, fixed zerofill, precision=2}]
+          \addplot[fill=UAacento, draw=UAacento] coordinates
+            {(1.21,Banco) (1.20,Transferencia) (1.16,IA) (0.11,Recierre)};
+        \end{axis}
+      \end{tikzpicture}
+
+      \vspace{0.3em}
+      \scriptsize Al arrancar, la señal sube desde cero y parece un recierre;
+      la retención lo sostiene \(\approx\)1~s.
+    \column{0.52\textwidth}
+      \centering
+      \includegraphics[height=0.78\textheight]{figuras/vivo_clase_vs_tiempo}
+  \end{columns}
+\end{frame}
+
+% --- Comparación ------------------------------------------------------
+\begin{frame}
+  \aserto{Comparación frente al trabajo de referencia}
+  \centering\small
+  \begin{tabular}{p{3.6cm}p{4.2cm}p{4.6cm}}
+    \toprule
+    & Referencia \cite{pacheco2025} & Este trabajo \\
+    \midrule
+    Clases        & 4 maniobras & 3 maniobras + IA + régimen \\
+    Datos         & HIL, 58 muestras de validación & 2597 ventanas de SV reales \\
+    Partición     & aleatoria, una sola & por casos + 15 corridas de VC \\
+    Exactitud     & 100~\% & 100~\% (VC 1,00~\(\pm\)~0,00) \\
+    Controles contra atajos & no reportados & régimen previo, oclusión, desplazamiento \\
+    Clasificación en vivo   & no reportada & 97--99,8~\%, 35~ms por inferencia \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{1em}
+  \small Fuente: resultados propios y \cite{pacheco2025}.
+\end{frame}
+
+% =====================================================================
+\section{Conclusiones}
+% =====================================================================
+
+\begin{frame}{Conclusiones}
+  \begin{enumerate}
+    \item \textbf{Banco HIL:} de ATPDraw a SV reales de una MU comercial;
+          4 eventos en 72 ángulos, 2021 ventanas capturadas.
+    \item \textbf{Dataset y clase IA:} la carga de entrenamiento de IA se
+          separa de las maniobras y del régimen (F1 = 1,00 por clase).
+    \item \textbf{Sin atajos:} sin el evento la exactitud cae a 77,8~\%; al
+          borrarlo la red responde régimen; con desplazamiento no depende del
+          instante.
+    \item \textbf{SV-Lab:} clasificación en vivo con 97--99,8~\% de acierto y
+          35~ms por inferencia.
+  \end{enumerate}
+  \vspace{1em}
+  \begin{block}{Trabajo futuro}
+    Capturar régimen real antes y después de cada evento (fase B), variar la
+    carga previa y tratar el arranque de la señal como un caso propio.
+  \end{block}
+\end{frame}
+
+{\setbeamercolor{background canvas}{bg=UAnegro}
+\begin{frame}[plain]
+  \centering\color{white}
+  {\Huge Gracias}\\[1em]
+  {\large ¿Preguntas?}\\[2em]
+  {\small\color{UAamarillo} correo@uniandes.edu.co}
+\end{frame}}
+
+% =====================================================================
+%  Diapositivas de respaldo (no cuentan en la numeración)
+% =====================================================================
+\appendix
+\section*{Respaldo}
+
+\begin{frame}{Respaldo: parámetros del banco y del modelo}
+  \centering\small
+  \begin{tabular}{ll}
+    \toprule
+    Parámetro & Valor \\
+    \midrule
+    Tensión nominal      & \SI{230}{\kilo\volt} (pico fase-tierra 187,8~kV) \\
+    Frecuencia           & \SI{60}{\hertz} \\
+    Duración de cada caso & \SI{0.4}{\second} \\
+    Casos por evento     & 72 (0\(^\circ\)--355\(^\circ\), cada 5\(^\circ\)) \\
+    Muestreo de la MU    & 4800 Hz (80 por ciclo) \\
+    Muestreo de la red   & 600 Hz (238 pasos) \\
+    Paso entre inferencias & 50 ms \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Respaldo: curvas de entrenamiento}
+  \centering
+  \includegraphics[width=0.95\linewidth,height=0.8\textheight,keepaspectratio]{figuras/curvas_entrenamiento}
+\end{frame}
+
+\begin{frame}{Respaldo: captura real reproducida en SV-Lab}
+  \centering
+  \includegraphics[width=0.95\linewidth]{figuras/svlab_captura_banco}
+
+  \small Un Recierre aislado al llegar la señal no se publica: la regla pide
+  dos inferencias seguidas.
+\end{frame}
+
+\begin{frame}{Respaldo: tiempos por caso en vivo}
+  \centering
+  \includegraphics[width=0.95\linewidth]{figuras/vivo_tiempos}
+
+  \small Izquierda: preprocesado + LSTM. Derecha: llegada de la trama
+  \(\rightarrow\) publicación.
+\end{frame}
+
+\begin{frame}[allowframebreaks]{Referencias}
+  \footnotesize
+  \begin{thebibliography}{9}
+    \bibitem{pacheco2025} J.~P. Pacheco Pérez, J.~A. Tovar Lozada,
+      F.~Forero Rodríguez y G.~A. Ramos López, ``LSTM-based approach for
+      operational, fault and cyberattack events classification in digital
+      substations,'' en \emph{IEEE/IAS Industrial and Commercial Power Systems
+      Technical Conf.}, 2025.
+    \bibitem{tovar2024} J.~A. Tovar Lozada, F.~Forero Rodríguez,
+      L.~F. Giraldo Trujillo y G.~A. Ramos López, ``Sampled Values-based LSTM
+      model application for fault classification and location,'' en
+      \emph{IEEE IAS Annual Meeting}, 2024.
+    \bibitem{iec61850} IEC 61850-9-2:2011 y UCA International Users Group,
+      ``Implementation guideline for digital interface to instrument
+      transformers using IEC 61850-9-2,'' 2004.
+    \bibitem{nerc2025} North American Electric Reliability Corporation,
+      ``Incident review: Considering simultaneous voltage-sensitive load
+      reductions,'' 2025.
+    \bibitem{choukse2024} E.~Choukse \emph{et al.}, ``Power stabilization for
+      AI training datacenters,'' arXiv:2409.11416, 2024.
+    \bibitem{hochreiter1997} S.~Hochreiter y J.~Schmidhuber, ``Long short-term
+      memory,'' \emph{Neural Comput.}, vol.~9, no.~8, pp.~1735--1780, 1997.
+    \bibitem{bengio1994} Y.~Bengio, P.~Simard y P.~Frasconi, ``Learning
+      long-term dependencies with gradient descent is difficult,''
+      \emph{IEEE Trans. Neural Netw.}, vol.~5, no.~2, pp.~157--166, 1994.
+    \bibitem{shannon1949} C.~E. Shannon, ``Communication in the presence of
+      noise,'' \emph{Proc. IRE}, vol.~37, no.~1, pp.~10--21, 1949.
+  \end{thebibliography}
+\end{frame}
+
+\end{document}

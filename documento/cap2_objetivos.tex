@@ -1,0 +1,20 @@
+\section{OBJETIVOS}
+
+\subsection{Objetivo General}
+
+Desarrollar y validar, en un banco HIL de subestación digital con equipos comerciales, un clasificador basado en redes LSTM que identifique a partir de los SV de una \textit{merging unit} eventos de operación normal de la red y la operación de un centro de datos de IA como gran carga, tomando como punto de partida la Sección~III de Pacheco Pérez \textit{et al.}~\cite{pacheco2025}.
+
+\subsection{Objetivos Específicos}
+
+\begin{enumerate}[label=\arabic*.]
+  \item Modelar en ATPDraw la conexión de un banco de capacitores, la transferencia de carga y el recierre de línea de~\cite{pacheco2025}, con un barrido de 72 ángulos de inserción, y construir un evento sintético de entrenamiento de IA.
+  \item Reproducir todos los casos en el banco HIL (Typhoon HIL402, OMICRON CMS 356 y GE Reason MU320E) y construir un conjunto de datos de SV reales.
+  \item Replicar la arquitectura LSTM de la Tabla~V de~\cite{pacheco2025}, ampliarla con las clases de IA y de régimen permanente, y evaluarla con un protocolo que separe casos completos entre entrenamiento y prueba y que verifique que la red reconoce el evento.
+  \item Ejecutar el clasificador en tiempo real sobre el flujo de SV, medir sus tiempos y publicar el resultado a un SEL-3555 RTAC por Modbus TCP.
+\end{enumerate}
+
+\subsection{Alcance y productos finales}
+
+El recierre se estudia solo en su versión tripolar. La gran carga se representa con el arranque de un entrenamiento de IA, y la desconexión de un centro de datos ante una falla, cuyos parámetros se calcularon al inicio, quedó como trabajo futuro. La clase de régimen usada en los resultados es sintética (Sección~4.3). El régimen capturado en el banco no se usa porque la corriente de la fase~B llegó en cero.
+
+Los productos finales son los modelos de ATPDraw y el generador del evento de IA, el programa \texttt{pipeline\_hil.py}, el conjunto de datos, el código de entrenamiento y evaluación (\texttt{code\_SV}), el clasificador en vivo (\texttt{code\_vivo}) y este documento. El programa \texttt{pipeline\_hil.py} lleva cada caso a la Typhoon, controla la captura y arma el conjunto de datos, que tiene 2021 ventanas con evento y 576 de régimen. El clasificador en vivo incluye el servidor Modbus y el proyecto del RTAC.

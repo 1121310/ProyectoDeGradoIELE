@@ -1,0 +1,512 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newcommand{\pend}[1]{\textcolor{red}{[#1]}}
+% Espacio reservado para una figura que aún no existe
+\newcommand{\figpend}[2]{\fbox{\parbox[c][#2][c]{0.9\linewidth}{\centering\textcolor{gray}{Espacio para figura. #1}}}}
+
+\setlist{nosep}
+
+\title{\textbf{Informe de Avance de proyecto de Grado para Ingeniería Eléctrica}}
+\author{Jaime Rueda Pérez}
+\date{2 de octubre de 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+% =====================================================================
+\section{Resumen ejecutivo}
+% =====================================================================
+
+Este proyecto genera las señales de una subestación digital IEC~61850 durante
+eventos de operación normal, mediante simulación en ATPDraw y emulación
+Hardware-in-the-Loop (HIL), para clasificarlos con redes LSTM a partir de los
+Sampled Values (SV). Se toma como punto de partida la Sección III
+de~\cite{pacheco} y el sistema de~\cite{tovar2024}, y se agregan dos eventos
+propios, la conexión y la desconexión de un centro de datos. A la fecha están
+modelados en ATPDraw la conexión del banco de capacitores, la transferencia de
+carga y el recierre tripolar, este último validado frente al cálculo analítico
+con una diferencia menor al 2\,\%. La tarea principal pendiente es pasar las
+simulaciones de ATPDraw al simulador Typhoon HIL para obtener los Sampled
+Values, como se hizo en~\cite{pacheco}.
+
+\subsection{Identificación del proyecto}
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Título} & Identificación de eventos de operación normal y desconexión de grandes cargas a partir de Sampled Values en una subestación digital \\
+\textbf{Estudiante} & Jaime Rueda Pérez \\
+\textbf{Asesor} & Gustavo Andrés Ramos López \\
+\textbf{Programa} & Ingeniería Eléctrica, Universidad de los Andes \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Objetivos del proyecto}
+
+\paragraph{Objetivo general.}
+Desarrollar un clasificador basado en redes LSTM que identifique eventos de
+operación normal en una subestación digital a partir de Sampled Values, con
+datos generados en ATPDraw y emulados en un montaje HIL, tomando como punto de
+partida~\cite{pacheco} e incorporando la conexión y la desconexión de un centro
+de datos.
+
+\paragraph{Objetivos específicos.}
+\begin{enumerate}[label=OE\arabic*.]
+  \item Modelar en ATPDraw los cuatro eventos de~\cite{pacheco}, que son la
+        conexión de un banco de capacitores, la transferencia de carga y el
+        recierre monopolar y tripolar de línea.
+  \item Modelar la conexión y la desconexión de un centro de datos.
+  \item Generar las simulaciones variando el ángulo de inserción cada
+        5$^\circ$ y pasarlas al montaje HIL para obtener los Sampled Values.
+  \item Entrenar y evaluar el clasificador LSTM con los seis eventos.
+\end{enumerate}
+
+\paragraph{Alcance logrado.}
+OE1 está avanzado. El banco de capacitores está terminado, la transferencia de
+carga está simulada y el recierre tripolar con ángulo de 0$^\circ$ está simulado
+y validado. OE2 tiene los parámetros de la desconexión calculados. OE3 y OE4
+están pendientes.
+
+\paragraph{Trabajo por hacer.}
+La tarea principal es pasar los datos de las simulaciones de ATPDraw al
+simulador Typhoon HIL para que la merging unit publique los Sampled Values.
+Además faltan los barridos de ángulo, el recierre monopolar, los modelos del
+centro de datos en ATPDraw, el entrenamiento del clasificador y el documento
+final.
+
+\subsection{Ajustes en objetivos o alcance}
+
+El trabajo original abarcaba los dos clasificadores de~\cite{pacheco}. Para
+cumplir los requisitos de doble programa se separó en dos proyectos de grado.
+Este informe corresponde a Ingeniería Eléctrica y cubre los modelos de los
+eventos, el montaje HIL y el clasificador sobre Sampled Values. El clasificador
+basado en mensajes GOOSE se presenta en el informe de Ingeniería Electrónica.
+Además se agregaron dos eventos que no están en~\cite{pacheco}, la conexión y
+la desconexión de un centro de datos, por lo que el clasificador pasa de cuatro
+a seis clases.
+
+% =====================================================================
+\section{Introducción}
+% =====================================================================
+
+En una subestación digital, las corrientes y tensiones se digitalizan en una
+merging unit y viajan por la red de la subestación como Sampled Values,
+definidos en IEC~61850-9-2 e IEC~61869-9~\cite{iec61850,iec61869}. Así queda
+disponible la forma de onda completa de cada maniobra, lo que permite
+clasificar eventos de operación normal a partir del tráfico de la subestación.
+
+Pacheco et al.~\cite{pacheco} entrenan un clasificador LSTM con Sampled Values
+obtenidos de un montaje HIL con equipos comerciales, alimentado con
+simulaciones de ATPDraw de cuatro eventos operativos. Ese trabajo se desarrolló
+también como proyecto de grado~\cite{pachecoTesisIele}. Este proyecto
+reconstruye esos modelos y agrega la conexión y la desconexión de un centro de
+datos, motivadas por un caso real reciente en el que cerca de 1500~MW de
+centros de datos se desconectaron a la vez ante una falla en una línea de
+230~kV~\cite{nerc2025}.
+
+% =====================================================================
+\section{Marco teórico}
+% =====================================================================
+
+Una merging unit muestrea las corrientes y tensiones de fase y las publica como
+Sampled Values. Para protección se usan 80 muestras por ciclo, es decir,
+4800 muestras por segundo a 60~Hz, y cada muestra lleva un contador que se
+reinicia cada segundo para que el IED reconstruya la
+señal~\cite{iec61869,tovar2024}. Con esa tasa se observan los transitorios que
+distinguen una maniobra de otra.
+
+Cada evento deja una huella propia. Al conectar un banco de capacitores aparece
+una corriente de energización de alta frecuencia y una sobretensión que dependen
+del instante de cierre. En la transferencia de carga, la carga queda sin fuente
+durante un tiempo muerto y al cerrar el otro interruptor aparece una componente
+DC. En el recierre, la línea queda desenergizada con carga atrapada en las fases
+sanas y luego se vuelve a cerrar. La conexión y la desconexión de una carga de
+gran tamaño cambian de golpe la corriente y la tensión de la barra.
+
+Para las líneas de~\cite{tovar2024} se usa el modelo JMarti~\cite{marti1982},
+que representa la dependencia de los parámetros con la frecuencia. Las redes
+LSTM~\cite{hochreiter1997} procesan las formas de onda como secuencias en el
+tiempo, sin transformadas previas~\cite{pacheco}.
+
+% =====================================================================
+\section{Metodología}
+% =====================================================================
+
+\subsection{Condiciones comunes}
+
+Siguiendo a~\cite{pacheco}, cada simulación dura 0,4~s con un paso de
+1~$\mu$s y el ángulo de inserción se varía cada 5$^\circ$, lo que da 72 casos
+por evento. Todos los sistemas operan a 230~kV y 60~Hz, para que el clasificador
+no distinga los eventos por la amplitud de la tensión. Los parámetros
+que~\cite{pacheco} no especifica se calcularon en MATLAB y se marcan como
+supuestos.
+
+\subsection{Conexión del banco de capacitores}
+
+El sistema sigue la Fig.~6 de~\cite{pacheco} (Fig.~\ref{fig:cap}). La red es una
+fuente ideal detrás de una impedancia R-L y el banco, en estrella aterrizada y
+descargado, se conecta en las tres fases a la vez. La capacitancia por fase es
+\begin{equation}
+C_Y = \frac{Q_{3\phi}}{2\pi f V_{LL}^2}.
+\end{equation}
+
+\begin{table}[H]
+\centering
+\caption{Parámetros del banco de capacitores.}
+\begin{tabular}{lll}
+\toprule
+Parámetro & Valor & Origen \\
+\midrule
+Red & 5000~MVA, X/R = 10, $R = 1{,}053~\Omega$, $L = 27{,}93$~mH & Supuesto \\
+Banco & 30~MVAr, $C_Y = 1{,}504~\mu$F por fase & Supuesto \\
+Línea & 50~km, modelo Bergeron & Supuesto \\
+Carga & 529~$\Omega$ por fase (100~MW) & Supuesto \\
+Cierre del caso base & 0,10~s & Supuesto \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.46\linewidth]{figs/cap_diagrama.png}\hfill
+\includegraphics[width=0.52\linewidth]{figs/cap_tiempos.png}
+\caption{Modelo en ATPDraw de la conexión del banco de capacitores, basado en
+la Fig.~6 de~\cite{pacheco}, y su diagrama de tiempos.}
+\label{fig:cap}
+\end{figure}
+
+\subsection{Transferencia de carga}
+
+El sistema sigue la Fig.~8 de~\cite{pacheco} (Fig.~\ref{fig:lt}). Dos fuentes
+alimentan cada una una carga fija por una línea $\pi$, y una carga central de
+100~MW pasa de una fuente a la otra. Primero abre el interruptor inferior en
+0,200~s y luego cierra el superior en 0,225~s, para no poner las dos fuentes en
+paralelo. Las cargas tienen factor de potencia 0,9 inductivo, porque sin
+inductancia el ángulo de cierre no cambiaría la forma de onda.
+
+\begin{table}[H]
+\centering
+\caption{Parámetros de la transferencia de carga.}
+\begin{tabular}{lll}
+\toprule
+Parámetro & Valor & Origen \\
+\midrule
+Línea $\pi$ & 50~km, $R_1 = 0{,}03~\Omega$/km, $X_1 = 0{,}35~\Omega$/km & Supuesto \\
+Carga central & 100~MW, $R = 428{,}5~\Omega$, $L = 550{,}5$~mH & Calculado \\
+Cargas fijas & 50~MW, $R = 857{,}0~\Omega$, $L = 1101$~mH & Calculado \\
+Tiempo muerto & 25~ms & Supuesto \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.46\linewidth]{figs/lt_diagrama.png}\hfill
+\includegraphics[width=0.52\linewidth]{figs/lt_tiempos.png}
+\caption{Modelo en ATPDraw de la transferencia de carga, basado en la Fig.~8
+de~\cite{pacheco}, y su diagrama de tiempos.}
+\label{fig:lt}
+\end{figure}
+
+\subsection{Recierre monopolar y tripolar}
+
+\cite{pacheco} toma el sistema de este evento de~\cite{tovar2024}
+(Fig.~\ref{fig:rc}). Una fuente fuerte de 235~kV a 20$^\circ$ y una débil de
+230~kV a 0$^\circ$ se conectan por una línea de 100~km formada por dos tramos
+JMarti de 50~km. Se aplica una falla de la fase A a tierra en el punto medio,
+con $R_f = 5~\Omega$, en 0,05~s. Los interruptores abren en 0,15~s, unos 6 ciclos
+después de la falla~\cite{tovar2024}, la falla se extingue en 0,20~s y la línea
+se recierra en $t_{rc} = 0{,}30 + \theta/21600$~s. El tiempo muerto real es de
+0,3 a 1~s, pero no cabe en la ventana de 0,4~s, así que se usaron 150~ms.
+
+\begin{table}[H]
+\centering
+\caption{Parámetros del recierre.}
+\begin{tabular}{lll}
+\toprule
+Parámetro & Valor & Origen \\
+\midrule
+Fuente fuerte & 235~kV, 20$^\circ$, 10\,509~MVA & \cite{tovar2024} \\
+Fuente débil & 230~kV, 0$^\circ$, 2240~MVA & \cite{tovar2024} \\
+Línea & 2 tramos JMarti de 50~km & \cite{tovar2024} \\
+Falla & Fase A a tierra, $R_f = 5~\Omega$ & \cite{tovar2024} \\
+Tiempos & Falla 0,05~s, disparo 0,15~s, recierre 0,30~s & \cite{tovar2024} y supuesto \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Por qué los interruptores van en paralelo y no en serie.}
+En ATP, cada interruptor controlado por tiempo tiene un solo instante de cierre
+y un solo instante de apertura. Puede pasar de cerrado a abierto o de abierto a
+cerrado, pero no puede abrir y después volver a cerrar. En el sistema
+de~\cite{tovar2024}, que reutiliza~\cite{pacheco}, cada extremo de la línea
+tiene dos grupos de interruptores en serie. Así la corriente solo pasa si ambos
+grupos están cerrados, y cuando uno abre en el disparo queda abierto hasta el
+final, de modo que el recierre es imposible. Esa disposición sirve
+en~\cite{tovar2024} porque allí solo se estudian fallas y nunca se recierra.
+
+Por eso los mismos dos grupos se conectaron en paralelo entre los mismos nodos.
+El grupo de disparo está cerrado desde el inicio y abre en 0,15~s. El grupo de
+recierre está abierto desde el inicio y cierra en $t_{rc}$. Como nunca están
+cerrados al mismo tiempo, el conjunto funciona como un solo interruptor que abre
+y recierra. En el caso tripolar operan las tres fases. En el monopolar solo
+opera la fase A, y las fases B y C del grupo de disparo quedan cerradas toda la
+simulación.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figs/rc_diagrama.png}
+\caption{Modelo en ATPDraw del recierre, basado en el sistema
+de~\cite{tovar2024}. En cada extremo, los grupos de disparo y de recierre están
+en paralelo.}
+\label{fig:rc}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{figs/rc_tiempos.png}
+\caption{Diagrama de tiempos del recierre tripolar y monopolar.}
+\label{fig:rc_tiempos}
+\end{figure}
+
+\subsection{Conexión y desconexión del centro de datos}
+
+Se modela una barra de 230~kV que alimenta un centro de datos de 1500~MW con
+factor de potencia 0,98 y una carga convencional de 300~MW con factor de
+potencia 0,9. La red tiene 20\,000~MVA de cortocircuito y X/R = 10, y la fuente
+se ajusta para que la barra quede en 230~kV con ambas cargas. En la
+desconexión, una falla trifásica con $R_f = 4~\Omega$ por fase ocurre en
+0,100~s, se despeja 4 ciclos después y en 0,200~s se desconecta el centro de
+datos, como en el caso real de~\cite{nerc2025}. En la conexión, el centro de
+datos se energiza con el interruptor de su alimentador, variando el ángulo de
+cierre igual que en los demás eventos.
+
+\begin{table}[H]
+\centering
+\caption{Parámetros del centro de datos.}
+\begin{tabular}{lll}
+\toprule
+Parámetro & Valor & Origen \\
+\midrule
+Centro de datos & 1500~MW, $R = 33{,}87~\Omega$, $L = 18{,}24$~mH & Supuesto \\
+Carga convencional & 300~MW, $R = 142{,}8~\Omega$, $L = 183{,}5$~mH & Supuesto \\
+Red & $R = 0{,}263~\Omega$, $L = 6{,}98$~mH & Calculado \\
+Fuente ajustada & 238,1~kV, 4,84$^\circ$ & Calculado \\
+Falla (desconexión) & $R_f = 4~\Omega$, de 0,100 a 0,167~s & Supuesto \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\figpend{Modelo en ATPDraw del centro de datos.}{4.5cm}
+\caption{Modelo en ATPDraw de la conexión y desconexión del centro de datos.}
+\label{fig:dc}
+\end{figure}
+
+\subsection{Paso de las simulaciones al montaje HIL}
+
+Las formas de onda de ATPDraw se cargarán en el simulador Typhoon HIL 402, que
+las reproduce como señales analógicas. Un amplificador Omicron CMS 356 las
+lleva a los niveles de los transformadores de instrumentación y una merging unit
+GE Reason MU320 las muestrea y publica como Sampled Values, sincronizada por un
+reloj GPS GE Reason RT430. Un computador conectado al switch GE Reason S20
+captura los paquetes y los decodifica para reconstruir las formas de onda. Este
+es el mismo montaje de~\cite{pacheco}.
+
+\begin{figure}[H]
+\centering
+\figpend{Montaje HIL con Typhoon HIL 402, amplificador, merging unit, switch, IED y GPS.}{4.5cm}
+\caption{Montaje HIL usado para obtener los Sampled Values.}
+\label{fig:hil}
+\end{figure}
+
+\subsection{Clasificador}
+
+Se usará la arquitectura de la Tabla~V de~\cite{pacheco}. La única diferencia
+es la capa de salida. En~\cite{pacheco} la softmax tiene 4 neuronas, una por
+evento. Al agregar la conexión y la desconexión del centro de datos pasa a
+tener 6.
+
+\begin{table}[H]
+\centering
+\caption{Arquitectura del clasificador, tomada de la Tabla V de~\cite{pacheco}
+con la salida ampliada a seis eventos.}
+\begin{tabular}{lccl}
+\toprule
+Capa & Unidades & Activación & Parámetros \\
+\midrule
+LSTM    & 64 & tanh    & return\_sequences=True \\
+Dropout & -- & --      & 20\,\% \\
+LSTM    & 32 & tanh    & return\_sequences=False \\
+Dropout & -- & --      & 20\,\% \\
+Dense   & 32 & ReLU    & -- \\
+Dense   & 6 (antes 4) & softmax & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================
+\section{Resultados}\label{sec:resultados}
+% =====================================================================
+
+\subsection{Banco de capacitores}
+
+Al cerrar en 0,10~s aparece una sobretensión que supera los 500~kV de pico y una
+corriente de energización de más de 2~kA, ambas amortiguadas en pocos ciclos
+(Fig.~\ref{fig:cap_res}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\linewidth]{figs/cap_tension.png}\hfill
+\includegraphics[width=0.49\linewidth]{figs/cap_corriente.png}
+\caption{Conexión del banco de 30~MVAr. Tensión en el punto de conexión y
+corriente del banco.}
+\label{fig:cap_res}
+\end{figure}
+
+\subsection{Transferencia de carga}
+
+La apertura en 0,200~s y el cierre en 0,225~s producen oscilaciones de alta
+frecuencia sobre la onda de 60~Hz en los dos alimentadores
+(Fig.~\ref{fig:lt_res}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.49\linewidth]{figs/lt_tension_1.png}\hfill
+\includegraphics[width=0.49\linewidth]{figs/lt_tension_2.png}
+\caption{Tensiones en los dos alimentadores durante la transferencia de carga.}
+\label{fig:lt_res}
+\end{figure}
+
+\subsection{Recierre tripolar y monopolar}
+
+Se simuló el recierre tripolar con ángulo de 0$^\circ$ (Fig.~\ref{fig:rc_res}).
+Los valores de ATPDraw coinciden con el cálculo analítico por componentes
+simétricas con una diferencia menor al 2\,\% (Tabla~\ref{tab:rc_val}). Durante
+el tiempo muerto las fases B y C conservan carga atrapada y al recerrar aparece
+una sobretensión de 1,64~pu.
+
+\begin{table}[H]
+\centering
+\caption{Recierre tripolar con ángulo de 0$^\circ$.}
+\label{tab:rc_val}
+\begin{tabular}{lc}
+\toprule
+Magnitud & ATPDraw \\
+\midrule
+Corriente de prefalla & 704~A \\
+Corriente de falla, extremo fuerte & 3546~A \\
+Corriente de falla, extremo débil & 1994~A \\
+Corriente después del recierre & 705~A \\
+Sobretensión al recierre & 1,64~pu \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{figs/rc_resultado.png}
+\caption{Recierre tripolar con falla de la fase A a tierra a 50~km,
+$R_f = 5~\Omega$ y ángulo de 0$^\circ$.}
+\label{fig:rc_res}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\figpend{Tensiones y corrientes del recierre monopolar.}{5cm}
+\caption{Recierre monopolar con falla de la fase A a tierra a 50~km,
+$R_f = 5~\Omega$ y ángulo de 0$^\circ$.}
+\label{fig:rc_mono}
+\end{figure}
+
+\subsection{Centro de datos}
+
+El cálculo analítico indica que durante la falla la tensión de la barra cae a
+0,78~pu y que, despejada la falla y desconectado el centro de datos, sube a
+1,026~pu. Con una red de 5000~MVA subiría a 1,14~pu, por eso se eligió una red
+de 20\,000~MVA.
+
+\begin{figure}[H]
+\centering
+\figpend{Tensión de la barra y corriente del centro de datos en la conexión.}{4.5cm}\\[6pt]
+\figpend{Tensión de la barra y corriente del centro de datos en la desconexión.}{4.5cm}
+\caption{Conexión y desconexión del centro de datos.}
+\label{fig:dc_res}
+\end{figure}
+
+% =====================================================================
+\section{Conclusiones parciales}
+% =====================================================================
+
+\begin{itemize}
+  \item Se reconstruyeron los modelos de tres de los cuatro eventos
+        de~\cite{pacheco} y se documentaron los parámetros que no aparecen en
+        el artículo.
+  \item El recierre tripolar coincide con el cálculo analítico con una
+        diferencia menor al 2\,\%.
+  \item Para recerrar en ATP fue necesario conectar en paralelo los grupos de
+        interruptores de disparo y de recierre.
+  \item Con la conexión y la desconexión del centro de datos el clasificador
+        pasa de cuatro a seis eventos.
+\end{itemize}
+
+% =====================================================================
+\section{Autodiagnóstico}
+% =====================================================================
+
+\begin{table}[H]
+\centering
+\caption{Avance por actividad.}
+\begin{tabularx}{\linewidth}{@{}Xcl@{}}
+\toprule
+Actividad & Avance & Observación \\
+\midrule
+Revisión bibliográfica (\cite{pacheco,tovar2024}, IEC 61850, IEC 61869) & 100\,\% & -- \\
+Banco de capacitores & 100\,\% & Falta el barrido de ángulo \\
+Transferencia de carga & 90\,\% & Falta el barrido de ángulo \\
+Recierre tripolar & 60\,\% & Caso de 0$^\circ$ validado \\
+Recierre monopolar & 20\,\% & Esquema de interruptores definido \\
+Conexión y desconexión del centro de datos & 30\,\% & Parámetros calculados \\
+Paso de las simulaciones a Typhoon HIL & 0\,\% & Actividad principal pendiente \\
+Clasificador LSTM de seis eventos & 0\,\% & -- \\
+Documento final & 10\,\% & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Desfases y soluciones.}
+El recierre tomó más tiempo del previsto porque la disposición en serie de los
+interruptores de~\cite{tovar2024} no permite recerrar en ATP. Se resolvió
+conectando los grupos en paralelo. Además, los datos HIL de~\cite{pacheco} no
+son públicos, por lo que todos los eventos deben simularse y emularse de nuevo.
+
+\paragraph{Cronograma de la fase final.}
+\begin{enumerate}
+  \item Barridos de ángulo, recierre monopolar y modelos del centro de datos.
+        [Semana 9--10]
+  \item Paso de las simulaciones a Typhoon HIL y captura de Sampled Values.
+        [Semana 10--11]
+  \item Entrenamiento y evaluación del clasificador de seis eventos. [Semana 12]
+  \item Redacción y revisión del documento final. [Semana 13]
+  \item Preparación de la sustentación. [Semana 14]
+\end{enumerate}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

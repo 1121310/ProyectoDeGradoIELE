@@ -1,0 +1,22 @@
+{
+  "run_id": "aug_ventana",
+  "entrenado_con_desplazamiento": true,
+  "accuracy_sin_desplazar": 0.7592592592592593,
+  "accuracy_desplazada_media": 0.7656084656084656,
+  "accuracy_desplazada_desv": 0.006713533090184922,
+  "por_clase_sin_desplazar": {
+    "CapBank": 1.0,
+    "LoadTransfer": 1.0,
+    "Recierre": 0.9,
+    "IA": 0.0,
+    "Regimen": 1.0
+  },
+  "por_clase_desplazada": {
+    "CapBank": 1.0,
+    "LoadTransfer": 1.0,
+    "Recierre": 0.9557142857142857,
+    "IA": 0.05119047619047619,
+    "Regimen": 0.930952380952381
+  },
+  "repeticiones": 10
+}

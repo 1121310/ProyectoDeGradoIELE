@@ -1,0 +1,16 @@
+oclusion,clase,accuracy,p_clase_real,fraccion_predicha_regimen,prediccion_mas_frecuente
+original,CapBank,1.0,0.9999852776527405,0.0,CapBank
+original,LoadTransfer,1.0,0.9998577833175659,0.0,LoadTransfer
+original,Recierre,1.0,0.9999538064002991,0.0,Recierre
+original,IA,1.0,0.9998153448104858,0.0,IA
+original,Regimen,1.0,0.9999372363090515,1.0,Regimen
+tramo,CapBank,1.0,0.999984622001648,0.0,CapBank
+tramo,LoadTransfer,1.0,0.9998610615730286,0.0,LoadTransfer
+tramo,Recierre,0.0,2.646733719302574e-06,1.0,Regimen
+tramo,IA,0.0,6.526365177705884e-05,1.0,Regimen
+tramo,Regimen,1.0,0.9999372363090515,1.0,Regimen
+resto,CapBank,0.0,6.237153797883366e-07,1.0,Regimen
+resto,LoadTransfer,0.0,1.8837782818081905e-06,1.0,Regimen
+resto,Recierre,0.0,2.655802290973952e-06,1.0,Regimen
+resto,IA,0.0,6.526365177705884e-05,1.0,Regimen
+resto,Regimen,1.0,0.9999372363090515,1.0,Regimen

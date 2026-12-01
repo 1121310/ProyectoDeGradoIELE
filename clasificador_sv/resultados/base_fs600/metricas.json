@@ -1,0 +1,113 @@
+{
+  "accuracy": 0.9788359788359788,
+  "f1_macro": 0.9809090909090908,
+  "precision_macro": 0.9826086956521738,
+  "recall_macro": 0.980952380952381,
+  "por_clase": {
+    "CapBank": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "soporte": 70
+    },
+    "LoadTransfer": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "soporte": 70
+    },
+    "Recierre": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "soporte": 70
+    },
+    "IA": {
+      "precision": 0.9130434782608695,
+      "recall": 1.0,
+      "f1": 0.9545454545454545,
+      "soporte": 84
+    },
+    "Regimen": {
+      "precision": 1.0,
+      "recall": 0.9047619047619048,
+      "f1": 0.9500000000000001,
+      "soporte": 84
+    }
+  },
+  "matriz_confusion": [
+    [
+      70,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      70,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      70,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      84,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      8,
+      76
+    ]
+  ],
+  "clases": [
+    "CapBank",
+    "LoadTransfer",
+    "Recierre",
+    "IA",
+    "Regimen"
+  ],
+  "n_ventanas": 378,
+  "run_id": "base_fs600",
+  "accuracy_validacion": 0.9788359788359788,
+  "perdida_validacion_min": 0.05271342769265175,
+  "accuracy_prueba_desplazada_media": 0.5455026455026456,
+  "accuracy_prueba_desplazada_desv": 0.021387706805722495,
+  "diagnostico_salidas": {
+    "vectores_distintos": 245,
+    "ventanas": 378,
+    "desv_por_clase": {
+      "CapBank": 0.3883415460586548,
+      "LoadTransfer": 0.38831862807273865,
+      "Recierre": 0.38835573196411133,
+      "IA": 0.395095556974411,
+      "Regimen": 0.39415663480758667
+    },
+    "confianza_media": 0.9783494472503662,
+    "confianza_minima": 0.736718475818634,
+    "salida_constante": false
+  },
+  "epocas": 37,
+  "mejor_epoca": 27,
+  "segundos_entrenamiento": 327.5,
+  "segundos_por_epoca": 8.85,
+  "pasos": 238,
+  "parametros": 31813,
+  "tamanos": {
+    "entrenamiento": 1841,
+    "validacion": 378,
+    "prueba": 378
+  }
+}

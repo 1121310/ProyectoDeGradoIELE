@@ -1,0 +1,20 @@
+{
+  "run_id": "aug_fs600",
+  "entrenado_con_desplazamiento": true,
+  "accuracy_sin_desplazar": 0.9047619047619048,
+  "accuracy_desplazada_media": 0.8806122448979592,
+  "accuracy_desplazada_desv": 0.009674464390018985,
+  "por_clase_sin_desplazar": {
+    "CapBank": 1.0,
+    "LoadTransfer": 1.0,
+    "Recierre": 1.0,
+    "IA": 0.6666666666666666
+  },
+  "por_clase_desplazada": {
+    "CapBank": 1.0,
+    "LoadTransfer": 0.9885714285714287,
+    "Recierre": 1.0,
+    "IA": 0.5916666666666666
+  },
+  "repeticiones": 10
+}

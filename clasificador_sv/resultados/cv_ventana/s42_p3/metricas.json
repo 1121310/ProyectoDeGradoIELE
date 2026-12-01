@@ -1,0 +1,113 @@
+{
+  "accuracy": 1.0,
+  "f1_macro": 1.0,
+  "precision_macro": 1.0,
+  "recall_macro": 1.0,
+  "por_clase": {
+    "CapBank": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "soporte": 103
+    },
+    "LoadTransfer": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "soporte": 98
+    },
+    "Recierre": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "soporte": 112
+    },
+    "IA": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "soporte": 84
+    },
+    "Regimen": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "soporte": 112
+    }
+  },
+  "matriz_confusion": [
+    [
+      103,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      98,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      112,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      84,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      112
+    ]
+  ],
+  "clases": [
+    "CapBank",
+    "LoadTransfer",
+    "Recierre",
+    "IA",
+    "Regimen"
+  ],
+  "n_ventanas": 509,
+  "run_id": "s42_p3",
+  "accuracy_validacion": 1.0,
+  "perdida_validacion_min": 0.022255154326558113,
+  "accuracy_prueba_desplazada_media": 0.6172888015717092,
+  "accuracy_prueba_desplazada_desv": 0.020356516851848493,
+  "diagnostico_salidas": {
+    "vectores_distintos": 507,
+    "ventanas": 509,
+    "desv_por_clase": {
+      "CapBank": 0.3991639316082001,
+      "LoadTransfer": 0.380681574344635,
+      "Recierre": 0.402495801448822,
+      "IA": 0.3590877056121826,
+      "Regimen": 0.40080785751342773
+    },
+    "confianza_media": 0.9781582355499268,
+    "confianza_minima": 0.9009074568748474,
+    "salida_constante": false
+  },
+  "epocas": 17,
+  "mejor_epoca": 7,
+  "segundos_entrenamiento": 145.7,
+  "segundos_por_epoca": 8.57,
+  "pasos": 238,
+  "parametros": 31813,
+  "tamanos": {
+    "entrenamiento": 1656,
+    "validacion": 432,
+    "prueba": 509
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "run_id": "base_fs600",
+  "entrenado_con_desplazamiento": false,
+  "accuracy_sin_desplazar": 0.9788359788359788,
+  "accuracy_desplazada_media": 0.557936507936508,
+  "accuracy_desplazada_desv": 0.01788211070489012,
+  "por_clase_sin_desplazar": {
+    "CapBank": 1.0,
+    "LoadTransfer": 1.0,
+    "Recierre": 1.0,
+    "IA": 1.0,
+    "Regimen": 0.9047619047619048
+  },
+  "por_clase_desplazada": {
+    "CapBank": 0.9614285714285715,
+    "LoadTransfer": 0.1542857142857143,
+    "Recierre": 0.11428571428571428,
+    "IA": 0.7440476190476191,
+    "Regimen": 0.7416666666666667
+  },
+  "repeticiones": 10
+}

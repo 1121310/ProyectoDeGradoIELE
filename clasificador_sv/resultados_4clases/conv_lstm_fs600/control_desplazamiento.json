@@ -1,0 +1,20 @@
+{
+  "run_id": "conv_lstm_fs600",
+  "entrenado_con_desplazamiento": false,
+  "accuracy_sin_desplazar": 1.0,
+  "accuracy_desplazada_media": 0.7976190476190477,
+  "accuracy_desplazada_desv": 0.01973082314594992,
+  "por_clase_sin_desplazar": {
+    "CapBank": 1.0,
+    "LoadTransfer": 1.0,
+    "Recierre": 1.0,
+    "IA": 1.0
+  },
+  "por_clase_desplazada": {
+    "CapBank": 1.0,
+    "LoadTransfer": 0.7142857142857143,
+    "Recierre": 0.7242857142857142,
+    "IA": 0.7595238095238096
+  },
+  "repeticiones": 10
+}

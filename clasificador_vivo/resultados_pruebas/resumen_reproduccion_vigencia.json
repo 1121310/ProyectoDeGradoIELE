@@ -1,0 +1,548 @@
+{
+ "decodificacion": {
+  "pasa": true,
+  "ventanas": 56,
+  "exactas": 56,
+  "casos": {
+   "CapBank_ang020": {
+    "clase": "CapBank",
+    "muestras": 29767,
+    "huecos": 0,
+    "inicios": [
+     7088,
+     9008,
+     10929,
+     12849,
+     14770,
+     16690,
+     18611
+    ],
+    "escala": [
+     1.0,
+     1.0
+    ],
+    "tramas": 29767,
+    "asdus": 29767,
+    "otros_svid": 0,
+    "errores_decodificacion": 0,
+    "muestras_calidad_no_cero": 0,
+    "appids": [
+     "0x4001"
+    ],
+    "svids": [
+     "MU01_MU01"
+    ]
+   },
+   "CapBank_ang025": {
+    "clase": "CapBank",
+    "muestras": 29761,
+    "huecos": 0,
+    "inicios": [
+     7100,
+     9021,
+     10941,
+     12861,
+     14782,
+     16702,
+     18623
+    ],
+    "escala": [
+     1.0,
+     1.0
+    ],
+    "tramas": 29761,
+    "asdus": 29761,
+    "otros_svid": 0,
+    "errores_decodificacion": 0,
+    "muestras_calidad_no_cero": 0,
+    "appids": [
+     "0x4001"
+    ],
+    "svids": [
+     "MU01_MU01"
+    ]
+   },
+   "LoadTransfer_ang060": {
+    "clase": "LoadTransfer",
+    "muestras": 29953,
+    "huecos": 0,
+    "inicios": [
+     6909,
+     8830,
+     10750,
+     12671,
+     14591,
+     16512,
+     18432
+    ],
+    "escala": [
+     1.0,
+     1.0
+    ],
+    "tramas": 29953,
+    "asdus": 29953,
+    "otros_svid": 0,
+    "errores_decodificacion": 0,
+    "muestras_calidad_no_cero": 0,
+    "appids": [
+     "0x4001"
+    ],
+    "svids": [
+     "MU01_MU01"
+    ]
+   },
+   "LoadTransfer_ang065": {
+    "clase": "LoadTransfer",
+    "muestras": 29857,
+    "huecos": 0,
+    "inicios": [
+     7090,
+     9010,
+     10931,
+     12851,
+     14772,
+     16692,
+     18613
+    ],
+    "escala": [
+     1.0,
+     1.0
+    ],
+    "tramas": 29857,
+    "asdus": 29857,
+    "otros_svid": 0,
+    "errores_decodificacion": 0,
+    "muestras_calidad_no_cero": 0,
+    "appids": [
+     "0x4001"
+    ],
+    "svids": [
+     "MU01_MU01"
+    ]
+   },
+   "Recierre_ang080": {
+    "clase": "Recierre",
+    "muestras": 29857,
+    "huecos": 0,
+    "inicios": [
+     7181,
+     9101,
+     11022,
+     12942,
+     14863,
+     16783,
+     18704
+    ],
+    "escala": [
+     1.0,
+     10.0
+    ],
+    "tramas": 29857,
+    "asdus": 29857,
+    "otros_svid": 0,
+    "errores_decodificacion": 0,
+    "muestras_calidad_no_cero": 0,
+    "appids": [
+     "0x4001"
+    ],
+    "svids": [
+     "MU01_MU01"
+    ]
+   },
+   "Recierre_ang100": {
+    "clase": "Recierre",
+    "muestras": 29857,
+    "huecos": 0,
+    "inicios": [
+     7160,
+     9081,
+     11001,
+     12922,
+     14842,
+     16763,
+     18683
+    ],
+    "escala": [
+     1.0,
+     10.0
+    ],
+    "tramas": 29857,
+    "asdus": 29857,
+    "otros_svid": 0,
+    "errores_decodificacion": 0,
+    "muestras_calidad_no_cero": 0,
+    "appids": [
+     "0x4001"
+    ],
+    "svids": [
+     "MU01_MU01"
+    ]
+   },
+   "IA_E03_P100MW_f5Hz_r100ms_ang000": {
+    "clase": "IA",
+    "muestras": 29830,
+    "huecos": 0,
+    "inicios": [
+     7078,
+     8999,
+     10919,
+     12840,
+     14760,
+     16681,
+     18601
+    ],
+    "escala": [
+     1.0,
+     2.5
+    ],
+    "tramas": 29830,
+    "asdus": 29830,
+    "otros_svid": 0,
+    "errores_decodificacion": 0,
+    "muestras_calidad_no_cero": 0,
+    "appids": [
+     "0x4001"
+    ],
+    "svids": [
+     "MU01_MU01"
+    ]
+   },
+   "IA_E03_P100MW_f5Hz_r100ms_ang090": {
+    "clase": "IA",
+    "muestras": 29764,
+    "huecos": 0,
+    "inicios": [
+     7098,
+     9018,
+     10939,
+     12859,
+     14780,
+     16700,
+     18621
+    ],
+    "escala": [
+     1.0,
+     2.5
+    ],
+    "tramas": 29764,
+    "asdus": 29764,
+    "otros_svid": 0,
+    "errores_decodificacion": 0,
+    "muestras_calidad_no_cero": 0,
+    "appids": [
+     "0x4001"
+    ],
+    "svids": [
+     "MU01_MU01"
+    ]
+   }
+  }
+ },
+ "reproduccion": {
+  "CapBank_ang020": {
+   "clase": "CapBank",
+   "inferencias": 117,
+   "huecos": 0,
+   "sin_senal_crudas": {
+    "Regimen": 22
+   },
+   "en_bucle_crudas": {
+    "CapBank": 40
+   },
+   "en_bucle_publicadas": {
+    "Recierre": 7,
+    "CapBank": 33
+   },
+   "retardo_primera_deteccion_ms": 1076.5,
+   "secuencia_publicada": [
+    [
+     "Regimen",
+     0.4,
+     25
+    ],
+    [
+     "Recierre",
+     1.65,
+     20
+    ],
+    [
+     "CapBank",
+     2.65,
+     64
+    ],
+    [
+     "Regimen",
+     5.85,
+     8
+    ]
+   ]
+  },
+  "CapBank_ang025": {
+   "clase": "CapBank",
+   "inferencias": 117,
+   "huecos": 0,
+   "sin_senal_crudas": {
+    "Regimen": 22
+   },
+   "en_bucle_crudas": {
+    "CapBank": 40
+   },
+   "en_bucle_publicadas": {
+    "Recierre": 7,
+    "CapBank": 33
+   },
+   "retardo_primera_deteccion_ms": 1073.8,
+   "secuencia_publicada": [
+    [
+     "Regimen",
+     0.4,
+     25
+    ],
+    [
+     "Recierre",
+     1.65,
+     20
+    ],
+    [
+     "CapBank",
+     2.65,
+     64
+    ],
+    [
+     "Regimen",
+     5.85,
+     8
+    ]
+   ]
+  },
+  "LoadTransfer_ang060": {
+   "clase": "LoadTransfer",
+   "inferencias": 117,
+   "huecos": 0,
+   "sin_senal_crudas": {
+    "Regimen": 21
+   },
+   "en_bucle_crudas": {
+    "LoadTransfer": 40
+   },
+   "en_bucle_publicadas": {
+    "Recierre": 7,
+    "LoadTransfer": 33
+   },
+   "retardo_primera_deteccion_ms": 961.9,
+   "secuencia_publicada": [
+    [
+     "Regimen",
+     0.4,
+     22
+    ],
+    [
+     "Recierre",
+     1.5,
+     22
+    ],
+    [
+     "LoadTransfer",
+     2.6,
+     58
+    ],
+    [
+     "Regimen",
+     5.5,
+     15
+    ]
+   ]
+  },
+  "LoadTransfer_ang065": {
+   "clase": "LoadTransfer",
+   "inferencias": 117,
+   "huecos": 0,
+   "sin_senal_crudas": {
+    "Regimen": 22
+   },
+   "en_bucle_crudas": {
+    "LoadTransfer": 40
+   },
+   "en_bucle_publicadas": {
+    "Recierre": 7,
+    "LoadTransfer": 33
+   },
+   "retardo_primera_deteccion_ms": 974.0,
+   "secuencia_publicada": [
+    [
+     "Regimen",
+     0.4,
+     23
+    ],
+    [
+     "Recierre",
+     1.55,
+     22
+    ],
+    [
+     "LoadTransfer",
+     2.65,
+     58
+    ],
+    [
+     "Regimen",
+     5.55,
+     14
+    ]
+   ]
+  },
+  "Recierre_ang080": {
+   "clase": "Recierre",
+   "inferencias": 117,
+   "huecos": 0,
+   "sin_senal_crudas": {
+    "Regimen": 22
+   },
+   "en_bucle_crudas": {
+    "Recierre": 40
+   },
+   "en_bucle_publicadas": {
+    "Recierre": 40
+   },
+   "retardo_primera_deteccion_ms": 55.2,
+   "secuencia_publicada": [
+    [
+     "Regimen",
+     0.4,
+     24
+    ],
+    [
+     "Recierre",
+     1.6,
+     84
+    ],
+    [
+     "Regimen",
+     5.8,
+     9
+    ]
+   ]
+  },
+  "Recierre_ang100": {
+   "clase": "Recierre",
+   "inferencias": 117,
+   "huecos": 0,
+   "sin_senal_crudas": {
+    "Regimen": 22
+   },
+   "en_bucle_crudas": {
+    "Recierre": 40
+   },
+   "en_bucle_publicadas": {
+    "Recierre": 40
+   },
+   "retardo_primera_deteccion_ms": 58.8,
+   "secuencia_publicada": [
+    [
+     "Regimen",
+     0.4,
+     24
+    ],
+    [
+     "Recierre",
+     1.6,
+     84
+    ],
+    [
+     "Regimen",
+     5.8,
+     9
+    ]
+   ]
+  },
+  "IA_E03_P100MW_f5Hz_r100ms_ang000": {
+   "clase": "IA",
+   "inferencias": 117,
+   "huecos": 0,
+   "sin_senal_crudas": {
+    "Regimen": 22
+   },
+   "en_bucle_crudas": {
+    "IA": 40
+   },
+   "en_bucle_publicadas": {
+    "Recierre": 6,
+    "IA": 34
+   },
+   "retardo_primera_deteccion_ms": 1025.4,
+   "secuencia_publicada": [
+    [
+     "Regimen",
+     0.4,
+     24
+    ],
+    [
+     "Recierre",
+     1.6,
+     20
+    ],
+    [
+     "IA",
+     2.6,
+     59
+    ],
+    [
+     "Regimen",
+     5.55,
+     14
+    ]
+   ]
+  },
+  "IA_E03_P100MW_f5Hz_r100ms_ang090": {
+   "clase": "IA",
+   "inferencias": 117,
+   "huecos": 0,
+   "sin_senal_crudas": {
+    "Regimen": 22
+   },
+   "en_bucle_crudas": {
+    "IA": 40
+   },
+   "en_bucle_publicadas": {
+    "Recierre": 6,
+    "IA": 34
+   },
+   "retardo_primera_deteccion_ms": 1021.2,
+   "secuencia_publicada": [
+    [
+     "Regimen",
+     0.4,
+     24
+    ],
+    [
+     "Recierre",
+     1.6,
+     20
+    ],
+    [
+     "IA",
+     2.6,
+     59
+    ],
+    [
+     "Regimen",
+     5.55,
+     14
+    ]
+   ]
+  }
+ },
+ "vigencia": {
+  "pasa": true,
+  "tiempos_s": {
+   "arranque → ResultadoValido = True": 0.0,
+   "el latido avanza con la inferencia": 0.0,
+   "sin SV → ResultadoValido = False (< 3 s)": 0.5,
+   "vuelven los SV → se recupera": 0.5,
+   "inferencia colgada → ResultadoValido = False (< 3 s)": 1.5,
+   "latido detenido durante el cuelgue": 0.0,
+   "fin del cuelgue → se recupera": 0.5,
+   "receptor detenido → no válido o conexión cerrada (< 3 s)": 0.5
+  }
+ }
+}

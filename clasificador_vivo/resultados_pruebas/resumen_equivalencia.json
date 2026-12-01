@@ -1,0 +1,11 @@
+{
+ "equivalencia": {
+  "pasa": false,
+  "ventanas": 378,
+  "dif_max": 6.016311645540284e-07,
+  "clases_distintas": 0,
+  "no_encontradas": 0,
+  "preprocesado_identico": false,
+  "tolerancia": 0.0001
+ }
+}
