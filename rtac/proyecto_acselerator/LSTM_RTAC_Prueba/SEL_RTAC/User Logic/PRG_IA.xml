@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RTACModule>
+  <POU>
+    <ExportSource>
+      <Schema>41</Schema>
+      <DeviceMOT>3555</DeviceMOT>
+    </ExportSource>
+    <Name>PRG_IA</Name>
+    <POUKind>Program</POUKind>
+    <Content>
+      <Interface><![CDATA[PROGRAM PRG_IA
+VAR
+    (* Registros crudos leidos de PC_IA_MODBUS, mapa v1 *)
+    Mb_SeqIni    : DINT := 0;
+    Mb_Clase     : DINT := 0;
+    Mb_ConfX100  : DINT := 0;
+    Mb_Heartbeat : DINT := 0;
+    Mb_Estado    : DINT := 0;
+    Mb_SeqFin    : DINT := 0;
+
+    (* Resultado decodificado *)
+    Rx_Clase     : DINT := -1;
+    Rx_Confianza : REAL := 0.0;
+    Rx_Vigente   : BOOL := FALSE;
+
+    (* Resultados para la pantalla *)
+    ResultadoValido  : BOOL := FALSE;
+    ClaseMostrar     : DINT := -1;
+    ConfianzaMostrar : REAL := 0.0;
+
+    (* Diagnostico *)
+    LecturaCoherente     : BOOL := FALSE;
+    HeartbeatVivo        : BOOL := FALSE;
+    ModeloCargado        : BOOL := FALSE;
+    SvRecibiendo         : BOOL := FALSE;
+    NuevoResultado       : BOOL := FALSE;
+    ContadorResultados   : UDINT := 0;
+    CiclosIncoherentes   : UDINT := 0;
+
+    (* Memoria interna *)
+    HbAnterior   : DINT := -1;
+    SeqAnterior  : DINT := -1;
+    HbCambio     : BOOL := FALSE;
+    ClaseCruda   : DINT := 0;
+    UltClase     : DINT := -1;
+    UltConfX100  : DINT := 0;
+    UltEstado    : DINT := 0;
+    TonHeartbeat : TON;
+END_VAR
+
+VAR CONSTANT
+    T_HEARTBEAT_MAX : TIME := T#3S;
+    CLASE_MAX       : DINT := 4;   (* PROVISIONAL: ajustar al mapa real de clases *)
+END_VAR
+]]></Interface>
+      <Implementation><![CDATA[(* 1. Lectura desde PC_IA_MODBUS (holding registers 0..5, poll FC03) *)
+Mb_SeqIni    := PC_IA_MODBUS.IA_SeqIni.status.stVal;
+Mb_Clase     := PC_IA_MODBUS.IA_Clase.status.stVal;
+Mb_ConfX100  := PC_IA_MODBUS.IA_ConfX100.status.stVal;
+Mb_Heartbeat := PC_IA_MODBUS.IA_Heartbeat.status.stVal;
+Mb_Estado    := PC_IA_MODBUS.IA_Estado.status.stVal;
+Mb_SeqFin    := PC_IA_MODBUS.IA_SeqFin.status.stVal;
+
+(* 2. Coherencia: solo se acepta si secuencia inicial = final *)
+LecturaCoherente := (Mb_SeqIni = Mb_SeqFin);
+NuevoResultado := FALSE;
+
+IF LecturaCoherente THEN
+    (* Clase con signo: 65535 en el registro equivale a -1 *)
+    ClaseCruda := Mb_Clase;
+    IF ClaseCruda > 32767 THEN
+        ClaseCruda := ClaseCruda - 65536;
+    END_IF;
+
+    UltClase    := ClaseCruda;
+    UltConfX100 := Mb_ConfX100;
+    UltEstado   := Mb_Estado;
+
+    IF Mb_SeqIni <> SeqAnterior THEN
+        IF SeqAnterior >= 0 THEN
+            NuevoResultado := TRUE;
+            ContadorResultados := ContadorResultados + 1;
+        END_IF;
+        SeqAnterior := Mb_SeqIni;
+    END_IF;
+ELSE
+    CiclosIncoherentes := CiclosIncoherentes + 1;
+END_IF;
+
+(* 3. Heartbeat: debe cambiar antes de T_HEARTBEAT_MAX *)
+HbCambio := LecturaCoherente AND (Mb_Heartbeat <> HbAnterior);
+IF HbCambio THEN
+    HbAnterior := Mb_Heartbeat;
+END_IF;
+TonHeartbeat(IN := NOT HbCambio, PT := T_HEARTBEAT_MAX);
+HeartbeatVivo := NOT TonHeartbeat.Q;
+
+(* 4. Bits de estado del servidor Python *)
+ModeloCargado := (DINT_TO_WORD(UltEstado) AND 16#0001) <> 0;
+SvRecibiendo  := (DINT_TO_WORD(UltEstado) AND 16#0002) <> 0;
+
+(* 5. Decodificar *)
+Rx_Clase     := UltClase;
+Rx_Confianza := DINT_TO_REAL(UltConfX100) / 100.0;
+Rx_Vigente   := HeartbeatVivo AND ModeloCargado AND SvRecibiendo;
+
+(* 6. Validacion final *)
+ResultadoValido :=
+    Rx_Vigente
+    AND (Rx_Clase >= 0)
+    AND (Rx_Clase <= CLASE_MAX)
+    AND (Rx_Confianza >= 0.0)
+    AND (Rx_Confianza <= 100.0);
+
+IF ResultadoValido THEN
+    ClaseMostrar     := Rx_Clase;
+    ConfianzaMostrar := Rx_Confianza;
+ELSE
+    ClaseMostrar     := -1;
+    ConfianzaMostrar := 0.0;
+END_IF;
+
+(* 7. Copiar a la HMI *)
+HMI_IA.Clase.stVal           := ClaseMostrar;
+HMI_IA.Confianza.instMag     := ConfianzaMostrar;
+HMI_IA.ResultadoValido.stVal := ResultadoValido;
+]]></Implementation>
+    </Content>
+  </POU>
+</RTACModule>

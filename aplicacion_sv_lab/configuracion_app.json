@@ -1,0 +1,8 @@
+{
+  "interface": "Ethernet 4",
+  "model": "C:\\Users\\jaime\\Desktop\\TESIS_IELE\\code_SV\\resultados\\aug_ventana_e100",
+  "ki": "1.0",
+  "kv": "1.0",
+  "host": "192.168.1.10",
+  "port": "502"
+}

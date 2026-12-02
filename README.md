@@ -11,6 +11,7 @@ El proyecto replica el clasificador LSTM de Sampled Values de Pacheco Pérez *et
 ATPDraw → Typhoon HIL402 → CMS 356 → MU320E → Sampled Values → LSTM en el PC → Modbus TCP → RTAC SEL-3555
    banco_hil/                                     datos/         clasificador_sv/          rtac/
                                                                  clasificador_vivo/
+                                                                 aplicacion_sv_lab/
 ```
 
 ## Organización
@@ -21,8 +22,9 @@ ATPDraw → Typhoon HIL402 → CMS 356 → MU320E → Sampled Values → LSTM en
 | `datos/` | Dataset de Sampled Values capturado en el banco (`dataset_total.npz`, con `bitacora_casos.csv` y `resumen_capturas.csv`) y dataset sintético del evento de IA (`dataset_IA_230kV.npz` y `casos_IA.csv`) |
 | [`clasificador_sv/`](clasificador_sv/) | Clasificador LSTM de Sampled Values. Código y resultados de todas las corridas. `INFORME_SV.md` explica qué se probó y qué salió |
 | [`clasificador_vivo/`](clasificador_vivo/) | Clasificación en vivo (recepción de SV, ventana deslizante e inferencia). Código y resultados de las pruebas |
-| [`rtac/`](rtac/) | Servidor Modbus TCP que publica la clasificación y pruebas de la comunicación con la aplicación del RTAC |
-| `documento/` | Documento final en LaTeX (`main.tex` y capítulos), vista previa en PDF, figuras e informe de avance |
+| [`aplicacion_sv_lab/`](aplicacion_sv_lab/) | SV Lab 3.1, aplicación de escritorio del clasificador en vivo. Muestra las formas de onda, la clase publicada y el estado del enlace Modbus, y guarda un registro de cada sesión |
+| [`rtac/`](rtac/) | Proyecto de acSELerator RTAC (`LSTM_RTAC_Prueba`), servidor Modbus TCP que publica la clasificación y pruebas de la comunicación |
+| `documento/` | Documento final en LaTeX (`main.tex` y capítulos), vista previa en PDF, figuras, informe de avance e informe del banco HIL (`informes/`) |
 | `presentacion/` | Presentación final en Beamer (`main.tex` y figuras), vista previa y guion |
 | `poster/` | Póster para la DEMO IELE |
 | `referencias/` | Artículo de Pacheco Pérez *et al.* y trabajos previos del banco (Cristancho y Quiroga) |

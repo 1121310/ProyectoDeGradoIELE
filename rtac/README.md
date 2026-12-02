@@ -6,7 +6,11 @@ MU320E → SV → PC (LSTM + servidor_modbus_ia.py, SERVIDOR) ← Modbus TCP ←
 
 El PC clasifica con la LSTM (`clasificador_vivo/`) y publica el resultado en 6 registros Modbus. El RTAC los lee cada 500 ms con la aplicación de acSELerator RTAC (proyecto `LSTM_RTAC_Prueba`).
 
-## Archivos
+## Proyecto de acSELerator RTAC
+
+`proyecto_acselerator/LSTM_RTAC_Prueba.exp` es el proyecto exportado y se abre con *Import Project* en acSELerator RTAC. La carpeta `proyecto_acselerator/LSTM_RTAC_Prueba/` tiene sus partes en XML, que son el dispositivo `PC_IA_MODBUS` (`Devices/`), el programa `PRG_IA` (`User Logic/`) y la pantalla `HMI_IA`.
+
+## Archivos de Python
 
 | Archivo | Para qué |
 |---|---|

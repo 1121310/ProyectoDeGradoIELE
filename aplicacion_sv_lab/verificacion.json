@@ -1,0 +1,44 @@
+[
+  {
+    "caso": "CapBank_ang000",
+    "inferencias": 80,
+    "clases": [
+      "CapBank",
+      "Confirmando…",
+      "Regimen"
+    ],
+    "modelo_ms_mediana": 30.21870000520721
+  },
+  {
+    "caso": "LoadTransfer_ang000",
+    "inferencias": 100,
+    "clases": [
+      "Confirmando…",
+      "IA",
+      "LoadTransfer",
+      "Regimen"
+    ],
+    "modelo_ms_mediana": 29.830100014805794
+  },
+  {
+    "caso": "Recierre_ang000",
+    "inferencias": 100,
+    "clases": [
+      "Confirmando…",
+      "Recierre",
+      "Regimen"
+    ],
+    "modelo_ms_mediana": 30.8278999873437
+  },
+  {
+    "caso": "IA_E01_P100MW_f1p33Hz_r100ms_ang000",
+    "inferencias": 100,
+    "clases": [
+      "Confirmando…",
+      "IA",
+      "LoadTransfer",
+      "Regimen"
+    ],
+    "modelo_ms_mediana": 29.86149999196641
+  }
+]
