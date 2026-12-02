@@ -34,7 +34,7 @@ La ruta del clasificador se indica con la variable `VIVO_DIR` y la del modelo en
 
 ## Registros
 
-`registros/` tiene un CSV por sesión, con el origen de la señal en el nombre (`dataset_`, `pcap_` o `vivo_`). `20261118_122100_vivo_Ethernet_4.csv` es la prueba con el banco completo, `tiempos_hil.csv` tiene los intervalos en que se reprodujo cada caso y `graficas_lazo/` las gráficas de esa prueba.
+`registros/` tiene un CSV por sesión, con el origen de la señal en el nombre (`dataset_`, `pcap_` o `vivo_`). `20261118_122100_vivo_Ethernet_4.csv` es la prueba con el banco completo, `tiempos_hil.csv` tiene los intervalos en que se reprodujo cada caso. Las gráficas de esa prueba están en `clasificador_vivo/resultados_pruebas/figuras/`.
 
 ## Archivos
 

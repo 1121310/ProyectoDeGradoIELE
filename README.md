@@ -1,6 +1,6 @@
 # Proyecto de grado de Ingeniería Eléctrica
 
-**Clasificación en línea de eventos y cargas de IA con Sampled Values. Validación en un banco hardware-in-the-loop de subestación digital**
+**Clasificación en línea de eventos de operación y cargas de entrenamiento de IA a partir de Sampled Values en un banco HIL de subestación digital**
 
 Jaime Alfonso Rueda Pérez · Universidad de los Andes · Departamento de Ingeniería Eléctrica y Electrónica
 Asesor: Gustavo Andrés Ramos López
