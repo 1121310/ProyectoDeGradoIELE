@@ -1,0 +1,361 @@
+evento,caso,svID,ventanas,perdidas,metodo,V_pico_SV,I_pico_SV,relacion_V,relacion_I
+CapBank,CapBank_ang000,MU01_MU01,7,0,correlacion,903493.1,145.36,0.309,7.737
+CapBank,CapBank_ang005,MU01_MU01,7,0,correlacion,923116.5,149.77,0.309,7.77
+CapBank,CapBank_ang010,MU01_MU01,7,0,correlacion,938106.6,153.56,0.307,7.776
+CapBank,CapBank_ang015,MU01_MU01,7,0,correlacion,944920.2,155.39,0.307,7.82
+CapBank,CapBank_ang020,MU01_MU01,7,0,correlacion,942876.1,155.2,0.307,7.906
+CapBank,CapBank_ang025,MU01_MU01,7,0,correlacion,936880.1,156.8,0.306,7.842
+CapBank,CapBank_ang030,MU01_MU01,7,0,correlacion,921617.5,155.16,0.305,7.881
+CapBank,CapBank_ang035,MU01_MU01,7,0,correlacion,898859.8,152.95,0.305,7.89
+CapBank,CapBank_ang040,MU01_MU01,7,0,correlacion,870106.1,149.62,0.304,7.896
+CapBank,CapBank_ang045,MU01_MU01,7,0,correlacion,837400.5,144.7,0.302,7.928
+CapBank,CapBank_ang050,MU01_MU01,7,0,correlacion,846803.3,138.42,0.308,7.977
+CapBank,CapBank_ang055,MU01_MU01,7,0,correlacion,876238.4,139.83,0.309,7.702
+CapBank,CapBank_ang060,MU01_MU01,7,0,correlacion,903901.9,145.27,0.309,7.743
+CapBank,CapBank_ang065,MU01_MU01,7,0,correlacion,925978.2,149.72,0.308,7.773
+CapBank,CapBank_ang070,MU01_MU01,7,0,correlacion,937970.3,153.09,0.308,7.8
+CapBank,CapBank_ang075,MU01_MU01,7,0,correlacion,942331.0,155.16,0.308,7.832
+CapBank,CapBank_ang080,MU01_MU01,7,0,correlacion,944920.2,155.34,0.306,7.899
+CapBank,CapBank_ang085,MU01_MU01,7,0,correlacion,936880.1,156.09,0.306,7.878
+CapBank,CapBank_ang090,MU01_MU01,7,0,correlacion,922843.9,155.48,0.305,7.865
+CapBank,CapBank_ang095,MU01_MU01,7,0,correlacion,899541.2,151.17,0.304,7.983
+CapBank,CapBank_ang100,MU01_MU01,7,0,correlacion,870923.7,147.19,0.304,8.028
+CapBank,CapBank_ang105,MU01_MU01,7,0,correlacion,834675.0,144.33,0.303,7.949
+CapBank,CapBank_ang110,MU01_MU01,7,0,correlacion,843941.6,137.86,0.309,8.01
+CapBank,CapBank_ang115,MU01_MU01,7,0,correlacion,877873.7,140.06,0.309,7.69
+CapBank,CapBank_ang120,MU01_MU01,7,0,correlacion,904038.2,145.41,0.309,7.734
+CapBank,CapBank_ang125,MU01_MU01,7,0,correlacion,924888.0,149.95,0.308,7.761
+CapBank,CapBank_ang130,MU01_MU01,7,0,correlacion,937425.2,151.5,0.308,7.881
+CapBank,CapBank_ang135,MU01_MU01,7,0,correlacion,943557.5,155.34,0.307,7.823
+CapBank,CapBank_ang140,MU01_MU01,7,0,correlacion,942467.3,156.52,0.307,7.84
+CapBank,CapBank_ang145,MU01_MU01,7,0,correlacion,936607.5,156.19,0.306,7.873
+CapBank,CapBank_ang150,MU01_MU01,7,0,correlacion,920527.3,155.06,0.305,7.886
+CapBank,CapBank_ang155,MU01_MU01,7,0,correlacion,898859.8,152.72,0.305,7.902
+CapBank,CapBank_ang160,MU01_MU01,7,0,correlacion,871332.6,149.39,0.304,7.909
+CapBank,CapBank_ang165,MU01_MU01,7,0,correlacion,836174.0,144.38,0.303,7.946
+CapBank,CapBank_ang170,MU01_MU01,7,0,correlacion,844214.1,138.09,0.309,7.996
+CapBank,CapBank_ang175,MU01_MU01,7,0,correlacion,877464.8,139.69,0.309,7.711
+CapBank,CapBank_ang180,MU01_MU01,7,0,correlacion,904719.5,144.8,0.308,7.767
+CapBank,CapBank_ang185,MU01_MU01,7,0,correlacion,924479.2,148.45,0.308,7.84
+CapBank,CapBank_ang190,MU01_MU01,7,0,correlacion,934290.9,153.61,0.309,7.773
+CapBank,CapBank_ang195,MU01_MU01,7,0,correlacion,944783.9,156.23,0.307,7.778
+CapBank,CapBank_ang200,MU01_MU01,7,0,correlacion,942603.6,157.45,0.307,7.793
+CapBank,CapBank_ang205,MU01_MU01,7,0,correlacion,934836.0,157.08,0.306,7.828
+CapBank,CapBank_ang210,MU01_MU01,7,0,correlacion,919437.1,153.05,0.306,7.99
+CapBank,CapBank_ang215,MU01_MU01,7,0,correlacion,898859.8,152.81,0.305,7.897
+CapBank,CapBank_ang220,MU01_MU01,7,0,correlacion,870923.7,148.45,0.304,7.959
+CapBank,CapBank_ang225,MU01_MU01,7,0,correlacion,836037.7,144.84,0.303,7.921
+CapBank,CapBank_ang230,MU01_MU01,7,0,correlacion,845849.4,138.94,0.309,7.948
+CapBank,CapBank_ang235,MU01_MU01,7,0,correlacion,878963.9,139.17,0.308,7.738
+CapBank,CapBank_ang240,MU01_MU01,7,0,correlacion,903901.9,145.17,0.309,7.747
+CapBank,CapBank_ang245,MU01_MU01,7,0,correlacion,925705.7,149.06,0.308,7.807
+CapBank,CapBank_ang250,MU01_MU01,7,0,correlacion,937288.9,152.25,0.308,7.843
+CapBank,CapBank_ang255,MU01_MU01,7,0,correlacion,943148.7,155.34,0.307,7.822
+CapBank,CapBank_ang260,MU01_MU01,7,0,correlacion,942603.6,156.38,0.307,7.847
+CapBank,CapBank_ang265,MU01_MU01,7,0,correlacion,934018.4,156.8,0.306,7.842
+CapBank,CapBank_ang270,MU01_MU01,7,0,correlacion,921481.2,154.88,0.305,7.896
+CapBank,CapBank_ang275,MU01_MU01,7,0,correlacion,899813.7,152.72,0.304,7.902
+CapBank,CapBank_ang280,MU01_MU01,7,0,correlacion,870106.1,149.25,0.304,7.916
+CapBank,CapBank_ang285,MU01_MU01,7,0,correlacion,835765.2,144.38,0.303,7.946
+CapBank,CapBank_ang290,MU01_MU01,7,0,correlacion,845031.8,138.66,0.309,7.963
+CapBank,CapBank_ang295,MU01_MU01,7,0,correlacion,878282.5,139.92,0.309,7.697
+CapBank,CapBank_ang300,MU01_MU01,12,0,correlacion,903629.4,145.27,0.309,7.743
+CapBank,CapBank_ang305,MU01_MU01,7,0,correlacion,926250.8,149.2,0.307,7.8
+CapBank,CapBank_ang310,MU01_MU01,7,0,correlacion,936607.5,153.0,0.308,7.804
+CapBank,CapBank_ang315,MU01_MU01,7,0,correlacion,944511.4,154.64,0.307,7.858
+CapBank,CapBank_ang320,MU01_MU01,7,0,correlacion,940695.7,156.52,0.307,7.84
+CapBank,CapBank_ang325,MU01_MU01,7,0,correlacion,937561.4,156.8,0.305,7.842
+CapBank,CapBank_ang330,MU01_MU01,7,0,correlacion,921344.9,155.16,0.305,7.881
+CapBank,CapBank_ang335,MU01_MU01,7,0,correlacion,896270.6,152.91,0.306,7.892
+CapBank,CapBank_ang340,MU01_MU01,7,0,correlacion,870923.7,148.45,0.304,7.958
+CapBank,CapBank_ang345,MU01_MU01,7,0,correlacion,835901.4,144.33,0.303,7.949
+CapBank,CapBank_ang350,MU01_MU01,7,0,correlacion,844350.4,137.81,0.309,8.012
+CapBank,CapBank_ang355,MU01_MU01,7,0,correlacion,877328.6,139.69,0.309,7.71
+IA,IA_E01_P100MW_f1p33Hz_r100ms_ang000,MU01_MU01,7,0,correlacion,650024.4,122.34,0.288,3.347
+IA,IA_E01_P100MW_f1p33Hz_r100ms_ang090,MU01_MU01,7,0,correlacion,672918.4,120.59,0.278,3.205
+IA,IA_E01_P100MW_f1p33Hz_r100ms_ang180,MU01_MU01,7,0,correlacion,644573.5,125.39,0.293,3.224
+IA,IA_E01_P100MW_f1p33Hz_r100ms_ang270,MU01_MU01,7,0,correlacion,678233.0,114.49,0.278,3.333
+IA,IA_E02_P100MW_f1p33Hz_r250ms_ang000,MU01_MU01,7,0,correlacion,643892.1,104.3,0.292,3.337
+IA,IA_E02_P100MW_f1p33Hz_r250ms_ang090,MU01_MU01,7,0,correlacion,675098.8,121.29,0.281,3.326
+IA,IA_E02_P100MW_f1p33Hz_r250ms_ang180,MU01_MU01,7,0,correlacion,650978.4,124.69,0.289,3.168
+IA,IA_E02_P100MW_f1p33Hz_r250ms_ang270,MU01_MU01,7,0,correlacion,675643.8,112.03,0.28,3.298
+IA,IA_E03_P100MW_f5Hz_r100ms_ang000,MU01_MU01,7,0,correlacion,650705.8,122.58,0.289,3.341
+IA,IA_E03_P100MW_f5Hz_r100ms_ang090,MU01_MU01,7,0,correlacion,682593.8,114.84,0.276,3.334
+IA,IA_E03_P100MW_f5Hz_r100ms_ang180,MU01_MU01,7,0,correlacion,641711.8,115.31,0.295,3.337
+IA,IA_E03_P100MW_f5Hz_r100ms_ang270,MU01_MU01,7,0,correlacion,678641.9,118.12,0.276,3.352
+IA,IA_E04_P100MW_f5Hz_r250ms_ang000,MU01_MU01,7,0,correlacion,666922.3,122.22,0.282,3.244
+IA,IA_E04_P100MW_f5Hz_r250ms_ang090,MU01_MU01,7,0,correlacion,679868.3,119.06,0.276,3.355
+IA,IA_E04_P100MW_f5Hz_r250ms_ang180,MU01_MU01,7,0,correlacion,646481.3,114.37,0.291,3.338
+IA,IA_E04_P100MW_f5Hz_r250ms_ang270,MU01_MU01,7,0,correlacion,674962.5,117.54,0.28,3.325
+IA,IA_E05_P100MW_f12Hz_r100ms_ang000,MU01_MU01,7,0,correlacion,643892.1,125.74,0.293,3.33
+IA,IA_E05_P100MW_f12Hz_r100ms_ang090,MU01_MU01,7,0,correlacion,677688.0,128.67,0.277,3.108
+IA,IA_E05_P100MW_f12Hz_r100ms_ang180,MU01_MU01,7,0,correlacion,649888.2,121.99,0.289,3.326
+IA,IA_E05_P100MW_f12Hz_r100ms_ang270,MU01_MU01,7,0,correlacion,680822.2,128.67,0.276,3.34
+IA,IA_E06_P100MW_f12Hz_r250ms_ang000,MU01_MU01,7,0,correlacion,661198.9,127.26,0.283,3.208
+IA,IA_E06_P100MW_f12Hz_r250ms_ang090,MU01_MU01,7,0,correlacion,680958.5,119.18,0.277,3.338
+IA,IA_E06_P100MW_f12Hz_r250ms_ang180,MU01_MU01,7,0,correlacion,651250.9,118.12,0.286,3.322
+IA,IA_E06_P100MW_f12Hz_r250ms_ang270,MU01_MU01,7,0,correlacion,679323.2,113.55,0.276,3.33
+IA,IA_E07_P200MW_f1p33Hz_r100ms_ang000,MU01_MU01,7,0,correlacion,642256.8,254.18,0.294,3.219
+IA,IA_E07_P200MW_f1p33Hz_r100ms_ang090,MU01_MU01,7,0,correlacion,666786.1,255.94,0.279,3.331
+IA,IA_E07_P200MW_f1p33Hz_r100ms_ang180,MU01_MU01,7,0,correlacion,641302.9,248.9,0.294,3.348
+IA,IA_E07_P200MW_f1p33Hz_r100ms_ang270,MU01_MU01,7,0,correlacion,674826.2,240.82,0.277,3.264
+IA,IA_E08_P200MW_f1p33Hz_r250ms_ang000,MU01_MU01,7,0,correlacion,643755.9,213.16,0.291,3.249
+IA,IA_E08_P200MW_f1p33Hz_r250ms_ang090,MU01_MU01,7,0,correlacion,679323.2,238.12,0.28,3.31
+IA,IA_E08_P200MW_f1p33Hz_r250ms_ang180,MU01_MU01,7,0,correlacion,641984.3,256.06,0.292,3.161
+IA,IA_E08_P200MW_f1p33Hz_r250ms_ang270,MU01_MU01,7,0,correlacion,673463.5,223.83,0.276,3.338
+IA,IA_E09_P200MW_f5Hz_r100ms_ang000,MU01_MU01,7,0,correlacion,642529.4,224.89,0.294,3.312
+IA,IA_E09_P200MW_f5Hz_r100ms_ang090,MU01_MU01,7,0,correlacion,668557.6,248.44,0.28,3.333
+IA,IA_E09_P200MW_f5Hz_r100ms_ang180,MU01_MU01,7,0,correlacion,644028.4,251.72,0.292,3.333
+IA,IA_E09_P200MW_f5Hz_r100ms_ang270,MU01_MU01,7,0,correlacion,684229.1,241.99,0.275,3.346
+IA,IA_E10_P200MW_f5Hz_r250ms_ang000,MU01_MU01,7,0,correlacion,641575.5,221.02,0.292,3.315
+IA,IA_E10_P200MW_f5Hz_r250ms_ang090,MU01_MU01,7,0,correlacion,673463.5,229.34,0.277,3.336
+IA,IA_E10_P200MW_f5Hz_r250ms_ang180,MU01_MU01,7,0,correlacion,643755.8,217.03,0.292,3.342
+IA,IA_E10_P200MW_f5Hz_r250ms_ang270,MU01_MU01,7,0,correlacion,675643.8,230.04,0.279,3.345
+IA,IA_E11_P200MW_f12Hz_r100ms_ang000,MU01_MU01,7,0,correlacion,646481.3,246.56,0.288,3.331
+IA,IA_E11_P200MW_f12Hz_r100ms_ang090,MU01_MU01,7,0,correlacion,670601.7,259.8,0.28,3.307
+IA,IA_E11_P200MW_f12Hz_r100ms_ang180,MU01_MU01,7,0,correlacion,648934.2,263.09,0.289,3.209
+IA,IA_E11_P200MW_f12Hz_r100ms_ang270,MU01_MU01,7,0,correlacion,678233.0,247.85,0.279,3.337
+IA,IA_E12_P200MW_f12Hz_r250ms_ang000,MU01_MU01,7,0,correlacion,640621.6,218.56,0.296,3.349
+IA,IA_E12_P200MW_f12Hz_r250ms_ang090,MU01_MU01,7,0,correlacion,677279.1,241.4,0.276,3.338
+IA,IA_E12_P200MW_f12Hz_r250ms_ang180,MU01_MU01,7,0,correlacion,642256.8,248.2,0.29,3.207
+IA,IA_E12_P200MW_f12Hz_r250ms_ang270,MU01_MU01,7,0,correlacion,676870.3,254.18,0.276,3.343
+IA,IA_E13_P300MW_f1p33Hz_r100ms_ang000,MU01_MU01,7,0,correlacion,643619.6,389.06,0.297,3.352
+IA,IA_E13_P300MW_f1p33Hz_r100ms_ang090,MU01_MU01,7,0,correlacion,672782.1,359.53,0.275,3.331
+IA,IA_E13_P300MW_f1p33Hz_r100ms_ang180,MU01_MU01,7,0,correlacion,637351.0,358.01,0.296,3.267
+IA,IA_E13_P300MW_f1p33Hz_r100ms_ang270,MU01_MU01,7,0,correlacion,675780.1,359.88,0.278,3.13
+IA,IA_E14_P300MW_f1p33Hz_r250ms_ang000,MU01_MU01,7,0,correlacion,639531.4,335.27,0.297,3.317
+IA,IA_E14_P300MW_f1p33Hz_r250ms_ang090,MU01_MU01,7,0,correlacion,673872.3,362.93,0.277,3.347
+IA,IA_E14_P300MW_f1p33Hz_r250ms_ang180,MU01_MU01,7,0,correlacion,640212.7,366.45,0.292,3.252
+IA,IA_E14_P300MW_f1p33Hz_r250ms_ang270,MU01_MU01,7,0,correlacion,669920.4,353.32,0.28,3.342
+IA,IA_E15_P300MW_f5Hz_r100ms_ang000,MU01_MU01,7,0,correlacion,648934.2,379.92,0.286,3.341
+IA,IA_E15_P300MW_f5Hz_r100ms_ang090,MU01_MU01,7,0,correlacion,670192.9,391.99,0.278,3.106
+IA,IA_E15_P300MW_f5Hz_r100ms_ang180,MU01_MU01,7,0,correlacion,638986.3,384.61,0.296,3.085
+IA,IA_E15_P300MW_f5Hz_r100ms_ang270,MU01_MU01,7,0,correlacion,674008.6,361.76,0.279,3.257
+IA,IA_E16_P300MW_f5Hz_r250ms_ang000,MU01_MU01,7,0,correlacion,642665.7,376.17,0.293,3.235
+IA,IA_E16_P300MW_f5Hz_r250ms_ang090,MU01_MU01,7,0,correlacion,678914.4,361.17,0.274,3.344
+IA,IA_E16_P300MW_f5Hz_r250ms_ang180,MU01_MU01,7,0,correlacion,647026.4,347.7,0.289,3.182
+IA,IA_E16_P300MW_f5Hz_r250ms_ang270,MU01_MU01,7,0,correlacion,675235.0,381.91,0.279,3.336
+IA,IA_E17_P300MW_f12Hz_r100ms_ang000,MU01_MU01,7,0,correlacion,637487.3,387.42,0.293,3.206
+IA,IA_E17_P300MW_f12Hz_r100ms_ang090,MU01_MU01,7,0,correlacion,671828.2,385.2,0.278,3.332
+IA,IA_E17_P300MW_f12Hz_r100ms_ang180,MU01_MU01,7,0,correlacion,642393.1,371.6,0.291,3.343
+IA,IA_E17_P300MW_f12Hz_r100ms_ang270,MU01_MU01,7,0,correlacion,679459.5,350.74,0.278,3.352
+IA,IA_E18_P300MW_f12Hz_r250ms_ang000,MU01_MU01,7,0,correlacion,641711.8,373.94,0.291,3.181
+IA,IA_E18_P300MW_f12Hz_r250ms_ang090,MU01_MU01,7,0,correlacion,679187.0,343.71,0.276,3.345
+IA,IA_E18_P300MW_f12Hz_r250ms_ang180,MU01_MU01,7,0,correlacion,649343.1,379.8,0.284,3.274
+IA,IA_E18_P300MW_f12Hz_r250ms_ang270,MU01_MU01,7,0,correlacion,679323.2,364.1,0.276,3.336
+LoadTransfer,LoadTransfer_ang000,MU01_MU01,7,0,correlacion,680004.6,174.94,0.281,3.315
+LoadTransfer,LoadTransfer_ang005,MU01_MU01,7,0,correlacion,678096.8,175.12,0.283,3.312
+LoadTransfer,LoadTransfer_ang010,MU01_MU01,7,0,correlacion,680140.9,174.98,0.281,3.309
+LoadTransfer,LoadTransfer_ang015,MU01_MU01,7,0,correlacion,677006.6,174.98,0.281,3.312
+LoadTransfer,LoadTransfer_ang020,MU01_MU01,7,0,correlacion,669920.4,175.22,0.284,3.303
+LoadTransfer,LoadTransfer_ang025,MU01_MU01,7,0,correlacion,674281.1,174.98,0.284,3.307
+LoadTransfer,LoadTransfer_ang030,MU01_MU01,7,0,correlacion,680277.2,174.98,0.28,3.313
+LoadTransfer,LoadTransfer_ang035,MU01_MU01,7,0,correlacion,678778.1,175.17,0.281,3.302
+LoadTransfer,LoadTransfer_ang040,MU01_MU01,7,0,correlacion,668693.9,175.03,0.286,3.312
+LoadTransfer,LoadTransfer_ang045,MU01_MU01,7,0,correlacion,665287.1,175.08,0.286,3.313
+LoadTransfer,LoadTransfer_ang050,MU01_MU01,7,0,correlacion,675916.4,174.66,0.283,3.316
+LoadTransfer,LoadTransfer_ang055,MU01_MU01,7,0,correlacion,677824.2,174.8,0.282,3.318
+LoadTransfer,LoadTransfer_ang060,MU01_MU01,7,0,correlacion,676052.7,175.12,0.282,3.312
+LoadTransfer,LoadTransfer_ang065,MU01_MU01,7,0,correlacion,680004.6,174.98,0.282,3.314
+LoadTransfer,LoadTransfer_ang070,MU01_MU01,7,0,correlacion,665832.2,175.03,0.287,3.308
+LoadTransfer,LoadTransfer_ang075,MU01_MU01,7,0,correlacion,668693.9,174.75,0.285,3.317
+LoadTransfer,LoadTransfer_ang080,MU01_MU01,7,0,correlacion,668012.5,175.03,0.285,3.307
+LoadTransfer,LoadTransfer_ang085,MU01_MU01,7,0,correlacion,680549.7,175.12,0.281,3.304
+LoadTransfer,LoadTransfer_ang090,MU01_MU01,7,0,correlacion,675371.3,174.89,0.282,3.315
+LoadTransfer,LoadTransfer_ang095,MU01_MU01,7,0,correlacion,669102.7,175.17,0.285,3.302
+LoadTransfer,LoadTransfer_ang100,MU01_MU01,7,0,correlacion,673190.9,175.08,0.284,3.311
+LoadTransfer,LoadTransfer_ang105,MU01_MU01,7,0,correlacion,671010.6,175.12,0.284,3.312
+LoadTransfer,LoadTransfer_ang110,MU01_MU01,7,0,correlacion,677551.7,175.03,0.282,3.309
+LoadTransfer,LoadTransfer_ang115,MU01_MU01,7,0,correlacion,668421.4,175.03,0.286,3.313
+LoadTransfer,LoadTransfer_ang120,MU01_MU01,7,0,correlacion,675916.4,174.84,0.283,3.317
+LoadTransfer,LoadTransfer_ang125,MU01_MU01,7,0,correlacion,678505.6,175.17,0.282,3.311
+LoadTransfer,LoadTransfer_ang130,MU01_MU01,7,0,correlacion,667740.0,174.98,0.286,3.309
+LoadTransfer,LoadTransfer_ang135,MU01_MU01,7,0,correlacion,668148.8,175.03,0.285,3.311
+LoadTransfer,LoadTransfer_ang140,MU01_MU01,7,0,correlacion,668693.9,175.08,0.284,3.306
+LoadTransfer,LoadTransfer_ang145,MU01_MU01,7,0,correlacion,670601.7,174.98,0.285,3.307
+LoadTransfer,LoadTransfer_ang150,MU01_MU01,7,0,correlacion,676734.0,175.03,0.282,3.313
+LoadTransfer,LoadTransfer_ang155,MU01_MU01,7,0,correlacion,664742.0,175.12,0.287,3.303
+LoadTransfer,LoadTransfer_ang160,MU01_MU01,7,0,correlacion,668557.6,175.12,0.286,3.31
+LoadTransfer,LoadTransfer_ang165,MU01_MU01,7,0,correlacion,668557.6,174.98,0.285,3.314
+LoadTransfer,LoadTransfer_ang170,MU01_MU01,7,0,correlacion,666786.1,175.08,0.287,3.308
+LoadTransfer,LoadTransfer_ang175,MU01_MU01,7,0,correlacion,673463.5,174.98,0.284,3.314
+LoadTransfer,LoadTransfer_ang180,MU01_MU01,7,0,correlacion,680004.6,175.17,0.281,3.311
+LoadTransfer,LoadTransfer_ang185,MU01_MU01,7,0,correlacion,680686.0,175.12,0.282,3.311
+LoadTransfer,LoadTransfer_ang190,MU01_MU01,7,0,correlacion,669375.3,174.98,0.285,3.309
+LoadTransfer,LoadTransfer_ang195,MU01_MU01,7,0,correlacion,672918.4,174.98,0.283,3.312
+LoadTransfer,LoadTransfer_ang200,MU01_MU01,7,0,correlacion,676325.2,175.17,0.281,3.304
+LoadTransfer,LoadTransfer_ang205,MU01_MU01,7,0,correlacion,678914.4,175.17,0.282,3.304
+LoadTransfer,LoadTransfer_ang210,MU01_MU01,7,0,correlacion,674281.1,174.98,0.283,3.313
+LoadTransfer,LoadTransfer_ang215,MU01_MU01,7,0,correlacion,674689.9,174.98,0.283,3.306
+LoadTransfer,LoadTransfer_ang220,MU01_MU01,7,0,correlacion,662970.4,175.12,0.289,3.31
+LoadTransfer,LoadTransfer_ang225,MU01_MU01,7,0,correlacion,665423.3,174.98,0.286,3.314
+LoadTransfer,LoadTransfer_ang230,MU01_MU01,7,0,correlacion,680686.0,175.03,0.281,3.309
+LoadTransfer,LoadTransfer_ang235,MU01_MU01,7,0,correlacion,657246.9,175.08,0.291,3.313
+LoadTransfer,LoadTransfer_ang240,MU01_MU01,7,0,correlacion,660108.7,174.98,0.289,3.314
+LoadTransfer,LoadTransfer_ang245,MU01_MU01,7,0,correlacion,680822.2,175.08,0.281,3.312
+LoadTransfer,LoadTransfer_ang250,MU01_MU01,7,0,correlacion,679050.7,174.94,0.281,3.31
+LoadTransfer,LoadTransfer_ang255,MU01_MU01,7,0,correlacion,678914.4,175.17,0.28,3.309
+LoadTransfer,LoadTransfer_ang260,MU01_MU01,7,0,correlacion,674417.4,174.89,0.282,3.31
+LoadTransfer,LoadTransfer_ang265,MU01_MU01,7,0,correlacion,672509.6,174.84,0.284,3.31
+LoadTransfer,LoadTransfer_ang270,MU01_MU01,7,0,correlacion,673736.0,175.17,0.283,3.31
+LoadTransfer,LoadTransfer_ang275,MU01_MU01,7,0,correlacion,675235.0,174.52,0.283,3.314
+LoadTransfer,LoadTransfer_ang280,MU01_MU01,7,0,correlacion,676870.3,174.84,0.283,3.315
+LoadTransfer,LoadTransfer_ang285,MU01_MU01,7,0,correlacion,668557.6,175.17,0.285,3.311
+LoadTransfer,LoadTransfer_ang290,MU01_MU01,7,0,correlacion,673327.2,174.8,0.284,3.313
+LoadTransfer,LoadTransfer_ang295,MU01_MU01,7,0,correlacion,668012.5,175.12,0.286,3.312
+LoadTransfer,LoadTransfer_ang300,MU01_MU01,7,0,correlacion,675235.0,174.89,0.283,3.316
+LoadTransfer,LoadTransfer_ang305,MU01_MU01,7,0,correlacion,668966.4,175.12,0.286,3.312
+LoadTransfer,LoadTransfer_ang310,MU01_MU01,7,0,correlacion,675643.8,175.12,0.282,3.306
+LoadTransfer,LoadTransfer_ang315,MU01_MU01,7,0,correlacion,672237.0,175.17,0.283,3.309
+LoadTransfer,LoadTransfer_ang320,MU01_MU01,7,0,correlacion,679595.8,175.08,0.28,3.306
+LoadTransfer,LoadTransfer_ang325,MU01_MU01,7,0,correlacion,676325.2,174.89,0.283,3.309
+LoadTransfer,LoadTransfer_ang330,MU01_MU01,7,0,correlacion,668693.9,174.98,0.285,3.313
+LoadTransfer,LoadTransfer_ang335,MU01_MU01,7,0,correlacion,674281.1,174.8,0.283,3.309
+LoadTransfer,LoadTransfer_ang340,MU01_MU01,7,0,correlacion,674417.4,174.94,0.284,3.313
+LoadTransfer,LoadTransfer_ang345,MU01_MU01,7,0,correlacion,666377.3,174.89,0.286,3.316
+LoadTransfer,LoadTransfer_ang350,MU01_MU01,7,0,correlacion,674962.5,174.61,0.283,3.317
+LoadTransfer,LoadTransfer_ang355,MU01_MU01,7,0,correlacion,668421.4,174.94,0.286,3.315
+Recierre,Recierre_ang000,MU01_MU01,7,0,correlacion,737512.0,2127.65,0.469,3.331
+Recierre,Recierre_ang005,MU01_MU01,7,0,correlacion,736421.8,2136.09,0.468,3.341
+Recierre,Recierre_ang010,MU01_MU01,7,0,correlacion,745415.9,2129.06,0.466,3.331
+Recierre,Recierre_ang015,MU01_MU01,7,0,correlacion,749776.6,2121.56,0.463,3.332
+Recierre,Recierre_ang020,MU01_MU01,7,0,correlacion,749231.5,2108.43,0.461,3.334
+Recierre,Recierre_ang025,MU01_MU01,7,0,correlacion,746369.8,2089.21,0.457,3.335
+Recierre,Recierre_ang030,MU01_MU01,7,0,correlacion,733560.1,2064.37,0.456,3.336
+Recierre,Recierre_ang035,MU01_MU01,7,0,correlacion,718570.0,2032.96,0.453,3.339
+Recierre,Recierre_ang040,MU01_MU01,7,0,correlacion,707804.4,1996.87,0.445,3.34
+Recierre,Recierre_ang045,MU01_MU01,7,0,correlacion,709303.4,1953.74,0.426,3.344
+Recierre,Recierre_ang050,MU01_MU01,7,0,correlacion,701672.1,1904.99,0.41,3.348
+Recierre,Recierre_ang055,MU01_MU01,7,0,correlacion,702626.0,1851.09,0.386,3.346
+Recierre,Recierre_ang060,MU01_MU01,7,0,correlacion,694858.4,1788.28,0.377,3.356
+Recierre,Recierre_ang065,MU01_MU01,7,0,correlacion,696357.4,1726.87,0.364,3.347
+Recierre,Recierre_ang070,MU01_MU01,7,0,correlacion,718706.3,1653.28,0.391,3.364
+Recierre,Recierre_ang075,MU01_MU01,7,0,correlacion,679050.7,1634.99,0.357,3.334
+Recierre,Recierre_ang080,MU01_MU01,7,0,correlacion,692269.2,1634.53,0.352,3.334
+Recierre,Recierre_ang085,MU01_MU01,7,0,correlacion,685183.0,1634.06,0.359,3.334
+Recierre,Recierre_ang090,MU01_MU01,7,0,correlacion,676461.5,1633.59,0.367,3.334
+Recierre,Recierre_ang095,MU01_MU01,7,0,correlacion,686818.3,1633.12,0.366,3.334
+Recierre,Recierre_ang100,MU01_MU01,7,0,correlacion,674689.9,1644.85,0.334,3.337
+Recierre,Recierre_ang105,MU01_MU01,7,0,correlacion,677551.7,1684.22,0.359,3.332
+Recierre,Recierre_ang110,MU01_MU01,7,0,correlacion,678369.3,1723.13,0.339,3.337
+Recierre,Recierre_ang115,MU01_MU01,7,0,correlacion,679868.3,1763.44,0.355,3.333
+Recierre,Recierre_ang120,MU01_MU01,7,0,correlacion,675507.6,1803.29,0.375,3.337
+Recierre,Recierre_ang125,MU01_MU01,7,0,correlacion,681094.8,1842.19,0.386,3.335
+Recierre,Recierre_ang130,MU01_MU01,7,0,correlacion,674962.5,1879.22,0.401,3.337
+Recierre,Recierre_ang135,MU01_MU01,7,0,correlacion,686818.3,1915.79,0.402,3.339
+Recierre,Recierre_ang140,MU01_MU01,7,0,correlacion,679868.3,1951.88,0.364,3.333
+Recierre,Recierre_ang145,MU01_MU01,7,0,correlacion,742009.0,1983.75,0.45,3.339
+Recierre,Recierre_ang150,MU01_MU01,7,0,correlacion,739828.7,2015.16,0.447,3.333
+Recierre,Recierre_ang155,MU01_MU01,7,0,correlacion,724020.9,2041.88,0.448,3.337
+Recierre,Recierre_ang160,MU01_MU01,7,0,correlacion,719251.4,2066.72,0.44,3.335
+Recierre,Recierre_ang165,MU01_MU01,7,0,correlacion,723067.0,2088.29,0.432,3.337
+Recierre,Recierre_ang170,MU01_MU01,7,0,correlacion,727018.9,2105.16,0.45,3.335
+Recierre,Recierre_ang175,MU01_MU01,7,0,correlacion,733287.5,2118.29,0.461,3.335
+Recierre,Recierre_ang180,MU01_MU01,7,0,correlacion,738602.2,2125.79,0.468,3.334
+Recierre,Recierre_ang185,MU01_MU01,7,0,correlacion,737375.7,2134.22,0.467,3.344
+Recierre,Recierre_ang190,MU01_MU01,7,0,correlacion,745824.7,2127.19,0.465,3.334
+Recierre,Recierre_ang195,MU01_MU01,7,0,correlacion,749640.3,2119.69,0.463,3.335
+Recierre,Recierre_ang200,MU01_MU01,7,0,correlacion,751684.4,2106.57,0.459,3.337
+Recierre,Recierre_ang205,MU01_MU01,7,0,correlacion,743644.3,2087.35,0.458,3.338
+Recierre,Recierre_ang210,MU01_MU01,7,0,correlacion,733696.3,2062.97,0.456,3.338
+Recierre,Recierre_ang215,MU01_MU01,7,0,correlacion,718161.2,2031.1,0.453,3.342
+Recierre,Recierre_ang220,MU01_MU01,7,0,correlacion,706986.7,1995.94,0.445,3.341
+Recierre,Recierre_ang225,MU01_MU01,7,0,correlacion,709303.4,1952.82,0.426,3.345
+Recierre,Recierre_ang230,MU01_MU01,7,0,correlacion,701672.1,1903.13,0.41,3.351
+Recierre,Recierre_ang235,MU01_MU01,7,0,correlacion,701263.3,1850.16,0.386,3.348
+Recierre,Recierre_ang240,MU01_MU01,7,0,correlacion,693223.1,1787.82,0.378,3.357
+Recierre,Recierre_ang245,MU01_MU01,7,0,correlacion,694722.1,1725.0,0.365,3.351
+Recierre,Recierre_ang250,MU01_MU01,7,0,correlacion,719387.6,1651.88,0.391,3.367
+Recierre,Recierre_ang255,MU01_MU01,7,0,correlacion,679732.0,1633.6,0.351,3.337
+Recierre,Recierre_ang260,MU01_MU01,7,0,correlacion,692405.5,1633.13,0.344,3.337
+Recierre,Recierre_ang265,MU01_MU01,7,0,correlacion,677142.8,1632.66,0.349,3.337
+Recierre,Recierre_ang270,MU01_MU01,7,0,correlacion,677551.7,1632.19,0.344,3.337
+Recierre,Recierre_ang275,MU01_MU01,7,0,correlacion,686409.5,1631.25,0.344,3.338
+Recierre,Recierre_ang280,MU01_MU01,7,0,correlacion,692405.5,1645.78,0.315,3.335
+Recierre,Recierre_ang285,MU01_MU01,7,0,correlacion,677415.4,1685.62,0.339,3.33
+Recierre,Recierre_ang290,MU01_MU01,7,0,correlacion,676052.7,1724.06,0.34,3.336
+Recierre,Recierre_ang295,MU01_MU01,7,0,correlacion,675643.8,1764.37,0.357,3.331
+Recierre,Recierre_ang300,MU01_MU01,7,0,correlacion,676188.9,1804.21,0.374,3.335
+Recierre,Recierre_ang305,MU01_MU01,7,0,correlacion,681776.2,1843.12,0.386,3.333
+Recierre,Recierre_ang310,MU01_MU01,7,0,correlacion,683684.0,1880.15,0.396,3.335
+Recierre,Recierre_ang315,MU01_MU01,7,0,correlacion,686409.5,1916.71,0.403,3.337
+Recierre,Recierre_ang320,MU01_MU01,7,0,correlacion,679323.2,1952.81,0.364,3.331
+Recierre,Recierre_ang325,MU01_MU01,7,0,correlacion,744461.9,1985.62,0.449,3.336
+Recierre,Recierre_ang330,MU01_MU01,7,0,correlacion,736694.4,2017.03,0.449,3.329
+Recierre,Recierre_ang335,MU01_MU01,7,0,correlacion,727155.2,2043.74,0.446,3.334
+Recierre,Recierre_ang340,MU01_MU01,7,0,correlacion,718842.5,2068.59,0.44,3.332
+Recierre,Recierre_ang345,MU01_MU01,7,0,correlacion,724429.8,2089.68,0.431,3.335
+Recierre,Recierre_ang350,MU01_MU01,7,0,correlacion,728790.5,2106.56,0.449,3.332
+Recierre,Recierre_ang355,MU01_MU01,7,0,correlacion,735740.5,2119.21,0.46,3.334
+Regimen,Regimen_CBpost_v01_ang160,MU01_MU01,7,0,periodo fijo,651932.3,31.52,0.285,3.577
+Regimen,Regimen_CBpost_v02_ang255,MU01_MU01,7,0,periodo fijo,703443.6,29.42,0.277,3.538
+Regimen,Regimen_CBpost_v03_ang165,MU01_MU01,7,0,periodo fijo,692132.9,32.11,0.281,3.436
+Regimen,Regimen_CBpost_v04_ang160,MU01_MU01,7,0,periodo fijo,687772.2,32.93,0.291,3.49
+Regimen,Regimen_CBpost_v05_ang005,MU01_MU01,7,0,periodo fijo,698946.6,25.31,0.278,3.868
+Regimen,Regimen_CBpost_v06_ang075,MU01_MU01,7,0,periodo fijo,676325.2,33.4,0.278,3.443
+Regimen,Regimen_CBpost_v07_ang075,MU01_MU01,7,0,periodo fijo,678096.8,29.88,0.275,3.328
+Regimen,Regimen_CBpost_v08_ang175,MU01_MU01,7,0,periodo fijo,717071.0,35.74,0.278,3.523
+Regimen,Regimen_CBpre_v01_ang260,MU01_MU01,7,0,periodo fijo,616637.4,1.64,0.292,0.0
+Regimen,Regimen_CBpre_v02_ang280,MU01_MU01,7,0,periodo fijo,661471.4,3.99,0.283,0.0
+Regimen,Regimen_CBpre_v03_ang005,MU01_MU01,7,0,periodo fijo,703716.2,5.04,0.28,0.0
+Regimen,Regimen_CBpre_v04_ang070,MU01_MU01,7,0,periodo fijo,655339.1,1.41,0.285,0.0
+Regimen,Regimen_CBpre_v05_ang335,MU01_MU01,7,0,periodo fijo,648934.2,3.04,0.293,0.0
+Regimen,Regimen_CBpre_v06_ang045,MU01_MU01,7,0,periodo fijo,710257.3,2.11,0.278,0.0
+Regimen,Regimen_CBpre_v07_ang035,MU01_MU01,7,0,periodo fijo,662970.4,0.94,0.285,0.0
+Regimen,Regimen_CBpre_v08_ang025,MU01_MU01,7,0,periodo fijo,626585.4,3.99,0.298,0.0
+Regimen,Regimen_IA100_v01_ang275,MU01_MU01,7,0,periodo fijo,702353.4,33.75,0.282,3.739
+Regimen,Regimen_IA100_v02_ang265,MU01_MU01,7,0,periodo fijo,670874.3,32.34,0.277,3.591
+Regimen,Regimen_IA100_v03_ang000,MU01_MU01,7,0,periodo fijo,680686.0,40.2,0.293,3.33
+Regimen,Regimen_IA100_v04_ang175,MU01_MU01,7,0,periodo fijo,712437.7,33.04,0.277,3.5
+Regimen,Regimen_IA100_v05_ang030,MU01_MU01,7,0,periodo fijo,650160.7,38.9,0.28,3.384
+Regimen,Regimen_IA100_v06_ang245,MU01_MU01,7,0,periodo fijo,677142.9,40.43,0.285,3.287
+Regimen,Regimen_IA100_v07_ang155,MU01_MU01,7,0,periodo fijo,705896.6,42.54,0.275,3.528
+Regimen,Regimen_IA100_v08_ang295,MU01_MU01,7,0,periodo fijo,676325.2,42.07,0.295,3.371
+Regimen,Regimen_IA200_v01_ang275,MU01_MU01,7,0,periodo fijo,700445.6,84.49,0.277,3.431
+Regimen,Regimen_IA200_v02_ang055,MU01_MU01,7,0,periodo fijo,653567.6,76.29,0.298,3.201
+Regimen,Regimen_IA200_v03_ang165,MU01_MU01,7,0,periodo fijo,645254.9,75.59,0.29,3.517
+Regimen,Regimen_IA200_v04_ang185,MU01_MU01,7,0,periodo fijo,667603.7,75.0,0.29,3.364
+Regimen,Regimen_IA200_v05_ang315,MU01_MU01,7,0,periodo fijo,714890.6,83.32,0.281,3.273
+Regimen,Regimen_IA200_v06_ang135,MU01_MU01,7,0,periodo fijo,683411.4,79.34,0.28,3.362
+Regimen,Regimen_IA200_v07_ang035,MU01_MU01,7,0,periodo fijo,704397.5,68.09,0.28,3.433
+Regimen,Regimen_IA200_v08_ang080,MU01_MU01,7,0,periodo fijo,659291.0,87.89,0.278,3.384
+Regimen,Regimen_IA300_v01_ang050,MU01_MU01,7,0,periodo fijo,622906.0,107.7,0.296,3.54
+Regimen,Regimen_IA300_v02_ang160,MU01_MU01,7,0,periodo fijo,720205.3,113.21,0.275,3.357
+Regimen,Regimen_IA300_v03_ang245,MU01_MU01,7,0,periodo fijo,696084.9,119.06,0.286,3.545
+Regimen,Regimen_IA300_v04_ang070,MU01_MU01,7,0,periodo fijo,666104.7,98.21,0.281,3.521
+Regimen,Regimen_IA300_v05_ang230,MU01_MU01,7,0,periodo fijo,631491.2,133.12,0.299,3.47
+Regimen,Regimen_IA300_v06_ang300,MU01_MU01,7,0,periodo fijo,662289.0,105.23,0.297,3.395
+Regimen,Regimen_IA300_v07_ang265,MU01_MU01,7,0,periodo fijo,672509.6,138.05,0.278,3.203
+Regimen,Regimen_IA300_v08_ang020,MU01_MU01,7,0,periodo fijo,692678.0,122.46,0.28,3.558
+Regimen,Regimen_LTpost_v01_ang065,MU01_MU01,7,0,periodo fijo,642256.8,166.99,0.28,3.478
+Regimen,Regimen_LTpost_v02_ang290,MU01_MU01,7,0,periodo fijo,659018.5,179.65,0.276,3.631
+Regimen,Regimen_LTpost_v03_ang120,MU01_MU01,7,0,periodo fijo,673190.9,170.86,0.278,3.698
+Regimen,Regimen_LTpost_v04_ang135,MU01_MU01,7,0,periodo fijo,669920.4,172.85,0.281,3.615
+Regimen,Regimen_LTpost_v05_ang285,MU01_MU01,7,0,periodo fijo,655611.6,185.16,0.281,3.645
+Regimen,Regimen_LTpost_v06_ang050,MU01_MU01,7,0,periodo fijo,630537.3,163.36,0.274,3.547
+Regimen,Regimen_LTpost_v07_ang230,MU01_MU01,7,0,periodo fijo,658337.1,163.83,0.28,3.435
+Regimen,Regimen_LTpost_v08_ang305,MU01_MU01,7,0,periodo fijo,663515.5,147.54,0.283,3.548
+Regimen,Regimen_LTpre_v01_ang170,MU01_MU01,7,0,periodo fijo,682730.1,51.8,0.277,3.43
+Regimen,Regimen_LTpre_v02_ang190,MU01_MU01,7,0,periodo fijo,703988.7,56.13,0.278,3.589
+Regimen,Regimen_LTpre_v03_ang090,MU01_MU01,7,0,periodo fijo,665559.6,51.21,0.293,3.528
+Regimen,Regimen_LTpre_v04_ang245,MU01_MU01,7,0,periodo fijo,674689.9,62.93,0.281,3.235
+Regimen,Regimen_LTpre_v05_ang045,MU01_MU01,7,0,periodo fijo,700990.7,63.63,0.279,3.478
+Regimen,Regimen_LTpre_v06_ang325,MU01_MU01,7,0,periodo fijo,648252.9,62.22,0.287,3.567
+Regimen,Regimen_LTpre_v07_ang190,MU01_MU01,7,0,periodo fijo,705896.6,63.4,0.281,3.517
+Regimen,Regimen_LTpre_v08_ang055,MU01_MU01,7,0,periodo fijo,663924.3,50.98,0.278,3.6
+Regimen,Regimen_RCpost_v01_ang210,MU01_MU01,7,0,periodo fijo,661607.7,312.18,0.277,3.515
+Regimen,Regimen_RCpost_v02_ang065,MU01_MU01,7,0,periodo fijo,615547.2,307.97,0.297,3.625
+Regimen,Regimen_RCpost_v03_ang180,MU01_MU01,7,0,periodo fijo,712982.8,309.14,0.281,3.509
+Regimen,Regimen_RCpost_v04_ang305,MU01_MU01,7,0,periodo fijo,662697.9,305.98,0.298,3.465
+Regimen,Regimen_RCpost_v05_ang145,MU01_MU01,7,0,periodo fijo,695676.0,310.31,0.276,3.454
+Regimen,Regimen_RCpost_v06_ang325,MU01_MU01,7,0,periodo fijo,709712.2,307.15,0.282,3.507
+Regimen,Regimen_RCpost_v07_ang100,MU01_MU01,7,0,periodo fijo,693904.5,321.68,0.282,3.622
+Regimen,Regimen_RCpost_v08_ang230,MU01_MU01,7,0,periodo fijo,722113.1,267.42,0.278,3.562
+Regimen,Regimen_RCpre_v01_ang290,MU01_MU01,7,0,periodo fijo,705896.6,303.75,0.287,3.46
+Regimen,Regimen_RCpre_v02_ang055,MU01_MU01,7,0,periodo fijo,662697.9,303.17,0.283,3.634
+Regimen,Regimen_RCpre_v03_ang155,MU01_MU01,7,0,periodo fijo,677824.2,271.99,0.276,3.468
+Regimen,Regimen_RCpre_v04_ang290,MU01_MU01,7,0,periodo fijo,726610.1,263.55,0.276,3.408
+Regimen,Regimen_RCpre_v05_ang240,MU01_MU01,7,0,periodo fijo,662425.3,273.87,0.287,3.635
+Regimen,Regimen_RCpre_v06_ang315,MU01_MU01,7,0,periodo fijo,661471.4,305.98,0.287,3.424
+Regimen,Regimen_RCpre_v07_ang070,MU01_MU01,7,0,periodo fijo,645936.2,251.72,0.291,3.67
+Regimen,Regimen_RCpre_v08_ang095,MU01_MU01,7,0,periodo fijo,672509.6,257.11,0.276,3.612

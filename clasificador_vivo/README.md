@@ -2,6 +2,14 @@
 
 En el computador esta carpeta se llama `code_vivo` (`TESIS_IELE\code_vivo`) y la del clasificador de SV `code_SV`. Los resultados de las pruebas y sus figuras están en `resultados_pruebas/`.
 
+Las rutas por defecto son las del computador. Desde este repositorio se cambian con variables de entorno.
+
+| Variable | Carpeta del repositorio |
+|---|---|
+| `VIVO_CODE_SV` | `clasificador_sv/` |
+| `VIVO_MODBUS` | `rtac/` |
+| `VIVO_SIMU` | Carpeta `SimuPRYG_IELE` del computador, con las capturas .pcapng (no se suben por tamaño) |
+
 ```
 MU320E → "Ethernet 4" → receptor_sv.py → ventana.py → inferencia.py → clasificador_vivo.py
        → servidor_modbus_ia.py (PC = SERVIDOR) ← RTAC SEL-3555 (CLIENTE, poll cada 500 ms)

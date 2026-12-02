@@ -5,7 +5,13 @@ Ramos López (Uniandes) con los datos del banco HIL propio, una clase nueva (`IA
 clase de régimen permanente (`Regimen`), construida a partir del tramo previo al evento.
 Resultados y discusión: [`INFORME_SV.md`](INFORME_SV.md).
 
-En el computador esta carpeta se llama `code_SV` (`TESIS_IELE\code_SV`). El dataset `dataset_total.npz` no está en el repositorio por su tamaño. Se genera con el flujo del banco HIL y se indica con `SV_DATASET_NPZ` o `--datos`. `resultados_4clases/` es la versión anterior de 4 clases, con el código que la produjo en `resultados_4clases/codigo/`.
+En el computador esta carpeta se llama `code_SV` (`TESIS_IELE\code_SV`). El dataset está en `datos/dataset_total.npz`. Ese archivo ya incluye 504 ventanas de régimen capturadas en el banco, y este código construye la clase de régimen a partir de las ventanas de evento. Para correrlo hay que quitar esas ventanas antes, con
+
+```
+python -c "import numpy as np; d=np.load('datos/dataset_total.npz', allow_pickle=True); m=d['y'].astype(str)!='Regimen'; np.savez('dataset_eventos.npz', **{k:(d[k][m] if d[k].shape[:1]==m.shape else d[k]) for k in d.files})"
+```
+
+y usar `--datos dataset_eventos.npz`. Así se obtienen las mismas 2597 ventanas, 576 de régimen y 126 grupos de las corridas reportadas. `resultados_4clases/` es la versión anterior de 4 clases, con el código que la produjo en `resultados_4clases/codigo/`.
 
 Esta carpeta no importa nada de `..\code\` (clasificador GOOSE) ni escribe en la carpeta
 del dataset. Lo reutilizado del GOOSE se copió y adaptó (`metricas_sv.py`).

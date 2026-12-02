@@ -1,0 +1,337 @@
+version = 4.2
+
+//
+// Saved by sw version: 2026.1 SP1
+//
+
+model "comtrade_inyection" {
+    configuration {
+        hil_device = "HIL402"
+        hil_configuration_id = 3
+        simulation_method = exact
+        simulation_time_step = .5e-6
+        simulation_discret_scaling = 1.0
+        dsp_timer_periods = 100e-6, 50e-3
+        ss_calc_method = "systematic elimination"
+        enb_pole_shift = True
+        enb_gds_oversampling = True
+        show_modes = False
+        device_ao_limit_enable = False
+        reset_analog_outputs_on_sim_stop = True
+        reset_analog_outputs_on_sim_stop_mode = Offset values
+        reset_digital_outputs_on_sim_stop = True
+        vhil_adio_loopback = False
+        dma_enable = False
+        cpl_stb = False
+        enb_dep_sw_detect = False
+        code_section = "external memory"
+        data_section = "external memory"
+        sys_sp_rate_1 = 1e-12
+        sys_sp_rate_2 = 1e-12
+        sys_real_type_precision = "default"
+        user_real_type_precision = "default"
+        sys_cpu_optimization = "high"
+        user_cpu_optimization = "high"
+        user_cpu_part_option = "default"
+        matrix_based_reduction = True
+        cpl_dynamics_analysis = False
+        export_ss_to_pickle = False
+        ground_scope_core = False
+        dss_num_tol = 1e-15
+        cce_platform = "generic"
+        cce_use_relative_names = False
+        cce_type_mapping_real = "double"
+        cce_type_mapping_uint = "unsigned int"
+        cce_type_mapping_int = "int"
+        cce_platform = "generic"
+        cce_use_relative_names = False
+        cce_type_mapping_real = "double"
+        cce_type_mapping_uint = "unsigned int"
+        cce_type_mapping_int = "int"
+        cce_term_var_location = "local"
+        cce_directory = ""
+        cce_custom_type_int = ""
+        cce_custom_type_uint = ""
+        cce_custom_type_real = ""
+        tunable_params = "component defined"
+        sp_compiler_type = "C compiler"
+        sig_stim = "off"
+        export_resource_list = ""
+        export_dependency_list = ""
+        excluded_resource_list = ""
+        excluded_component_from_locking_list = ""
+        export_out_file = ""
+        export_lock_top_level = True
+        export_encrypt_library = True
+        export_encrypt_resources = True
+        solver_type = "DAE"
+        integration_method = "BDF"
+        max_sim_step = 1e-4
+        simulation_time = 1.0
+        abs_tol = 1e-3
+        rel_tol = 1e-3
+        init_sim_step = 1e-6
+        r_on_sw = 1e-3
+        v_on_diode = 0.1
+        data_sampling_rate = 0
+        feedthrough_validation_error_level = warning
+    }
+
+    component Subsystem Root {
+        component "core/Repeating Sequence Discrete" Ia {
+            execution_rate = "delta_T"
+            out_vec = "IA_633"
+        }
+        [
+            position = 8080, 8176
+        ]
+
+        component "core/Probe" Probe1 {
+            override_signal_name = "True"
+            signal_access = "Inherit"
+            signal_name = "Ia1"
+        }
+        [
+            position = 8176, 8176
+        ]
+
+        component "core/Repeating Sequence Discrete" Ib {
+            execution_rate = "delta_T"
+            out_vec = "IB_633"
+        }
+        [
+            position = 8080, 8248
+        ]
+
+        component "core/Probe" Probe2 {
+            override_signal_name = "True"
+            signal_access = "Inherit"
+            signal_name = "Ib1"
+        }
+        [
+            position = 8176, 8248
+        ]
+
+        component "core/Repeating Sequence Discrete" Ic {
+            execution_rate = "delta_T"
+            out_vec = "IC_633"
+        }
+        [
+            position = 8080, 8336
+        ]
+
+        component "core/Probe" Probe3 {
+            override_signal_name = "True"
+            signal_access = "Inherit"
+            signal_name = "Ic1"
+        }
+        [
+            position = 8176, 8336
+        ]
+
+        component "core/Repeating Sequence Discrete" Va {
+            execution_rate = "delta_T"
+            out_vec = "VA_633"
+        }
+        [
+            position = 7904, 8176
+        ]
+
+        component "core/Probe" Probe4 {
+            override_signal_name = "True"
+            signal_access = "Inherit"
+            signal_name = "Va1"
+        }
+        [
+            position = 8000, 8176
+        ]
+
+        component "core/Repeating Sequence Discrete" Vb {
+            execution_rate = "delta_T"
+            out_vec = "VB_633"
+        }
+        [
+            position = 7904, 8248
+        ]
+
+        component "core/Probe" Probe5 {
+            override_signal_name = "True"
+            signal_access = "Inherit"
+            signal_name = "Vb1"
+        }
+        [
+            position = 8000, 8248
+        ]
+
+        component "core/Repeating Sequence Discrete" Vc {
+            execution_rate = "delta_T"
+            out_vec = "VC_633"
+        }
+        [
+            position = 7904, 8336
+        ]
+
+        component "core/Probe" Probe6 {
+            override_signal_name = "True"
+            signal_access = "Inherit"
+            signal_name = "Vc1"
+        }
+        [
+            position = 8000, 8336
+        ]
+
+        component "core/Gain" Gain1 {
+            gain = "8.6942e-6"
+        }
+        [
+            position = 7976, 8120
+        ]
+
+        component "core/Gain" Gain2 {
+            gain = "3.90625e-4"
+        }
+        [
+            position = 8152, 8128
+        ]
+
+        component "core/Probe" A0_Va {
+        }
+        [
+            position = 8048, 8080
+        ]
+
+        component "core/Probe" A0_Ia {
+        }
+        [
+            position = 8224, 8088
+        ]
+
+        junction Junction2 sp
+        [
+            position = 8116, 8176
+        ]
+
+        junction Junction3 sp
+        [
+            position = 7936, 8176
+        ]
+
+        connect Probe2.in Ib.out as Connection2
+        connect Probe3.in Ic.out as Connection3
+        connect Probe5.in Vb.out as Connection5
+        connect Probe6.in Vc.out as Connection6
+        connect Probe1.in Junction2 as Connection10
+        connect Junction2 Ia.out as Connection11
+        connect Gain2.in Junction2 as Connection12
+        connect Va.out Junction3 as Connection14
+        connect Junction3 Probe4.in as Connection15
+        connect Gain1.in Junction3 as Connection16
+        connect Gain1.out A0_Va.in as Connection17
+        connect Gain2.out A0_Ia.in as Connection18
+    }
+
+    default {
+        "core/Gain" {
+            gain = "1"
+            multiplication = "Element-wise(K.*u)"
+            force_tml = "True"
+            _tunable = "False"
+            execution_rate = "inherit"
+        }
+
+        "core/Probe" {
+            signal_access = "inherit"
+            addr = "0"
+            override_signal_name = "False"
+            signal_name = ""
+            signal_type = "generic"
+            streaming_en = "False"
+            streaming_er_idx = "0"
+            execution_rate = "inherit"
+        }
+
+        "core/Repeating Sequence Discrete" {
+            out_vec = "[0,2,3,1,5]"
+            signal_type = "real"
+            execution_rate = "100e-6"
+        }
+    }
+
+    CODE model_init
+        # Numpy module is imported as 'np'
+        # Scipy module is imported as 'sp'
+        # The Schematic API is imported as 'mdl'
+        # To print information to the console, use info()
+        
+        import os
+        import numpy as np
+        from comtrade import Comtrade
+        
+        # ================= CONFIGURACION (solo editar aqui) =================
+        CARPETA = r'C:\ATP\ATPDraw\Atp\COMTRADE_LOC'
+        CASO    = 'FDMonofasicaFaseALon99Ang0Rf0'             # nombre del .cfg SIN extension
+        ESC_V   = 115020.0    # V primario por V de AO  (60 x RPT 1917)
+        ESC_I   = 2560.0      # A primario por V de AO  (6.4 x RCT 400)
+        AO_MAX  = 10.0        # limite de las salidas analogicas del HIL402 [V]
+        T_Z2    = 0.5         # retardo de Zona 2 [s] (Z2PD = 30 ciclos)
+        # ====================================================================
+        
+        def comtrade_reader(ruta):
+            rec = Comtrade()
+            rec.load(ruta)
+            ids  = list(rec.analog_channel_ids)
+            vals = [np.array(rec.analog[k], dtype=float) for k in range(rec.analog_count)]
+            t    = np.array(rec.time, dtype=float)
+            return ids, vals, t
+        
+        ruta_cfg = os.path.join(CARPETA, CASO + '.cfg')
+        if not os.path.isfile(ruta_cfg):
+            raise FileNotFoundError('No existe: ' + ruta_cfg)
+        
+        ids_gd, values_gd, xtime = comtrade_reader(ruta_cfg)
+        
+        if len(values_gd) != 6:
+            raise ValueError('Se esperaban 6 canales y hay %d: %s' % (len(values_gd), ids_gd))
+        
+        # Orden de convertir_lote.py: VA, VB, VC, IA, IB, IC
+        VA_633 = values_gd[0]
+        VB_633 = values_gd[1]
+        VC_633 = values_gd[2]
+        IA_633 = values_gd[3]
+        IB_633 = values_gd[4]
+        IC_633 = values_gd[5]
+        
+        # Paso de tiempo tomado del propio archivo (100 us para los casos de ATP)
+        delta_T = round(float(np.median(np.diff(xtime))), 6)   # redondeo a 1 us -> 1e-4 exacto
+        
+        # ------------------------- Verificaciones -------------------------
+        info('Archivo: ' + ruta_cfg)
+        info('Canales: ' + ', '.join(ids_gd))
+        info('Muestras: %d | delta_T = %.1f us | fs = %.0f Hz | duracion = %.4f s'
+             % (len(xtime), delta_T * 1e6, 1.0 / delta_T, xtime[-1] - xtime[0]))
+        
+        for nombre, sig, esc in (('VA', VA_633, ESC_V), ('VB', VB_633, ESC_V), ('VC', VC_633, ESC_V),
+                                 ('IA', IA_633, ESC_I), ('IB', IB_633, ESC_I), ('IC', IC_633, ESC_I)):
+            pico = float(np.max(np.abs(sig)))
+            ao = pico / esc
+            estado = 'OK' if ao < AO_MAX else 'EXCEDE %.0f V' % AO_MAX
+            info('%s: pico = %12.1f | AO = %6.3f V  %s' % (nombre, pico, ao, estado))
+        
+        # Instante de falla: primera muestra en que alguna corriente supera
+        # 3 veces el pico de prefalla (medido en los primeros 0.1 s)
+        I_abs = np.abs(np.vstack((IA_633, IB_633, IC_633)))
+        n_pre = max(1, int(0.1 / delta_T))
+        umbral = 3.0 * float(np.max(I_abs[:, :n_pre]))
+        idx = np.where(np.max(I_abs, axis=0) > umbral)[0]
+        if idx.size:
+            t_falla = float(xtime[idx[0]])
+            t_post = float(xtime[-1]) - t_falla
+            info('Falla detectada en t = %.4f s | prefalla = %.3f s | postfalla = %.3f s'
+                 % (t_falla, t_falla - xtime[0], t_post))
+            if t_post < T_Z2 + 0.1:
+                info('ADVERTENCIA: postfalla < %.1f s, la Zona 2 podria no alcanzar a disparar'
+                     % (T_Z2 + 0.1))
+        else:
+            info('No se detecto falla (revise el archivo o el umbral)')
+    ENDCODE
+}
