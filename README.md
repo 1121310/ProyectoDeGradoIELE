@@ -3,7 +3,7 @@
 **Clasificación en línea de eventos y cargas de IA con Sampled Values. Validación en un banco hardware-in-the-loop de subestación digital**
 
 Jaime Alfonso Rueda Pérez · Universidad de los Andes · Departamento de Ingeniería Eléctrica y Electrónica
-Asesor: Felipe Forero Rodríguez
+Asesor: Gustavo Andrés Ramos López
 
 El proyecto replica el clasificador LSTM de Sampled Values de Pacheco Pérez *et al.* con datos propios capturados en un banco *hardware-in-the-loop* (Typhoon HIL402, OMICRON CMS 356 y merging unit MU320E). Agrega como evento nuevo el inicio del entrenamiento en un centro de datos de inteligencia artificial y una clase de régimen permanente. La clasificación se lleva en vivo hasta un RTAC SEL-3555 por Modbus TCP.
 
