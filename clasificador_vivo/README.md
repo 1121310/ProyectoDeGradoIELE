@@ -29,13 +29,9 @@ python clasificador_vivo.py --fuente pcap --pcap <captura.pcapng> --puerto 5020
 python clasificador_vivo.py --fuente vivo
 ```
 
-El modo `vivo` captura con `dumpcap` de Wireshark en la tarjeta conectada a la MU y abre el puerto 502. Desde este repositorio, las rutas se indican con variables de entorno.
+Usa el entorno de `clasificador_sv/requirements.txt`. El modo `vivo` captura con `dumpcap` de Wireshark y Npcap en la tarjeta conectada a la MU y abre el puerto 502. Las pruebas de decodificación, reproducción y tiempos leen las capturas .pcapng, que están solo en el computador.
 
-| Variable | Carpeta |
-|---|---|
-| `VIVO_CODE_SV` | `clasificador_sv/` |
-| `VIVO_MODBUS` | `rtac/` |
-| `VIVO_SIMU` | Carpeta con las capturas .pcapng del banco |
+Las rutas apuntan a `clasificador_sv/`, `banco_hil/` y `rtac/` del repositorio, y se pueden cambiar con las variables `VIVO_CODE_SV`, `VIVO_SIMU` y `VIVO_MODBUS`.
 
 ## Regla de publicación
 
@@ -51,7 +47,7 @@ Los registros y el mapa Modbus están en `rtac/README.md`.
 |---|---|
 | Equivalencia con la evaluación fuera de línea (378 ventanas) | Diferencia máxima de probabilidad 6,0 × 10⁻⁷ y ninguna clase distinta |
 | Decodificación de 8 capturas frente al dataset | 56 de 56 ventanas idénticas y ningún hueco |
-| Vigencia con el servidor Modbus y la lógica del RTAC | Sin SV o con la inferencia detenida, el resultado deja de ser válido en menos de 1,5 s |
+| Vigencia con el servidor Modbus y la lógica del RTAC | Sin SV el resultado deja de ser válido en 0,5 s, y con la inferencia detenida en 1,5 s |
 | Ventana deslizante sin red (42 casos) | 42 de 42 eventos detectados y ninguna falsa alarma en 1454 inferencias de régimen |
 | Banco completo, unas 830 inferencias por caso | Clase correcta en el 97,1 % del banco de capacitores, el 97,2 % de la transferencia, el 99,8 % del recierre y el 97,2 % de la IA |
 | Tiempo por inferencia, desde la trama hasta la publicación | Unos 35 ms, y el 95 % por debajo de 50 ms |

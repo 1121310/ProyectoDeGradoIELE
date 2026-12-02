@@ -2,13 +2,15 @@
 
 Réplica de la Sección III de Pacheco Pérez *et al.* con los datos del banco HIL, una clase nueva (`IA`) y una quinta clase de régimen permanente (`Regimen`), construida a partir del tramo previo al evento. Los resultados están en [`INFORME_SV.md`](INFORME_SV.md).
 
-El dataset está en `datos/dataset_total.npz`. Ese archivo ya incluye 504 ventanas de régimen capturadas en el banco, y este código construye la clase de régimen a partir de las ventanas de evento. Para correrlo hay que quitar esas ventanas antes, con
+## Datos
+
+El dataset está en `banco_hil/Capturas_SV/dataset_total.npz`. Ese archivo incluye además 504 ventanas de régimen capturadas en el banco, pero este código construye la clase de régimen a partir de las ventanas de evento, así que se usa sin ellas. El archivo sin esas ventanas se crea una vez, desde la raíz del repositorio, con
 
 ```
-python -c "import numpy as np; d=np.load('datos/dataset_total.npz', allow_pickle=True); m=d['y'].astype(str)!='Regimen'; np.savez('dataset_eventos.npz', **{k:(d[k][m] if d[k].shape[:1]==m.shape else d[k]) for k in d.files})"
+python -c "import numpy as np; d=np.load('banco_hil/Capturas_SV/dataset_total.npz', allow_pickle=True); m=d['y'].astype(str)!='Regimen'; np.savez('banco_hil/Capturas_SV/dataset_eventos.npz', **{k:(d[k][m] if d[k].shape[:1]==m.shape else d[k]) for k in d.files})"
 ```
 
-y usar `--datos dataset_eventos.npz`. Así se obtienen las mismas 2597 ventanas, 576 de régimen y 126 grupos de las corridas reportadas. `resultados_4clases/` tiene las corridas con 4 clases y el código que las produjo.
+Los programas lo leen por defecto, y otra ruta se indica con `--datos` o con la variable `SV_DATASET_NPZ`. Con ese archivo se obtienen las mismas 2597 ventanas, 576 de régimen y 126 grupos, y `evaluar_sv.py` reproduce exactamente las métricas guardadas de todas las corridas. Al empezar avisa que el SHA-256 es distinto del de entrenamiento, porque el archivo se volvió a generar.
 
 ## Instalación
 
@@ -16,7 +18,7 @@ y usar `--datos dataset_eventos.npz`. Así se obtienen las mismas 2597 ventanas,
 pip install -r requirements.txt
 ```
 
-Python 3.13 y TensorFlow/Keras 2.21. El dataset se indica con la variable `SV_DATASET_NPZ` o con la opción `--datos`.
+Las corridas se hicieron con Python 3.13, TensorFlow 2.21, Keras 3.15 y NumPy 2.5.
 
 ## Comandos en orden
 
@@ -64,31 +66,25 @@ python cv_sv.py --run-id cv_fs600
 python cv_sv.py --run-id cv_ventana --norm ventana
 ```
 
-Cada corrida se reproduce con un comando: `python evaluar_sv.py --run-id <run_id>` vuelve a
-calcular las métricas de prueba con el modelo guardado y avisa si no coinciden.
+`python evaluar_sv.py --run-id <run_id>` vuelve a calcular las métricas de prueba de una corrida con su modelo guardado, sin reentrenar, y avisa si no coinciden.
 
 ## Archivos
 
 | Archivo | Contenido |
 |---|---|
-| `config_sv.py` | rutas, factores de calibración, clases, tramo del evento, hiperparámetros, semillas |
-| `datos_sv.py` | carga del `.npz`, calibración, `grupo()`, particiones, diezmado, normalización, desplazamiento y oclusión |
-| `modelo_sv.py` | Tabla V (`tabla_v`) y variantes (`conv_lstm`, `bilstm`) |
-| `metricas_sv.py` | métricas, matriz de confusión, CSV de probabilidades y de errores |
-| `train_sv.py` | entrena una corrida (`--run-id --fs --canales --semilla --augment --norm --modelo`) |
-| `evaluar_sv.py` | reproduce la evaluación de un `--run-id` |
-| `cv_sv.py` | validación cruzada agrupada con varias semillas |
-| `controles_sv.py` | desplazamiento, oclusión y tablas comparativas |
-| `figuras_sv.py` | curvas, matriz de confusión, ejemplos por clase |
-| `resultados\<run_id>\` | `modelo.keras`, `normalizacion.json`, `config.json`, `particiones.csv`, `historial.json`, `metricas.json`, `probabilidades_prueba.csv`, `errores_prueba.csv`, `curvas.png`, `matriz_confusion.png` y los `control_*.json` |
+| `config_sv.py` | Rutas, factores de calibración, clases, tramo del evento, hiperparámetros y semillas |
+| `datos_sv.py` | Carga del `.npz`, calibración, grupos, particiones, diezmado, normalización, desplazamiento y oclusión |
+| `modelo_sv.py` | Red de la Tabla V (`tabla_v`) y variantes (`conv_lstm`, `bilstm`) |
+| `metricas_sv.py` | Métricas, matriz de confusión y CSV de probabilidades y de errores |
+| `train_sv.py` | Entrena una corrida (`--run-id`, `--fs`, `--canales`, `--semilla`, `--augment`, `--norm`, `--modelo`) |
+| `evaluar_sv.py` | Reproduce la evaluación de una corrida |
+| `cv_sv.py` | Validación cruzada agrupada con varias semillas |
+| `controles_sv.py` | Desplazamiento, oclusión y tablas comparativas |
+| `figuras_sv.py` | Curvas, matriz de confusión y ejemplos por clase |
+| `resultados/<run_id>/` | `modelo.keras`, `normalizacion.json`, `config.json`, `particiones.csv`, `historial.json`, `metricas.json`, `probabilidades_prueba.csv`, `errores_prueba.csv`, `curvas.png`, `matriz_confusion.png` y los `control_*.json` |
 
 ## Notas
 
-- `resultados_4clases/` guarda las corridas sin la clase `Regimen` y el código que las generó, en `resultados_4clases/codigo/`.
-
-- Las semillas se fijan en Python, NumPy y TensorFlow y se activa el modo determinista de
-  TensorFlow. En la misma máquina, un comando da siempre el mismo resultado. Entre máquinas
-  o sistemas operativos distintos, las cifras pueden cambiar en los últimos decimales.
-- `evaluar_sv.py` comprueba los resultados guardados sin reentrenar.
-- Las primeras 16 muestras de cada ventana se descartan (salto del reinicio del registro de
-  la Typhoon), así que la ventana útil tiene 1904 muestras.
+- `resultados_4clases/` guarda las corridas sin la clase `Regimen` y, en `resultados_4clases/codigo/`, el código que las generó.
+- Las semillas se fijan en Python, NumPy y TensorFlow y se activa el modo determinista de TensorFlow. En la misma máquina un comando da siempre el mismo resultado. Entre máquinas o sistemas operativos distintos las cifras pueden cambiar en los últimos decimales.
+- Las primeras 16 muestras de cada ventana se descartan por el salto del reinicio del registro de la Typhoon, así que la ventana útil tiene 1904 muestras.

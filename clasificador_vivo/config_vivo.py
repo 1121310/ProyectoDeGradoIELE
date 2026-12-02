@@ -4,7 +4,8 @@ config_vivo.py — Configuración del clasificador LSTM en vivo.
     SV (MU320E, 9-2LE) → receptor → búfer → preprocesado → LSTM → Modbus TCP → RTAC
 
 Todo lo modificable está aquí o se pasa por línea de comandos (ver `argumentos()`).
-Las rutas se pueden cambiar sin editar el archivo con variables de entorno
+Dentro del repositorio las rutas apuntan a clasificador_sv/, banco_hil/ y rtac/.
+Se pueden cambiar sin editar el archivo con variables de entorno
 (VIVO_CODE_SV, VIVO_SIMU, VIVO_MODBUS, VIVO_MODELO, VIVO_DUMPCAP).
 """
 from __future__ import annotations
@@ -14,21 +15,27 @@ import os
 from pathlib import Path
 
 
-def _ruta(variable: str, por_defecto: str) -> Path:
+def _ruta(variable: str, por_defecto: str | Path) -> Path:
     return Path(os.environ.get(variable, por_defecto))
+
+
+def _repo_o_pc(carpeta: str, ruta_pc: str) -> Path:
+    """Carpeta hermana dentro del repositorio si existe; si no, la del PC del banco."""
+    en_repo = AQUI.parent / carpeta
+    return en_repo if en_repo.is_dir() else Path(ruta_pc)
 
 
 # --------------------------------------------------------------------------
 # 1. Rutas
 # --------------------------------------------------------------------------
 AQUI = Path(__file__).resolve().parent
-CODE_SV = _ruta("VIVO_CODE_SV", r"C:\Users\jaime\Desktop\TESIS_IELE\code_SV")            # solo lectura
-SIMU = _ruta("VIVO_SIMU", r"C:\Users\jaime\Desktop\Universidad\ProyectosDeGrado\SimuPRYG_IELE")  # solo lectura
-MODBUS_DIR = _ruta("VIVO_MODBUS", r"C:\Users\jaime\Desktop\Proyecto_Grado_HIL_SV\7_Modbus_RTAC")
+CODE_SV = _ruta("VIVO_CODE_SV", _repo_o_pc("clasificador_sv", r"C:\Users\jaime\Desktop\TESIS_IELE\code_SV"))  # solo lectura
+SIMU = _ruta("VIVO_SIMU", _repo_o_pc("banco_hil", r"C:\Users\jaime\Desktop\Universidad\ProyectosDeGrado\SimuPRYG_IELE"))  # solo lectura
+MODBUS_DIR = _ruta("VIVO_MODBUS", _repo_o_pc("rtac", r"C:\Users\jaime\Desktop\Proyecto_Grado_HIL_SV\7_Modbus_RTAC"))
 CAPTURAS = SIMU / "Capturas_SV"
 DATASET_NPZ = CAPTURAS / "dataset_total.npz"
 BITACORA = CAPTURAS / "bitacora_casos.csv"
-# Modelo: carpeta de una corrida de code_SV (modelo.keras, normalizacion.json, config.json).
+# Modelo: carpeta de una corrida de clasificador_sv (modelo.keras, normalizacion.json, config.json).
 MODELO = _ruta("VIVO_MODELO", str(CODE_SV / "resultados" / "aug_ventana_e100"))
 REGISTROS = AQUI / "registros"                    # CSV de cada ejecución
 RESULTADOS_PRUEBAS = AQUI / "resultados_pruebas"  # salidas de pruebas_vivo.py
@@ -85,7 +92,7 @@ def argumentos(argv=None) -> argparse.Namespace:
         description="Clasificador LSTM en vivo: SV → LSTM → Modbus TCP → RTAC",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter)
     p.add_argument("--fuente", choices=["vivo", "pcap", "dataset"], required=True)
-    p.add_argument("--modelo", type=Path, default=MODELO, help="carpeta de la corrida de code_SV")
+    p.add_argument("--modelo", type=Path, default=MODELO, help="carpeta de la corrida de clasificador_sv")
     # fuente vivo
     p.add_argument("--interfaz", default=INTERFAZ)
     p.add_argument("--svid", default=SVID, help='svID de la MU; "" = el primero que llegue')

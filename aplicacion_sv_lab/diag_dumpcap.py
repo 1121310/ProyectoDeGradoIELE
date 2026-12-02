@@ -1,6 +1,7 @@
 """Diagnostico: arranca dumpcap igual que SV Lab y cuenta lo que llega por la tuberia."""
 import os, subprocess, sys, time
-sys.path.insert(0, r"C:\Users\jaime\Desktop\TESIS_IELE\code_vivo")
+_vivo = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "clasificador_vivo")
+sys.path.insert(0, os.environ.get("VIVO_DIR", _vivo if os.path.isdir(_vivo) else r"C:\Users\jaime\Desktop\TESIS_IELE\code_vivo"))
 import config_vivo as V
 import receptor_sv as R
 

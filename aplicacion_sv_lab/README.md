@@ -17,13 +17,13 @@ El color indica el estado. Azul es normal, ámbar es evento o aviso, rojo es ala
 
 ## Uso
 
-Se abre con `Abrir SV Lab.vbs` o con `python app.py`. Las librerías de la interfaz están en `vendor/`, así que solo hace falta el Python del clasificador.
+Se abre con `python app.py`, o con `Abrir SV Lab.vbs` en el PC del banco, que llama a su instalación de Python. Las librerías de la interfaz están en `vendor/`, así que solo hace falta el Python del clasificador.
 
 1. **Reproducir un caso.** En Casos y pruebas se elige un caso y se reproduce en el monitor.
 2. **Reproducir una captura.** Una captura .pcapng se reproduce a 4800 muestras por segundo.
 3. **En vivo.** Se elige en Configuración el adaptador conectado a la MU. Requiere dumpcap y Npcap.
 
-La ruta del clasificador se indica con la variable `VIVO_DIR` y la del modelo en `configuracion_app.json`. `correr_hil_vivo.py` reproduce un caso en la Typhoon mientras la aplicación clasifica en vivo.
+La aplicación usa `clasificador_vivo/` del repositorio, u otra carpeta indicada con la variable `VIVO_DIR`. La carpeta del modelo se elige en Configuración y se guarda en `configuracion_app.json`. `correr_hil_vivo.py` reproduce un caso en la Typhoon mientras la aplicación clasifica en vivo.
 
 ## Cómo leer la pantalla
 
@@ -45,5 +45,6 @@ La ruta del clasificador se indica con la variable `VIVO_DIR` y la del modelo en
 | `tema.py` | Colores y tipografía |
 | `com_panel.py`, `serial_monitor.py` | Monitor serial |
 | `correr_hil_vivo.py` | Reproducción de un caso en la Typhoon durante la prueba en vivo |
+| `correr_rapido.bat`, `correr_todos.bat` | Reproducen en la Typhoon un caso de cada clase, uno tras otro, durante 15 s o 40 s cada uno |
 | `diag_dumpcap.py` | Diagnóstico de la captura con dumpcap |
-| `verificar.py`, `verificar_v2.py` | Pruebas locales del motor y de la interfaz |
+| `verificar.py`, `verificar_v2.py` | Pruebas locales del motor y de la interfaz. `verificacion.json` guarda el último resultado |

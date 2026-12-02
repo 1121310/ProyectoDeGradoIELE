@@ -20,11 +20,10 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent
 RESULTADOS = RAIZ / "resultados"
 
-# Dataset fuente (SOLO LECTURA). Se puede cambiar con la variable de entorno
-# SV_DATASET_NPZ o con --datos, sin tocar este archivo.
-DATASET_POR_DEFECTO = Path(
-    r"C:\Users\jaime\Desktop\Universidad\ProyectosDeGrado\SimuPRYG_IELE"
-    r"\Capturas_SV\dataset_total.npz")
+# Dataset fuente (SOLO LECTURA). Por defecto, el dataset de eventos que se arma
+# desde banco_hil/Capturas_SV/dataset_total.npz como indica el README. Se puede
+# cambiar con la variable de entorno SV_DATASET_NPZ o con --datos.
+DATASET_POR_DEFECTO = RAIZ.parent / "banco_hil" / "Capturas_SV" / "dataset_eventos.npz"
 DATASET_NPZ = Path(os.environ.get("SV_DATASET_NPZ", DATASET_POR_DEFECTO))
 
 # --------------------------------------------------------------------------

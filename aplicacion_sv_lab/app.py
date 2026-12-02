@@ -437,7 +437,7 @@ class App:
         mod.grid(row=1, column=0, columnspan=2, sticky='ew', pady=(10, 0))
         field(mod.body, 0, 'Carpeta del modelo', T.entry(mod.body, self.model))
         T.label(mod.body, f'{self.rule_text}. Paso entre inferencias {V.PASO_MS:g} ms · sin SV tras {V.SV_TIMEOUT_MS:g} ms · '
-                f'vigilante {V.VIGILANTE_S:g} s. Estos parámetros y la regla de publicación vienen de code_vivo\\config_vivo.py, sin editar.',
+                f'vigilante {V.VIGILANTE_S:g} s. Estos parámetros y la regla de publicación vienen de clasificador_vivo\\config_vivo.py, sin editar.',
                 11, color=T.MUTED, anchor='w', justify='left', wraplength=1250).grid(row=1, column=0, columnspan=2, sticky='w', pady=(6, 0))
         actions = T.frame(page)
         actions.grid(row=2, column=0, columnspan=2, sticky='w', pady=12)

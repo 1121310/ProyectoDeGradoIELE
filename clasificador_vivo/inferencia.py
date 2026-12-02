@@ -1,7 +1,7 @@
 """
 inferencia.py — Preprocesado idéntico al del entrenamiento + modelo LSTM.
 
-Reutiliza, sin modificarlos, `datos_sv.preparar` y `datos_sv.Normalizador` de code_SV.
+Reutiliza, sin modificarlos, `datos_sv.preparar` y `datos_sv.Normalizador` de clasificador_sv.
 La cadena para una ventana de 1904 muestras (unidades del .npz) es:
 
     1. calibración  I / CAL_MU_I (0,300)  y  V / CAL_MU_V (3,372)     (= datos_sv.cargar)
@@ -23,7 +23,7 @@ import config_vivo as V
 
 
 def importar_code_sv():
-    """Importa config_sv y datos_sv de code_SV (solo lectura)."""
+    """Importa config_sv y datos_sv de clasificador_sv (solo lectura)."""
     os.environ.setdefault("SV_DATASET_NPZ", str(V.DATASET_NPZ))
     if str(V.CODE_SV) not in sys.path:
         sys.path.insert(0, str(V.CODE_SV))

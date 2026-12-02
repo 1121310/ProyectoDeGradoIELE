@@ -1,6 +1,6 @@
 """Motor de SV Lab.
 
-Sigue el mismo lazo y las mismas reglas que code_vivo/clasificador_vivo.py
+Sigue el mismo lazo y las mismas reglas que clasificador_vivo/clasificador_vivo.py
 (documento "Clasificador LSTM de Sampled Values", secciones del enlace en vivo):
 
   - Regla de publicación ORIGINAL (ReglaPublicacion, importada sin modificar):
@@ -29,8 +29,11 @@ from datetime import datetime
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
-# Se puede cambiar sin editar el archivo con la variable de entorno VIVO_DIR.
-ORIGINAL = Path(os.environ.get('VIVO_DIR', r'C:\Users\jaime\Desktop\TESIS_IELE\code_vivo'))
+# Dentro del repositorio usa clasificador_vivo/. Se puede cambiar sin editar el
+# archivo con la variable de entorno VIVO_DIR.
+_VIVO_REPO = ROOT.parent / 'clasificador_vivo'
+ORIGINAL = Path(os.environ.get('VIVO_DIR', _VIVO_REPO if _VIVO_REPO.is_dir()
+                               else r'C:\Users\jaime\Desktop\TESIS_IELE\code_vivo'))
 sys.path.insert(0, str(ORIGINAL))
 import config_vivo as V
 import receptor_sv as R

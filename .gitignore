@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+banco_hil/Capturas_SV/dataset_eventos.npz
+clasificador_vivo/registros/

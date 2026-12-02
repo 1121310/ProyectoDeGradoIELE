@@ -1,22 +1,14 @@
 # Resultados del clasificador LSTM de Sampled Values
 
-Réplica de la Sección III de Pacheco Pérez *et al.* con los datos del banco HIL, la clase nueva `IA`
-y una quinta clase de régimen permanente (`Regimen`). Todas las cifras salen de `resultados/` y se
-reproducen con los comandos de `README.md`. Los resultados con 4 clases están en `resultados_4clases/`.
+Réplica de la Sección III de Pacheco Pérez *et al.* con los datos del banco HIL, la clase nueva `IA` y una quinta clase de régimen permanente (`Regimen`). Todas las cifras salen de `resultados/` y se reproducen con los comandos de `README.md`. Los resultados con 4 clases están en `resultados_4clases/`.
 
 ## 1. Resumen
 
-- Con la clase `Regimen`, la red ya no puede acertar por el punto de operación de cada circuito:
-  tiene que encontrar el evento. Una red que solo ve los 37 ms previos baja de 100 % a 77,8 %,
-  que es exactamente fallar todas las ventanas de régimen.
-- **Tabla V con z-score: 97,9 % en prueba** (8 errores en 378 ventanas) y **0,917 ± 0,030** en la
-  validación cruzada de 15 pliegues. Los errores son casi todos régimen permanente confundido
-  con el evento de su mismo circuito.
-- **Tabla V con normalización por ventana: 100 % en prueba** y **1,000 ± 0,000** en la validación
-  cruzada. Es la configuración recomendada.
+- Con la clase `Regimen` la red ya no puede acertar por el punto de operación de cada circuito y tiene que encontrar el evento. Una red que solo ve los 37 ms previos baja de 100 % a 77,8 %, que es exactamente fallar todas las ventanas de régimen.
+- **Tabla V con z-score, 97,9 % en prueba** (8 errores en 378 ventanas) y **0,917 ± 0,030** en la validación cruzada de 15 pliegues. Los errores son casi todos régimen permanente confundido con el evento de su mismo circuito.
+- **Tabla V con normalización por ventana, 100 % en prueba** y **1,000 ± 0,000** en la validación cruzada. Es la configuración recomendada.
 - Al borrar el evento de una ventana, esa red responde `Regimen` en el 100 % de los casos.
-- Entrenada con desplazamiento aleatorio y normalización por ventana, la red llega a **100 % con
-  la ventana desplazada**. Necesita unas 90 épocas, por eso esas corridas usan 100 épocas.
+- Entrenada con desplazamiento aleatorio y normalización por ventana, la red llega a **100 % con la ventana desplazada**. Necesita unas 90 épocas, por eso esas corridas usan 100 épocas.
 
 ## 2. Datos y partición
 
@@ -33,12 +25,9 @@ El `.npz` está sin calibrar (≈ 631 kV pico). El código lo detecta y aplica I
 
 ### Cómo se construyó la clase `Regimen`
 
-Cada ventana de régimen se construye a partir de una ventana real. Se toman sus 2 primeros ciclos útiles (0,0033–0,0367 s, antes de cualquier evento)
-y se repiten en fase hasta llenar los 0,4 s. Se usan las repeticiones 0 y 1 de cada uno de los
-288 casos: 576 ventanas, 144 por circuito.
+Cada ventana de régimen se construye a partir de una ventana real. Se toman sus 2 primeros ciclos útiles (0,0033–0,0367 s, antes de cualquier evento) y se repiten en fase hasta llenar los 0,4 s. Se usan las repeticiones 0 y 1 de cada uno de los 288 casos, lo que da 576 ventanas, 144 por circuito.
 
-Cada ventana de régimen hereda el grupo de su caso de origen, así que siempre queda en la misma
-partición que él. La partición de los eventos es idéntica a la de 4 clases.
+Cada ventana de régimen hereda el grupo de su caso de origen, así que siempre queda en la misma partición que él. La partición de los eventos es idéntica a la de 4 clases.
 
 | Partición fija (semilla 42) | Ventanas | % | Grupos | Regimen |
 |---|---|---|---|---|
@@ -54,15 +43,15 @@ Un `assert` comprueba en cada corrida que ningún grupo ni caso aparece en dos p
 |---|---|
 | Optimizador y pérdida | Adam, lr 1e-3, `sparse_categorical_crossentropy` |
 | Batch y épocas | 32, hasta 100 |
-| Early stopping | paciencia 10 sobre `val_loss`, `min_delta` 1e-4, restaura los mejores pesos |
-| Descarte inicial | 16 muestras (salto del reinicio del registro); quedan 1904 |
+| Early stopping | Paciencia 10 sobre `val_loss`, `min_delta` 1e-4, restaura los mejores pesos |
+| Descarte inicial | 16 muestras por el salto del reinicio del registro, quedan 1904 |
 | Frecuencia de trabajo | 600 Hz (238 pasos) |
 | Salida | 5 neuronas en vez de 4, por la clase `Regimen` |
-| Clase `Regimen` | sintética, descrita en la sección 2 |
+| Clase `Regimen` | Sintética, descrita en la sección 2 |
 
 El resto de la arquitectura es la Tabla V sin cambios.
 
-## 4. Línea base (`base_fs600`: Tabla V, 6 canales, z-score, 600 Hz)
+## 4. Línea base (`base_fs600`, Tabla V, 6 canales, z-score, 600 Hz)
 
 | Real \ Predicha | CapBank | LoadTransfer | Recierre | IA | Regimen |
 |---|---|---|---|---|---|
@@ -72,9 +61,7 @@ El resto de la arquitectura es la Tabla V sin cambios.
 | IA | 0 | 0 | 0 | 84 | 0 |
 | Regimen | 0 | 0 | 0 | 8 | 76 |
 
-Accuracy 0,979 y F1 macro 0,981. Los 8 errores son el régimen permanente del perfil
-`IA_E17_P300MW_f12Hz_r100ms` (sus cuatro ángulos, dos repeticiones cada uno) predicho como `IA`.
-Las salidas cambian con la entrada: 245 vectores de probabilidad distintos en 378 ventanas.
+Accuracy 0,979 y F1 macro 0,981. Los 8 errores son el régimen permanente del perfil `IA_E17_P300MW_f12Hz_r100ms` (sus cuatro ángulos, dos repeticiones cada uno) predicho como `IA`. Las salidas cambian con la entrada, con 245 vectores de probabilidad distintos en 378 ventanas.
 
 ### Validación cruzada, 5 pliegues × 3 semillas
 
@@ -83,7 +70,7 @@ Las salidas cambian con la entrada: 245 vectores de probabilidad distintos en 37
 | `cv_fs600` (z-score) | 0,917 ± 0,030 | 0,918 ± 0,029 | 0,860 | 0,969 |
 | `cv_ventana` (por ventana) | 1,000 ± 0,000 | 1,000 ± 0,000 | 1,000 | 1,000 |
 
-Matriz acumulada de `cv_fs600` (cada ventana se evalúa tres veces):
+Matriz acumulada de `cv_fs600`, en la que cada ventana se evalúa tres veces.
 
 | Real \ Predicha | CapBank | LoadTransfer | Recierre | IA | Regimen |
 |---|---|---|---|---|---|
@@ -93,12 +80,9 @@ Matriz acumulada de `cv_fs600` (cada ventana se evalúa tres veces):
 | IA | 0 | 0 | 35 | 1386 | 91 |
 | Regimen | 0 | 0 | 388 | 133 | 1207 |
 
-Con z-score la red sigue apoyándose en parte en el nivel de corriente: 388 ventanas de régimen
-se van a `Recierre` (el circuito de 704 A) y 133 a `IA`. La corriente de falla del recierre
-domina la desviación estándar y deja la rampa de `IA` muy pequeña en unidades normalizadas.
+Con z-score la red sigue apoyándose en parte en el nivel de corriente. De las ventanas de régimen, 388 se van a `Recierre` (el circuito de 704 A) y 133 a `IA`. La corriente de falla del recierre domina la desviación estándar y deja la rampa de `IA` muy pequeña en unidades normalizadas.
 
-**Normalización por ventana** (`norm_ventana`): tensiones / 187,8 kV y corrientes / RMS de las
-tres fases en la propia ventana. No usa la etiqueta. Da 1,000 en prueba, sin errores.
+**Normalización por ventana** (`norm_ventana`). Las tensiones se dividen por 187,8 kV y las corrientes por el RMS de las tres fases en la propia ventana. No usa la etiqueta. Da 1,000 en prueba, sin errores.
 
 ## 5. Longitud de la secuencia (z-score)
 
@@ -108,9 +92,7 @@ tres fases en la propia ventana. No usa la etiqueta. Da 1,000 en prueba, sin err
 | `base_fs1200` | 1200 Hz | 476 | 0,926 | 0,926 | 27 | 17,2 | 7,8 min |
 | `base_fs4800` | 4800 Hz | 1904 | 0,926 | 0,926 | 41 | 68,0 | 46,5 min |
 
-Se mantiene **600 Hz**: mejor accuracy en validación y ocho veces menos tiempo por época que
-4800 Hz. A 1200 y 4800 Hz aparecen 20 errores más, todos régimen del circuito de recierre
-predicho como `Recierre`. Tiempos en una CPU de 2 núcleos compartida: orden de magnitud.
+Se mantiene **600 Hz**, con la mejor accuracy en validación y ocho veces menos tiempo por época que 4800 Hz. A 1200 y 4800 Hz aparecen 20 errores más, todos régimen del circuito de recierre predicho como `Recierre`. Los tiempos son de una CPU compartida de 2 núcleos y solo indican el orden de magnitud.
 
 ## 6. Ablación de canales (z-score)
 
@@ -120,28 +102,24 @@ predicho como `Recierre`. Tiempos en una CPU de 2 núcleos compartida: orden de 
 | `abl_corrientes` | IA, IB, IC | 0,905 | 0,905 | 0,903 | 36 |
 | `abl_tensiones` | VA, VB, VC | 0,862 | 0,847 | 0,847 | 58 |
 
-Los cuatro eventos se clasifican bien con solo corrientes; lo que falla es separar `Regimen`
-(28 ventanas a `CapBank`, 8 a `IA`). Con solo tensiones también se confunden `IA`,
-`LoadTransfer` y `Regimen` entre sí. Los seis canales aportan.
+Con solo corrientes los cuatro eventos se clasifican bien, y lo que falla es separar `Regimen` (28 ventanas a `CapBank` y 8 a `IA`). Con solo tensiones también se confunden `IA`, `LoadTransfer` y `Regimen` entre sí. Los seis canales aportan.
 
 ## 7. Controles contra atajos
 
 ### 7.1 Solo régimen previo
 
-Tabla V entrenada solo con el tramo 0,0033–0,040 s, antes de cualquier evento:
+Tabla V entrenada solo con el tramo 0,0033–0,040 s, antes de cualquier evento.
 
 | Corrida | 4 clases | 5 clases |
 |---|---|---|
 | `previo_zscore` | 1,000 | 0,778 |
 | `previo_ventana` | 1,000 | 0,778 |
 
-0,778 = 294/378: acierta el circuito de las 294 ventanas con evento y falla las 84 de régimen,
-que en ese tramo son indistinguibles de su evento. Sin ver el evento ya no se llega al 100 %.
+0,778 equivale a 294 de 378 ventanas. La red acierta el circuito de las 294 ventanas con evento y falla las 84 de régimen, que en ese tramo son indistinguibles de su evento. Sin ver el evento ya no se llega al 100 %.
 
 ### 7.2 Oclusión
 
-El evento se sustituye por régimen previo de la misma ventana. Con la clase `Regimen`, la
-respuesta correcta al borrar el evento es `Regimen`.
+El evento se sustituye por régimen previo de la misma ventana. Con la clase `Regimen`, la respuesta correcta al borrar el evento es `Regimen`.
 
 | Corrida | Eventos predichos como `Regimen`, evento intacto | Con todo borrado desde el evento |
 |---|---|---|
@@ -152,16 +130,13 @@ respuesta correcta al borrar el evento es `Regimen`.
 | `aug_fs600_e100` | 0,034 | 0,493 |
 | `abl_tensiones` | 0,024 | 0,544 |
 
-- En las corridas con 100 % de accuracy, **borrar el evento lleva siempre a `Regimen`**. La
-  decisión depende del evento.
+- En las corridas con 100 % de accuracy, **borrar el evento lleva siempre a `Regimen`**. La decisión depende del evento.
 - En `base_fs600` un tercio de las ventanas `IA` sin evento sigue saliendo como `IA`.
-- Al ocluir solo el tramo del evento, `Recierre` e `IA` pasan a `Regimen`, mientras `CapBank` y
-  `LoadTransfer` conservan su clase: tras el evento el régimen es otro (banco conectado, carga
-  transferida), y eso sigue en la ventana.
+- Al ocluir solo el tramo del evento, `Recierre` e `IA` pasan a `Regimen`, mientras `CapBank` y `LoadTransfer` conservan su clase. Tras el evento el régimen es otro (banco conectado, carga transferida), y eso sigue en la ventana.
 
 ### 7.3 Desplazamiento aleatorio
 
-Prueba con la ventana original y con desplazamiento circular aleatorio (10 repeticiones):
+Prueba con la ventana original y con desplazamiento circular aleatorio, 10 repeticiones.
 
 | Corrida | Normalización | Entrenada con desplazamiento | Prueba original | Prueba desplazada |
 |---|---|---|---|---|
@@ -174,10 +149,7 @@ Prueba con la ventana original y con desplazamiento circular aleatorio (10 repet
 | `aug_conv_ventana_e100` | por ventana, Conv1D+LSTM | sí, 100 épocas | 1,000 | 1,000 ± 0,000 |
 
 - Sin desplazamiento en el entrenamiento la red sigue usando el instante del evento.
-- Con desplazamiento y 5 clases el aprendizaje es lento: la pérdida se estanca decenas de
-  épocas y el early stopping con paciencia 10 o 25 corta antes de que la red aprenda. Las
-  corridas `_e100` usan `--paciencia 100` (100 épocas completas, se guardan los mejores pesos);
-  la mejor época fue la 88 en `aug_ventana_e100`.
+- Con desplazamiento y 5 clases el aprendizaje es lento. La pérdida se estanca durante decenas de épocas y el early stopping con paciencia 10 o 25 corta antes de que la red aprenda. Las corridas `_e100` usan `--paciencia 100`, es decir, 100 épocas completas guardando los mejores pesos, y en `aug_ventana_e100` la mejor época fue la 88.
 - `aug_fs600` y `aug_fs600_p25` dan el mismo resultado porque ambas restauran la época 17.
 
 ## 8. Variante de modelo
@@ -188,38 +160,31 @@ Prueba con la ventana original y con desplazamiento circular aleatorio (10 repet
 | `conv_lstm_fs600` | 2 × Conv1D (paso 2) + Tabla V | z-score | 1,000 | 2,5 |
 | `norm_ventana` | Tabla V | por ventana | 1,000 | 8,5 |
 
-Con 5 clases la variante Conv1D sí mejora a la Tabla V con z-score y entrena 3,5 veces más
-rápido. La referencia sigue siendo la Tabla V.
+Con 5 clases la variante Conv1D sí mejora a la Tabla V con z-score y entrena 3,5 veces más rápido. La referencia sigue siendo la Tabla V.
 
 ## 9. Comparación con el paper
 
 | | Paper (Sección III) | Esta réplica |
 |---|---|---|
-| Clases | banco, recierre monopolar, recierre tripolar, transferencia | banco, transferencia, recierre tripolar, `IA`, `Regimen` |
+| Clases | Banco, recierre monopolar, recierre tripolar, transferencia | Banco, transferencia, recierre tripolar, `IA`, `Regimen` |
 | Arquitectura | Tabla V, 4 salidas | Tabla V, 5 salidas |
-| Partición | no agrupada; 58 muestras de validación | agrupada; 378 ventanas de prueba |
-| Accuracy | 100 % (una partición) | z-score: 97,9 %; CV 0,917 ± 0,030. Por ventana: 100 %; CV 1,000 ± 0,000 |
-| Sin evento | no reportado | la red responde `Regimen` |
-| Con desplazamiento | no reportado | 1,000 entrenando con desplazamiento (100 épocas) |
+| Partición | No agrupada, 58 muestras de validación | Agrupada, 378 ventanas de prueba |
+| Accuracy | 100 % en una partición | 97,9 % con z-score (CV 0,917 ± 0,030) y 100 % por ventana (CV 1,000 ± 0,000) |
+| Sin evento | No reportado | La red responde `Regimen` |
+| Con desplazamiento | No reportado | 1,000 entrenando con desplazamiento (100 épocas) |
 
-Diferencias: el paper separa recierre monopolar y tripolar y aquí solo hay tripolar; `IA` y
-`Regimen` son nuevas. Con solo las 4 clases de evento esta réplica da 100 %
-(`resultados_4clases\`), pero ese resultado se alcanzaba también sin ver el evento.
+El paper separa recierre monopolar y tripolar, y aquí solo hay tripolar. `IA` y `Regimen` son clases nuevas. Con solo las 4 clases de evento esta réplica da 100 % (`resultados_4clases/`), pero ese resultado se alcanzaba también sin ver el evento.
 
 ## 10. Limitaciones
 
-- **La clase `Regimen` es sintética.** Se construye repitiendo 2 ciclos reales, así que es
-  exactamente periódica y no tiene las variaciones lentas de una captura real de 0,4 s.
-- **El régimen posterior al evento no está representado** como régimen permanente (banco ya
-  conectado, carga ya transferida).
-- **Un punto de operación por circuito.** Dentro de cada evento solo cambia el ángulo (y los
-  18 perfiles en `IA`); el régimen previo sigue identificando el circuito.
+- **La clase `Regimen` es sintética.** Se construye repitiendo 2 ciclos reales, así que es exactamente periódica y no tiene las variaciones lentas de una captura real de 0,4 s.
+- **El régimen posterior al evento no está representado** como régimen permanente (banco ya conectado, carga ya transferida).
+- **Un punto de operación por circuito.** Dentro de cada evento solo cambia el ángulo, y los 18 perfiles en `IA`. El régimen previo sigue identificando el circuito.
 - **Instante fijo por clase**, salvo que se entrene con desplazamiento.
-- **Simplificaciones de ATP heredadas del paper:** fuentes ideales y cargas R–L estáticas.
+- **Simplificaciones de ATP heredadas del paper**, como fuentes ideales y cargas R–L estáticas.
 - **Recierre solo tripolar** y **un solo punto de medida** por evento.
-- **Una semilla** en longitud, ablación y controles; la validación cruzada usa tres.
-- Con normalización por ventana, la corriente casi nula del circuito del banco se convierte en
-  ruido amplificado; la red lo usa para reconocer ese circuito.
+- **Una semilla** en longitud, ablación y controles. La validación cruzada usa tres.
+- Con normalización por ventana, la corriente casi nula del circuito del banco se convierte en ruido amplificado, y la red lo usa para reconocer ese circuito.
 - La MU filtra por encima de unos 2 kHz.
 
 ## 11. Modelo elegido

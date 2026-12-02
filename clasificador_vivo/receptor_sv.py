@@ -332,7 +332,7 @@ def senal_continua(ventana: np.ndarray, pre_s: float, post_s: float,
     """Régimen previo + ventana + régimen posterior, sin saltos.
 
     - Antes: se repiten en fase los 2 primeros ciclos útiles de la ventana (el mismo
-      método con el que code_SV fabricó la clase Regimen sintética).
+      método con el que clasificador_sv fabricó la clase Regimen sintética).
     - Después: se repiten en fase los 2 últimos ciclos de la ventana (el punto de
       operación posterior al evento; el modelo NUNCA vio este régimen como clase Regimen).
     Devuelve (señal, índice donde empieza la ventana útil).
