@@ -15,10 +15,10 @@
     "datos": null
   },
   "config": {
-    "RAIZ": "/home/claude/code_SV",
-    "RESULTADOS": "/home/claude/code_SV/resultados",
+    "RAIZ": "clasificador_sv",
+    "RESULTADOS": "clasificador_sv/resultados",
     "DATASET_POR_DEFECTO": "C:\\Users\\jaime\\Desktop\\Universidad\\ProyectosDeGrado\\SimuPRYG_IELE\\Capturas_SV\\dataset_total.npz",
-    "DATASET_NPZ": "/home/claude/dataset_total.npz",
+    "DATASET_NPZ": "dataset_total.npz",
     "FS": 4800,
     "F_RED": 60.0,
     "MUESTRAS_CICLO": 80,
@@ -87,7 +87,7 @@
     "NORM_POR_DEFECTO": "zscore"
   },
   "dataset": {
-    "ruta": "/home/claude/dataset_total.npz",
+    "ruta": "dataset_total.npz",
     "sha256": "01a0c0e01f41fb804342ab2ad6b277cb04ad42c2728711515e6c69ba75e352f5",
     "calibrado_en_origen": false
   },

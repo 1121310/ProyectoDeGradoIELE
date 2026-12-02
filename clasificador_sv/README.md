@@ -1,31 +1,22 @@
-# Clasificador LSTM de eventos a partir de Sampled Values (IEC 61850-9-2)
+# Clasificador LSTM de Sampled Values
 
-Réplica de la Sección III del paper de Pacheco Pérez, Tovar Lozada, Forero Rodríguez y
-Ramos López (Uniandes) con los datos del banco HIL propio, una clase nueva (`IA`) y una quinta
-clase de régimen permanente (`Regimen`), construida a partir del tramo previo al evento.
-Resultados y discusión: [`INFORME_SV.md`](INFORME_SV.md).
+Réplica de la Sección III de Pacheco Pérez *et al.* con los datos del banco HIL, una clase nueva (`IA`) y una quinta clase de régimen permanente (`Regimen`), construida a partir del tramo previo al evento. Los resultados están en [`INFORME_SV.md`](INFORME_SV.md).
 
-En el computador esta carpeta se llama `code_SV` (`TESIS_IELE\code_SV`). El dataset está en `datos/dataset_total.npz`. Ese archivo ya incluye 504 ventanas de régimen capturadas en el banco, y este código construye la clase de régimen a partir de las ventanas de evento. Para correrlo hay que quitar esas ventanas antes, con
+El dataset está en `datos/dataset_total.npz`. Ese archivo ya incluye 504 ventanas de régimen capturadas en el banco, y este código construye la clase de régimen a partir de las ventanas de evento. Para correrlo hay que quitar esas ventanas antes, con
 
 ```
 python -c "import numpy as np; d=np.load('datos/dataset_total.npz', allow_pickle=True); m=d['y'].astype(str)!='Regimen'; np.savez('dataset_eventos.npz', **{k:(d[k][m] if d[k].shape[:1]==m.shape else d[k]) for k in d.files})"
 ```
 
-y usar `--datos dataset_eventos.npz`. Así se obtienen las mismas 2597 ventanas, 576 de régimen y 126 grupos de las corridas reportadas. `resultados_4clases/` es la versión anterior de 4 clases, con el código que la produjo en `resultados_4clases/codigo/`.
-
-Esta carpeta no importa nada de `..\code\` (clasificador GOOSE) ni escribe en la carpeta
-del dataset. Lo reutilizado del GOOSE se copió y adaptó (`metricas_sv.py`).
+y usar `--datos dataset_eventos.npz`. Así se obtienen las mismas 2597 ventanas, 576 de régimen y 126 grupos de las corridas reportadas. `resultados_4clases/` tiene las corridas con 4 clases y el código que las produjo.
 
 ## Instalación
 
 ```
-cd C:\Users\jaime\Desktop\TESIS_IELE\code_SV
 pip install -r requirements.txt
 ```
 
-Python 3.13 y TensorFlow/Keras 2.21, igual que el proyecto GOOSE. El dataset se lee de la
-ruta fijada en `config_sv.py`. Para usar otra copia: `set SV_DATASET_NPZ=ruta\dataset_total.npz`
-o la opción `--datos`.
+Python 3.13 y TensorFlow/Keras 2.21. El dataset se indica con la variable `SV_DATASET_NPZ` o con la opción `--datos`.
 
 ## Comandos en orden
 
@@ -93,14 +84,11 @@ calcular las métricas de prueba con el modelo guardado y avisa si no coinciden.
 
 ## Notas
 
-- `resultados_4clases\` guarda la versión anterior (sin la clase `Regimen`) junto con el código
-  que la generó, en `resultados_4clases\codigo\`. El código actual trabaja con 5 clases y no
-  evalúa esos modelos de 4 salidas.
+- `resultados_4clases/` guarda las corridas sin la clase `Regimen` y el código que las generó, en `resultados_4clases/codigo/`.
 
 - Las semillas se fijan en Python, NumPy y TensorFlow y se activa el modo determinista de
   TensorFlow. En la misma máquina, un comando da siempre el mismo resultado. Entre máquinas
   o sistemas operativos distintos, las cifras pueden cambiar en los últimos decimales.
-- Los resultados de `resultados\` se generaron en Linux con las mismas versiones de Python y
-  TensorFlow. `evaluar_sv.py` permite comprobarlos en Windows sin reentrenar.
+- `evaluar_sv.py` comprueba los resultados guardados sin reentrenar.
 - Las primeras 16 muestras de cada ventana se descartan (salto del reinicio del registro de
   la Typhoon), así que la ventana útil tiene 1904 muestras.

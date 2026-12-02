@@ -32,7 +32,7 @@ ATPDraw → Typhoon HIL402 → CMS 356 → MU320E → Sampled Values → LSTM en
 
 ## Corridas reportadas
 
-Todas las corridas del clasificador están en `clasificador_sv/resultados/` (5 clases) y `clasificador_sv/resultados_4clases/` (versión anterior). El modelo final es `aug_ventana_e100`, que también usa el clasificador en vivo. `clasificador_sv/README.md` explica cómo reproducirlas con `datos/dataset_total.npz`.
+Todas las corridas del clasificador están en `clasificador_sv/resultados/` (5 clases) y `clasificador_sv/resultados_4clases/` (4 clases). El modelo final es `aug_ventana_e100`, que también usa el clasificador en vivo. `clasificador_sv/README.md` explica cómo reproducirlas con `datos/dataset_total.npz`.
 
 ## Lo que queda solo en el computador
 

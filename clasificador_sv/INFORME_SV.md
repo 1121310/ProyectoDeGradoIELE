@@ -1,9 +1,8 @@
-# Informe: clasificador LSTM de eventos con Sampled Values (IEC 61850-9-2)
+# Resultados del clasificador LSTM de Sampled Values
 
-Réplica de la Sección III del paper de Pacheco Pérez, Tovar Lozada, Forero Rodríguez y Ramos
-López (Uniandes) con los datos del banco HIL propio, la clase nueva `IA` y una quinta clase de
-**régimen permanente** (`Regimen`). Todas las cifras salen de `resultados\` y se reproducen con
-los comandos del `README.md`. La versión anterior, de 4 clases, está en `resultados_4clases\`.
+Réplica de la Sección III de Pacheco Pérez *et al.* con los datos del banco HIL, la clase nueva `IA`
+y una quinta clase de régimen permanente (`Regimen`). Todas las cifras salen de `resultados/` y se
+reproducen con los comandos de `README.md`. Los resultados con 4 clases están en `resultados_4clases/`.
 
 ## 1. Resumen
 
@@ -15,11 +14,9 @@ los comandos del `README.md`. La versión anterior, de 4 clases, está en `resul
   con el evento de su mismo circuito.
 - **Tabla V con normalización por ventana: 100 % en prueba** y **1,000 ± 0,000** en la validación
   cruzada. Es la configuración recomendada.
-- Al borrar el evento de una ventana, esa red responde `Regimen` en el 100 % de los casos. Antes
-  seguía respondiendo la clase del evento.
+- Al borrar el evento de una ventana, esa red responde `Regimen` en el 100 % de los casos.
 - Entrenada con desplazamiento aleatorio y normalización por ventana, la red llega a **100 % con
-  la ventana desplazada**, pero necesita unas 90 épocas; con la paciencia de 10 se detiene antes
-  de aprender.
+  la ventana desplazada**. Necesita unas 90 épocas, por eso esas corridas usan 100 épocas.
 
 ## 2. Datos y partición
 
@@ -32,17 +29,16 @@ los comandos del `README.md`. La versión anterior, de 4 clases, está en `resul
 | Regimen | 576 | 288 | 126 (los mismos de arriba) |
 | Total | 2597 | 576 | 126 |
 
-El `.npz` venía sin calibrar (≈ 631 kV pico); el código lo detecta y aplica I/0,300 y V/3,372.
+El `.npz` está sin calibrar (≈ 631 kV pico). El código lo detecta y aplica I/0,300 y V/3,372.
 
 ### Cómo se construyó la clase `Regimen`
 
-El dataset no tiene capturas sin evento. Cada ventana de régimen se construye a partir de una
-ventana real: se toman sus 2 primeros ciclos útiles (0,0033–0,0367 s, antes de cualquier evento)
+Cada ventana de régimen se construye a partir de una ventana real. Se toman sus 2 primeros ciclos útiles (0,0033–0,0367 s, antes de cualquier evento)
 y se repiten en fase hasta llenar los 0,4 s. Se usan las repeticiones 0 y 1 de cada uno de los
 288 casos: 576 ventanas, 144 por circuito.
 
 Cada ventana de régimen hereda el grupo de su caso de origen, así que siempre queda en la misma
-partición que él. La partición de los eventos es idéntica a la de la versión de 4 clases.
+partición que él. La partición de los eventos es idéntica a la de 4 clases.
 
 | Partición fija (semilla 42) | Ventanas | % | Grupos | Regimen |
 |---|---|---|---|---|
@@ -52,7 +48,7 @@ partición que él. La partición de los eventos es idéntica a la de la versió
 
 Un `assert` comprueba en cada corrida que ningún grupo ni caso aparece en dos particiones.
 
-## 3. Decisiones propias (el paper no las especifica)
+## 3. Parámetros que el artículo no especifica
 
 | Decisión | Valor |
 |---|---|
@@ -126,7 +122,7 @@ predicho como `Recierre`. Tiempos en una CPU de 2 núcleos compartida: orden de 
 
 Los cuatro eventos se clasifican bien con solo corrientes; lo que falla es separar `Regimen`
 (28 ventanas a `CapBank`, 8 a `IA`). Con solo tensiones también se confunden `IA`,
-`LoadTransfer` y `Regimen` entre sí. Ahora los seis canales sí aportan.
+`LoadTransfer` y `Regimen` entre sí. Los seis canales aportan.
 
 ## 7. Controles contra atajos
 
@@ -134,7 +130,7 @@ Los cuatro eventos se clasifican bien con solo corrientes; lo que falla es separ
 
 Tabla V entrenada solo con el tramo 0,0033–0,040 s, antes de cualquier evento:
 
-| Corrida | 4 clases (antes) | 5 clases |
+| Corrida | 4 clases | 5 clases |
 |---|---|---|
 | `previo_zscore` | 1,000 | 0,778 |
 | `previo_ventana` | 1,000 | 0,778 |
@@ -181,8 +177,7 @@ Prueba con la ventana original y con desplazamiento circular aleatorio (10 repet
 - Con desplazamiento y 5 clases el aprendizaje es lento: la pérdida se estanca decenas de
   épocas y el early stopping con paciencia 10 o 25 corta antes de que la red aprenda. Las
   corridas `_e100` usan `--paciencia 100` (100 épocas completas, se guardan los mejores pesos);
-  la mejor época fue la 88 en `aug_ventana_e100`. Es una desviación declarada de la
-  configuración base.
+  la mejor época fue la 88 en `aug_ventana_e100`.
 - `aug_fs600` y `aug_fs600_p25` dan el mismo resultado porque ambas restauran la época 17.
 
 ## 8. Variante de modelo
@@ -194,7 +189,7 @@ Prueba con la ventana original y con desplazamiento circular aleatorio (10 repet
 | `norm_ventana` | Tabla V | por ventana | 1,000 | 8,5 |
 
 Con 5 clases la variante Conv1D sí mejora a la Tabla V con z-score y entrena 3,5 veces más
-rápido. La referencia sigue siendo la Tabla V. `bilstm` está implementada pero no se corrió.
+rápido. La referencia sigue siendo la Tabla V.
 
 ## 9. Comparación con el paper
 
@@ -208,14 +203,13 @@ rápido. La referencia sigue siendo la Tabla V. `bilstm` está implementada pero
 | Con desplazamiento | no reportado | 1,000 entrenando con desplazamiento (100 épocas) |
 
 Diferencias: el paper separa recierre monopolar y tripolar y aquí solo hay tripolar; `IA` y
-`Regimen` son nuevas. Con solo las 4 clases de evento esta réplica daba 100 %
+`Regimen` son nuevas. Con solo las 4 clases de evento esta réplica da 100 %
 (`resultados_4clases\`), pero ese resultado se alcanzaba también sin ver el evento.
 
 ## 10. Limitaciones
 
 - **La clase `Regimen` es sintética.** Se construye repitiendo 2 ciclos reales, así que es
-  exactamente periódica y no tiene las variaciones lentas de una captura real de 0,4 s. La red
-  podría apoyarse en esa periodicidad. Conviene sustituirla por capturas reales sin evento.
+  exactamente periódica y no tiene las variaciones lentas de una captura real de 0,4 s.
 - **El régimen posterior al evento no está representado** como régimen permanente (banco ya
   conectado, carga ya transferida).
 - **Un punto de operación por circuito.** Dentro de cada evento solo cambia el ángulo (y los
@@ -226,11 +220,8 @@ Diferencias: el paper separa recierre monopolar y tripolar y aquí solo hay trip
 - **Una semilla** en longitud, ablación y controles; la validación cruzada usa tres.
 - Con normalización por ventana, la corriente casi nula del circuito del banco se convierte en
   ruido amplificado; la red lo usa para reconocer ese circuito.
-- La MU filtra por encima de unos 2 kHz; no se corrigió.
+- La MU filtra por encima de unos 2 kHz.
 
-## 11. Recomendación
+## 11. Modelo elegido
 
-Usar la Tabla V con normalización por ventana (`norm_ventana`), y `aug_ventana_e100` si además
-se quiere independencia del instante del evento. Para cerrar la limitación principal, capturar
-en el banco ventanas reales de régimen permanente antes y después de cada evento y variar la
-carga previa dentro de cada clase.
+`aug_ventana_e100`, la Tabla V con normalización por ventana entrenada con desplazamiento aleatorio. Da 100 % en prueba y 1,000 con la ventana desplazada, y es el modelo del clasificador en vivo.

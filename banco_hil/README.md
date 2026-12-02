@@ -38,7 +38,7 @@ Las rutas de ATP, Typhoon HIL Control Center, dumpcap y la tarjeta de red están
 | `generar_dataset_IA.py` | Evento sintético de inicio de entrenamiento de un centro de datos de IA en una barra de 230 kV |
 | `modelos_atp/` | Modelos de ATPDraw de banco de capacitores, transferencia de carga y recierre después de falla |
 | `modelos_typhoon_ejemplo/` | Un modelo de Typhoon por evento como ejemplo. `pipeline_hil.py` genera los 370 en la etapa `modelos` |
-| `flujo_manual/` | Herramientas del primer flujo, paso a paso. Pl42mat para pasar .pl4 a .mat, conversión a COMTRADE, modelo de inyección de Typhoon, lectura de SV y corte de ventanas, y un COMTRADE de prueba |
+| `flujo_manual/` | Herramientas para hacer el flujo paso a paso. Pl42mat para pasar .pl4 a .mat, conversión a COMTRADE, modelo de inyección de Typhoon, lectura de SV y corte de ventanas, y un COMTRADE de prueba |
 | `documentacion/` | Diagrama de conexión de la MU320E, flujo de trabajo, tiempos del recierre y revisión de las formas de onda de cada evento |
 
 ## Escalas del banco
