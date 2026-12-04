@@ -34,7 +34,7 @@ Todas las corridas del clasificador están en `clasificador_sv/resultados/` (5 c
 
 ## Lo que no está en el repositorio
 
-Por tamaño no se suben las capturas .pcapng (2 GB), los CSV del barrido de ATP (824 MB) ni los 370 modelos de Typhoon compilados (1,3 GB). Se regeneran con `banco_hil/pipeline_hil.py`. Las fotos de los equipos y dos diagramas del documento están solo en Overleaf.
+Por tamaño, las capturas .pcapng de Sampled Values (2 GB) y el dataset procesado están en OneDrive, en [Capturas_SV](https://1drv.ms/f/c/9578741b4a50261f/IgCi9ohGPOlfS6r7cTByMtnfAQ1iqvf7oFlZ8ISuX02mUwc?e=CDqPZY). Los CSV del barrido de ATP (824 MB) y los 370 modelos de Typhoon compilados (1,3 GB) no se suben porque se regeneran con `banco_hil/pipeline_hil.py`. Las fotos de los equipos y dos diagramas del documento están solo en Overleaf.
 
 ## Proyecto relacionado
 
