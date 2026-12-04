@@ -54,4 +54,4 @@ Las relaciones de la MU se leen en `Capturas_SV/resumen_capturas.csv`. Los facto
 
 ## Lo que no está en el repositorio
 
-Por tamaño quedan solo en el computador, en la carpeta `SimuPRYG_IELE`, las capturas .pcapng (2 GB), los CSV del barrido de ATP (824 MB), los 370 modelos de Typhoon compilados (1,3 GB) y los COMTRADE del evento de IA. Todos se regeneran con `pipeline_hil.py`. Los datasets finales sí están en `Capturas_SV/` y `Dataset_IA/`.
+Por tamaño, las capturas .pcapng (2 GB) están en OneDrive, en [Capturas_SV](https://1drv.ms/f/c/9578741b4a50261f/IgCi9ohGPOlfS6r7cTByMtnfAQ1iqvf7oFlZ8ISuX02mUwc?e=CDqPZY). Quedan solo en el computador, en la carpeta `SimuPRYG_IELE`, los CSV del barrido de ATP (824 MB), los 370 modelos de Typhoon compilados (1,3 GB) y los COMTRADE del evento de IA. Todos se regeneran con `pipeline_hil.py`. Los datasets finales sí están en `Capturas_SV/` y `Dataset_IA/`.
